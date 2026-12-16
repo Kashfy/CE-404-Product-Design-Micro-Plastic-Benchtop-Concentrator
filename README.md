@@ -8,6 +8,7 @@ This project is the design of a **benchtop acoustic concentrator** that carries 
 
 **Course:** CE 404: Chemical Engineering Product Design, Fall 2026  
 **Team:** Design Group 7, Topic 2: Pollution Reduction Products  
+**Mentor:** [Dr. Paschalis Alexandridis](https://engineering.buffalo.edu/chemical-biological/people/faculty-directory/core.host.html/content/shared/engineering/chemical-biological/profiles/faculty/alexandridis-paschalis.detail.html), UB Distinguished Professor  
 **Department:** Chemical and Biological Engineering, University at Buffalo
 
 **[Read the final report (PDF)](Final%20Report/CE_404_Final_Report.pdf)**
