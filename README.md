@@ -156,7 +156,7 @@ The recovery, enrichment, and throughput values come from published work on simi
 |---|---|
 | [`Final Report`](Final%20Report) | [PDF](Final%20Report/CE_404_Final_Report.pdf), LaTeX source, and figures |
 | [`Phase 1`](Phase%201) | [PDF](Phase%201/CE_404_Product_Design_Phase_1_Report.pdf), LaTeX source, and figures |
-| [`Phase 2`](Phase%202) | [LaTeX source](Phase%202/main.tex) and figures |
+| [`Phase 2`](Phase%202) | [PDF](Phase%202/CE_407_Product_Design_Phase_2.pdf), LaTeX source, and figures |
 | [`Phase 3`](Phase%203) | [PDF](Phase%203/CE_407_Product_Design_Phase_3.pdf), LaTeX source, and figures |
 | [`Phase 4`](Phase%204) | [PDF](Phase%204/CE_404_Product_Design_Phase_4.pdf), LaTeX source, and figures |
 
