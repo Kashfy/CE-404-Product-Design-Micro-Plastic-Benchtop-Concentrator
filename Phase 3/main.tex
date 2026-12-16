@@ -1,0 +1,1144 @@
+\documentclass[12pt,letterpaper]{article}
+
+% Page layout
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\setstretch{1.0}
+
+% Times-style font compatible with pdfLaTeX
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{textcomp}
+
+% Paragraph formatting
+\usepackage{indentfirst}
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{0pt}
+
+% Figures, tables, and links
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{float}
+\usepackage[super,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{xltabular}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,positioning,calc}
+\usepackage{subcaption}
+
+\captionsetup{
+    labelfont=bf,
+    labelsep=period,
+    justification=raggedright,
+    singlelinecheck=false
+}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Reference list with hanging indentation
+\newenvironment{references}
+    {\begin{list}{}{
+        \setlength{\leftmargin}{0.5in}
+        \setlength{\itemindent}{-0.5in}
+        \setlength{\itemsep}{0.75\baselineskip}
+        \setlength{\parsep}{0pt}
+    }}
+    {\end{list}}
+
+\begin{document}
+
+% __________________________________________
+% Cover page
+% __________________________________________
+
+\begin{titlepage}
+    \centering
+
+ {\large\bfseries CE404: Chemical Engineering Product Design, Fall 2026\par}
+\vspace{0.08in}
+{\large\bfseries Interim Report \#3, Design Group~7\par}
+
+
+    \vspace{0.65in}
+
+    {\Huge\bfseries
+    Microplastic Benchtop Concentrator
+    \par} 
+
+    \vspace{0.25in}
+
+    \vspace{0.3in}
+
+    \vspace{0.45in}
+
+    {\large Aymen Ahmad (Leader)\par}
+
+    \vspace{0.15in}
+
+    {\large Kashfy Gazi\par}
+
+    \vspace{0.15in}
+
+    {\large Sebastian Hernandez\par}
+
+    \vspace{0.15in}
+
+    {\large Radi Imran\par}
+
+    \vspace{0.15in}
+
+    {\large Zachary Paolini\par}
+
+    \vspace{0.15in}
+
+    {\large Gabriel Pin de Jesus\par}
+
+    \vspace{0.5in}
+
+    \begin{minipage}{0.9\textwidth}
+    \setstretch{1.0}
+    \noindent\textbf{Abstract.} This report develops a preliminary manufacturing plan for a benchtop acoustic concentrator that prepares water samples for microplastic analysis. The proposed system uses a recirculating flow circuit and a stainless-steel acoustic chamber to concentrate particles before FTIR or Raman analysis. A product recipe and bill of materials are established, followed by a block flow diagram, simplified process flow diagram, and material and energy balances. The SS316L chamber and reflector are CNC machined, while the remaining components are purchased and assembled. Each unit requires approximately 1.17~kg of stainless-steel stock, and at least 0.165~kg of it, or 14\% of the stock, becomes machining scrap. Initial testing requires an estimated 6~L of distilled water. Equipment requirements, waste management, environmental impacts, as well as scale-up challenges are also discussed. Due to their reliance on assumed dimensions, these estimates remain preliminary until detailed drawings and prototype testing are completed.
+
+    \end{minipage}
+
+\end{titlepage}
+
+% __________________________________________
+% Report body
+% __________________________________________
+
+\pagenumbering{arabic}
+
+\newpage
+% \section*{Contribution of Team Members}
+
+% The team met on October 20, 2026, from 12:20 to 1:00 p.m. in person to review the Phase 3 requirements, discuss the manufacturing process, and divide the research, technical analysis, and writing responsibilities. The group reviewed the selected product concept from Phase 2 and established a plan for developing the product recipe, manufacturing process, flow diagrams, equipment specifications, and scale-up analysis. Aymen Ahmad served as team leader for Phase 3, coordinating meetings, deadlines, and the integration of individual sections. The primary contributions of each team member during Phase 3 are as follows:
+
+% \begin{itemize}
+
+%     \item \textbf{Aymen Ahmad:} Served as the Phase 3 team leader, coordinating deadlines and report organization. Developed the introduction and product recipe, identified the major components and materials, and established the bill of materials, component quantities, and required manufacturing operations.
+
+%     \item \textbf{Radi Imran:} Developed the manufacturing-process description and operating procedures for the selected product. Defined the major processing stages, material inputs and outputs, operating requirements, and process constraints. Also provided the technical discussion supporting the Block Flow Diagram (BFD).
+
+%     \item \textbf{Kashfy Gazi:} Developed the technical discussion of the simplified Process Flow Diagram (PFD), including material and energy balances, process assumptions, and quantitative estimates. Also evaluated potential material and energy recycles, waste streams, and waste-management requirements.
+
+%     \item \textbf{Zachary Paolini:} Identified and evaluated the main equipment required for manufacturing the selected product. Developed the equipment specifications, including operating requirements, capacities, and technical limitations. Also prepared the simplified Process Flow Diagram (PFD).
+
+%     \item \textbf{Gabriel Pin de Jesus:} Developed the Block Flow Diagram (BFD) to illustrate the overall manufacturing process and major process stages. Also evaluated the feasibility of scaling up production, including anticipated technical challenges, manufacturing limitations, and potential operational constraints.
+
+%     \item \textbf{Sebastian Hernandez:} Evaluated the societal and environmental considerations associated with manufacturing the proposed product, including potential environmental impacts and broader implications. Also prepared the Phase 3 summary, consolidating the major findings and conclusions of the report.
+
+% \end{itemize}
+
+% All team members contributed technical information and supporting references for their respective sections and participated in the organization and review of the Phase 3 report.
+% \newpage
+
+
+
+
+
+% % __________________________________________
+% % Aymen's Part
+% % __________________________________________
+
+
+
+\section{Introduction}
+
+This report presents Phase 3 of the design project: how the selected benchtop acoustic flow-through concentrator would be manufactured, assembled, and tested. The instrument concentrates suspended microplastic particles from a large water sample into a small liquid volume for Fourier transform infrared (FTIR) or Raman analysis. A stirred 5.1 L reservoir feeds the sample through a peristaltic pump with a pulsation dampener, a double-pipe heat exchanger, and a stainless-steel chamber, where a PZT-8 transducer holds the particles in a 2 MHz standing wave. The design follows a published stainless-steel trap that captured over 95\% of 85 $\mu$m particles at 150 mL/min, although capture declined after about 10 min because heating shifted its resonance and particles accumulated.\cite{vandenbrink2026acoustofluidic} Three requirements carry into manufacturing: parts in contact with the sample must not add particles, the chamber and transducer must resonate near 2 MHz, and the build must suit a low-volume instrument, so most parts are purchased and only the chamber and reflector are made. The specifications and assumptions stated in Section~2 form the common basis for the flow diagrams, balances, equipment list, and scale-up discussion.
+
+\section{Product Recipe and Materials}
+
+\subsection{Major Components and Materials}
+
+The chamber and reflector are specified as SS316L stainless steel, a material with precedent in this application, since stainless-steel channels and steel tubes have both been used to focus microplastics acoustically.\cite{perera2022acoustic,vandenbrink2026acoustofluidic} The 316L grade contains 16 to 18\% chromium and 2 to 3\% molybdenum for corrosion resistance, and its low carbon limit protects welds from intergranular corrosion.\cite{sandmeyer2023alloy316} Metal also follows the guidance to replace plastic laboratory equipment with glass or metal.\cite{brander2020qa}
+
+The transducer is a PZT-8 disc, a hard Navy Type III ceramic used in high-power transmitters.\cite{sensortechhardpzt} The commercial Navy Type III material APC 880 has a mechanical quality factor of 1000 and a dielectric loss of 0.4\%, so little drive energy is lost as heat.\cite{apcproperties} Because the thickness-mode resonance equals the frequency constant divided by the disc thickness, the vendor value of 2110 Hz$\cdot$m gives approximately 2.1 MHz for a 1 mm disc, consistent with the 2 MHz design.\cite{apcproperties} Resonator performance also depends on thickness matching, so the installed frequency must still be measured.\cite{lenshof2012resonators}
+
+\subsection{Bill of Materials and Component Quantities}
+
+Table~\ref{tab:aymen_bom} lists the parts for one finished concentrator, grouped by subassembly so that no part is counted twice, and Figure~\ref{figure_1} shows the same structure. Only the chamber and reflector are fabricated, since their geometry is specific to this design; all other parts are standard or made-to-order purchases, although no supplier has been selected. Together, Tables~\ref{tab:aymen_bom} and~\ref{tab:aymen_operations} provide the recipe. Because no chamber drawing exists yet, a 50 $\times$ 50 $\times$ 55 mm blank was assumed around a 25 $\times$ 25 $\times$ 25 mm acoustic region, leaving 12.5 mm on either side across each 50 mm dimension. This gives a blank mass of approximately 1.09 kg and a chamber body of at most 0.963 kg before ports and mounting features are machined (Section~\ref{sec:balances}).\cite{sandmeyer2023alloy316}
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+
+\begin{xltabular}{\textwidth}{@{}L{2.4cm}YC{0.9cm}L{1.65cm}L{3.3cm}@{}}
+\caption{Bill of materials for one finished benchtop concentrator, grouped by subassembly.}
+\label{tab:aymen_bom}\\
+
+\toprule
+\textbf{Item} & \textbf{Function and specification} & \textbf{Qty} & \textbf{Status} & \textbf{Basis} \\
+\midrule
+\endfirsthead
+
+\multicolumn{5}{@{}l}{\textbf{Table \thetable\ continued}}\\
+\toprule
+\textbf{Item} & \textbf{Function and specification} & \textbf{Qty} & \textbf{Status} & \textbf{Basis} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{5}{r@{}}{\textit{Continued on next page}}\\
+\endfoot
+
+\bottomrule
+\multicolumn{5}{@{}p{\textwidth}@{}}{\rule{0pt}{2.6ex}Note. Design specification means a selected product requirement stated in this report; it does not indicate experimental validation. Calculated means computed here from cited values, using 7.90 g/cm$^3$ for 316L and 7.6 g/cm$^3$ for the PZT material.\cite{sandmeyer2023alloy316,apcproperties} Proposed means recommended here on cited evidence, judgment means engineering judgment without a direct source, and assumption means a provisional planning value. Quantities are per finished unit. Apart from the transducer, purchased-item masses are not estimated, and supplier availability has not been checked.}\\
+\endlastfoot
+
+\multicolumn{5}{@{}l}{\textbf{A. Sample circuit}}\\*
+
+Sample reservoir &
+Holds and recirculates the sample.\newline
+5.1 L tank, 5 L working volume; borosilicate glass proposed &
+1 each &
+Purchased &
+Volume specified in this report; material proposed \cite{brander2020qa} \\
+
+Stirrer &
+Keeps particles suspended.\newline
+Magnetic plate with glass or 316L encased bar proposed &
+1 set &
+Purchased &
+Function specified in this report; type proposed \cite{brander2020qa} \\
+
+Peristaltic pump &
+Circulates the sample.\newline
+Provisional flow 150 mL/min &
+1 each &
+Purchased &
+Design specification \\
+
+Pump tube &
+Flexible segment squeezed by the rollers.\newline
+Replaces the standard pump tube; low-abrasion polymer chosen by qualification testing &
+1 set &
+Purchased &
+Proposed \cite{saller2015tubing} \\
+
+Pulsation dampener &
+Smooths pump pulsation.\newline
+Air-pocket type; 316 stainless bodies are available &
+1 each &
+Purchased &
+Design specification; function \cite{masterflexpulsation} and body \cite{pulsafeederdampener} \\
+
+Heat exchanger &
+Cools the sample before the chamber.\newline
+Double pipe, sample in center tube, cold water in shell; 316L proposed &
+1 each &
+Purchased &
+Design specification; 316L double-pipe units are offered for laboratory service \cite{unitedheatexchanger} \\
+
+Tubing, fittings, inlet tee &
+Connect the circuit.\newline
+Rigid 316L tube with compression fittings &
+1 lot &
+Purchased &
+Proposed \cite{brander2020qa}; lengths and counts follow the layout \\
+
+\multicolumn{5}{@{}l}{\textbf{B. Acoustic module}}\\*
+
+Chamber &
+Holds the 25 $\times$ 25 $\times$ 25 mm region, split inlets, two outlets, bottom drain.\newline
+SS316L; assumed blank 50 $\times$ 50 $\times$ 55 mm, 1.09 kg; finished mass at most 0.963 kg before ports and mounting features &
+1 each &
+Fabricated &
+Region specified in this report; blank assumed; masses calculated \cite{sandmeyer2023alloy316} \\
+
+Reflector &
+Reflects the wave opposite the transducer.\newline
+SS316L disc; assumed 35 mm diameter $\times$ 5 mm, 0.038 kg, cut from a 40 mm diameter $\times$ 8 mm blank, 0.079 kg &
+1 each &
+Fabricated &
+Disc specified in this report; sizes assumed; masses calculated \cite{sandmeyer2023alloy316} \\
+
+PZT-8 transducer &
+Generates the standing wave.\newline
+Disc, 30 mm diameter $\times$ 1 mm, 5.4 g; Navy Type III class; thickness resonance near 2.1 MHz &
+1 each &
+Purchased &
+Size specified in this report; class \cite{sensortechhardpzt}; mass and frequency calculated \cite{apcproperties} \\
+
+Seals and fasteners &
+Seal faces and hold parts.\newline
+Fluoroelastomer or PTFE O-rings; 316 stainless fasteners &
+1 set &
+Purchased &
+Proposed \cite{brander2020qa}; polymer contact needs blank testing \\
+
+Transducer mounting and leads &
+Attach the disc and carry RF power.\newline
+Low-temperature bond and lead wires; method undecided &
+1 lot &
+Purchased &
+Assumption; heat limit \cite{apcproperties} \\
+
+\multicolumn{5}{@{}l}{\textbf{C. Drive electronics}}\\*
+
+Signal generator &
+Sets and sweeps the frequency.\newline
+Covers about 2 MHz &
+1 each &
+Purchased &
+Design specification \\
+
+RF power amplifier &
+Drives the transducer.\newline
+With built-in power metering &
+1 each &
+Purchased &
+Design specification \\
+
+Cables and connectors &
+Carry signal and power.\newline
+Shielded coaxial &
+1 lot &
+Purchased &
+Assumption \\
+
+\multicolumn{5}{@{}l}{\textbf{D. Thermal control}}\\*
+
+Temperature sensor &
+Reads chamber outlet temperature.\newline
+Probe type to be selected &
+1 each &
+Purchased &
+Function specified in this report \\
+
+Process controller &
+Adjusts cold-water flow.\newline
+Closed-loop controller &
+1 each &
+Purchased &
+Design specification \\
+
+Cold-water control valve &
+Sets cold-water flow.\newline
+Proportional or solenoid valve &
+1 each &
+Purchased &
+Assumption, implied by flow control \\
+
+Cold-water hoses and fittings &
+Feed the heat-exchanger shell.\newline
+Kept separate from the sample path &
+1 lot &
+Purchased &
+Assumption \\
+
+\multicolumn{5}{@{}l}{\textbf{E. Collection}}\\*
+
+Isolation valves &
+Close the chamber ports before draining.\newline
+316L shut-off valves &
+4 each &
+Purchased &
+Assumption, one per port, to isolate two inlet and two outlet ports \\
+
+Drain valve &
+Releases the concentrate.\newline
+316L valve at the chamber bottom &
+1 each &
+Purchased &
+Design specification \\
+
+Collection vessel &
+Receives concentrate for FTIR or Raman.\newline
+Glass, at least 50 mL proposed; assumes three nominal 15.6 mL fractions (about 47 mL total); actual drain volume to be confirmed &
+1 each &
+Purchased &
+Design specification for collection function; vessel capacity assumption \\
+
+\multicolumn{5}{@{}l}{\textbf{F. Frame and enclosure}}\\*
+
+Frame and enclosure &
+Support the parts and house the electronics.\newline
+Standard frame and enclosure with minor drilling &
+1 lot &
+Purchased &
+Judgment \\
+
+\end{xltabular}
+}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/figure_1}
+    \caption{Assembly structure of one concentrator, corresponding to Table~\ref{tab:aymen_bom}. Each part is counted once under its subassembly. The chamber and reflector are fabricated, and all other parts are purchased.}
+    \label{figure_1}
+\end{figure}
+
+\subsection{Manufacturing Requirements}
+
+The calculation basis is one completed and tested concentrator. Since the team has not set a production target, 25 units per year is assumed for planning, about 5\% of the 475 accredited California laboratories identified in a 2023 industry report; this is not a validated estimate of demand.\cite{cwea2023laboratories} The assumed blanks require approximately 1.17 kg of SS316L per unit, or 29.1 kg per year, before cutting losses or rejects.
+
+Table~\ref{tab:aymen_operations} lists the operations for each stage of the block flow diagram. Because 316L work-hardens, machining requires sharp tooling, slow speeds, heavy feeds, and good lubrication.\cite{sandmeyer2023alloy316} The parts are then cleaned, passivated by nitric or citric acid immersion, and rinsed according to ASTM A967.\cite{astm2017a967} The transducer must not be overheated during attachment, since the vendor limits operation to 155 $^\circ$C, half of its 310 $^\circ$C Curie point.\cite{apcproperties} The published trap was made by metal 3D printing,\cite{vandenbrink2026acoustofluidic} but as-built laser powder bed fusion surfaces have Ra values near 10 $\mu$m or more, with loose or partly fused powder on downward-facing surfaces that could retain collected particles.\cite{vu2024lpbf} Machining is therefore the baseline, with 3D printing as an alternative if the internal flow passages cannot be machined.
+
+No quality requirements or chamber tolerances have been set yet, so the drawings must specify the cavity dimensions and the alignment of the transducer and reflector faces. Each unit also needs a leak check, a resonance sweep, and a procedural blank confirming that it adds no particles,\cite{brander2020qa} and the electronics should meet IEC 61010-1 for laboratory equipment.\cite{iec2016_61010} The chamber envelope, tubing and valve counts, and transducer mounting method remain assumptions, and the PZT-8 values come from vendor test specimens that cannot be applied unconditionally to other shapes.\cite{apcproperties}
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+
+\begin{xltabular}{\textwidth}{@{}L{2.6cm}L{3.0cm}YL{2.3cm}@{}}
+\caption{Major operations needed to make one concentrator, grouped by manufacturing stage.}
+\label{tab:aymen_operations}\\
+
+\toprule
+\textbf{Operation} & \textbf{Purpose} & \textbf{Conditions and quality checks} & \textbf{Basis} \\
+\midrule
+\endfirsthead
+
+\multicolumn{4}{@{}l}{\textbf{Table \thetable\ continued}}\\
+\toprule
+\textbf{Operation} & \textbf{Purpose} & \textbf{Conditions and quality checks} & \textbf{Basis} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{4}{r@{}}{\textit{Continued on next page}}\\
+\endfoot
+
+\bottomrule
+\multicolumn{4}{@{}p{\textwidth}@{}}{\rule{0pt}{2.6ex}Note. Stage names follow the team's block flow diagram. Conditions marked proposed are recommendations only, and no acceptance limits have been set.}\\
+\endlastfoot
+
+\multicolumn{4}{@{}l}{\textbf{Incoming inspection}}\\*
+
+Receiving inspection &
+Confirm that stock and parts match Table 1 &
+Check 316L stock certificates against the ASTM A240 chemistry limits \cite{sandmeyer2023alloy316} and check transducer size and thickness &
+Proposed \cite{apcproperties,sandmeyer2023alloy316} \\
+
+\multicolumn{4}{@{}l}{\textbf{Chamber and reflector fabrication}}\\*
+
+Cutting &
+Cut blanks from bar or plate &
+Blank sizes as in Table~\ref{tab:aymen_bom}; coolant used &
+Assumption \\
+
+Machining &
+Form the cavity, ports, bottom drain, and reflector faces &
+Sharp tools, slow speeds, heavy feeds, good lubrication, and a rigid setup, because 316L work-hardens &
+Established practice \cite{sandmeyer2023alloy316} \\
+
+Deburring and finishing &
+Remove burrs and smooth wetted surfaces &
+Roughness limit to be set; as-built 3D-printed surfaces at about 10 $\mu$m Ra or more are the value to beat \cite{vu2024lpbf} &
+Proposed \cite{vu2024lpbf} \\
+
+Cleaning and passivation &
+Remove cutting fluid and embedded iron &
+Nitric or citric acid immersion, thorough rinse, then particle-free rinse water; confirm with an A967 test practice \cite{astm2017a967} &
+Established practice \cite{astm2017a967}; rinse proposed \\
+
+Dimensional inspection &
+Confirm cavity size and face alignment &
+Tolerances to be set on drawings; transducer and reflector faces kept parallel, since resonator design depends on thickness matching \cite{lenshof2012resonators} &
+Judgment \\
+
+\multicolumn{4}{@{}l}{\textbf{Fluid-system assembly}}\\*
+
+Fluid-system assembly &
+Join reservoir, pump, dampener, heat exchanger, tubing, and chamber &
+Compression fittings and O-ring joints instead of welds; cold-water side kept separate from the sample side &
+Proposed \\
+
+\multicolumn{4}{@{}l}{\textbf{Acoustic and control system integration}}\\*
+
+Transducer attachment &
+Fix transducer and reflector, connect leads, sensor, and controller &
+Keep heat input well below 155 $^\circ$C, half the 310 $^\circ$C Curie point; mounting method undecided \cite{apcproperties} &
+Established limit \cite{apcproperties} \\
+
+\multicolumn{4}{@{}l}{\textbf{Functional testing and final preparation}}\\*
+
+Leak test and flush &
+Prove that joints hold water and remove residues &
+Fill with filtered water and inspect all joints; flush before the blank test &
+Proposed \\
+
+Resonance and blank check &
+Find resonance near 2 MHz and show that the unit adds no particles &
+Frequency sweep at operating temperature; procedural blank with filtered water &
+Design specification; blank proposed \cite{brander2020qa} \\
+
+Electrical safety check &
+Confirm safe insulation and enclosure &
+Meet IEC 61010-1 for laboratory equipment \cite{iec2016_61010} &
+Proposed \cite{iec2016_61010} \\
+
+\end{xltabular}
+}
+
+% __________________________________________
+% End of Aymen's Part
+% __________________________________________
+
+
+% __________________________________________
+% Radi's Part
+% __________________________________________
+
+\section{Manufacturing Process and Block Flow Diagram (BFD)}
+\label{sec:manufacturing}
+
+\subsection{Manufacturing Process Overview}
+
+Manufacturing consists of receiving components, fabricating the custom metal parts, assembling the instrument, and verifying its operation; routine preparation of environmental samples after delivery is outside the manufacturing boundary. The basis is one accepted concentrator at the planning rate of 25 units per year (Section~2.3). The chamber and reflector are CNC milled from SS316L stock and then deburred, cleaned, passivated, and inspected, while the other components are purchased in the quantities in Table~\ref{tab:aymen_bom}. Supplier selection, detailed drawings, machining times, and acceptance limits still require confirmation.
+
+\subsection{Manufacturing and Assembly Sequence}
+
+\textbf{Material preparation and inspection.} Manufacturing begins with receiving the SS316L blanks listed in Table~\ref{tab:aymen_bom} and the purchased components. Incoming checks confirm material documentation, component quantities, physical dimensions, and electrical compatibility. The reservoir volume and the transducer size and frequency are design specifications rather than demonstrated manufacturing tolerances.
+
+\textbf{Chamber and reflector fabrication.} CNC milling forms the chamber cavity, inlet and outlet connections, bottom collection opening, and mounting features, and machines the reflector to an assumed 35~mm diameter and 5~mm thickness. The 25$\times$25$\times$25~mm acoustic region is used as the preliminary cavity volume in the material balance, but the finished walls and port geometry depend on the final drawing. Parts are deburred, cleaned, passivated following ASTM A967/A967M, rinsed, and inspected.\cite{astm2017a967} Metal chips and offcuts are collected separately from spent cutting fluid and cleaning residues.
+
+\textbf{Fluid-system assembly.} The stirred reservoir is connected to the peristaltic pump, pulsation dampener, and heat exchanger, after which the stream divides between two chamber inlets, and the chamber outlets return the sample to the reservoir. Four isolation valves close the ports before a bottom drain valve releases the concentrate to a collection vessel. The sample path uses glass and stainless steel where practical, with a qualified pump tube and suitable seals, and the cooling-water circuit is kept separate. Cleaning, leak checks, and procedural blanks evaluate contamination introduced by the assembled system.\cite{brander2020qa}
+
+\textbf{Acoustic and control-system integration.} The reflector and PZT-8 transducer are installed on opposing chamber faces, and the transducer is connected to the signal generator and radio-frequency (RF) power amplifier. An outlet temperature sensor and controller regulate cooling-water flow through the heat exchanger, because heating can shift the acoustic resonance and reduce trapping.\cite{vandenbrink2026acoustofluidic} Attachment, connections, face alignment, and controller settings require verification during prototype testing.
+
+\textbf{Functional testing and final preparation.} Each unit undergoes leak, circulation, resonance-sweep, and temperature-response tests. Procedural blanks evaluate particles introduced by the equipment, and a sample with a known particle loading is used to assess recovery and enrichment. The provisional schedule uses 150~mL/min circulation, a 10--15~min warm-up, and three 10~min trapping intervals, which are a planning basis rather than validated acceptance criteria. Section~\ref{sec:balances} allows at least 6~L of distilled water per unit for the sample charge and rinsing. Recovered particles are analyzed by Raman spectroscopy, and used test liquids are collected before the instrument is cleaned for delivery.
+
+\subsection{Block Flow Diagram Discussion}
+
+Figure~\ref{figure_2} summarizes the five stages, from receiving through final testing, and Table~\ref{tab:manufacturing_stages} lists their principal inputs and outputs. Purchased components enter the appropriate assembly stages, while the chamber and reflector originate from fabrication; the chamber and reflector labels on the upper branches of the BFD mark where these parts enter fluid-system assembly and acoustic integration, but both are made in the fabrication stage (Table~\ref{tab:aymen_bom}). Fabrication also produces chips, offcuts, and spent process fluids, which are included in the balances and waste inventory even where they are not drawn individually.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/figure_2}
+    \caption{Block flow diagram for manufacturing the microplastic benchtop concentrator, from incoming inspection through fabrication, assembly, and functional testing.}
+    \label{figure_2}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Manufacturing stages and principal inputs and outputs for one accepted concentrator.}
+\label{tab:manufacturing_stages}
+\begin{tabularx}{\textwidth}{@{}L{3.0cm}YY@{}}
+\toprule
+\textbf{Stage} & \textbf{Main inputs} & \textbf{Main outputs} \\
+\midrule
+Incoming inspection &
+SS316L blanks; purchased mechanical and electronic components &
+Accepted stock and components; rejected incoming items \\
+
+Chamber and reflector fabrication &
+Accepted stock; electricity; cutting fluid; cleaning and passivation supplies &
+Fabricated parts; metal scrap; spent cutting and cleaning fluids \\
+
+Fluid-system assembly &
+Chamber; purchased fluid-handling components; valves; seals; frame &
+Connected sample and cooling-water circuits \\
+
+Acoustic and control integration &
+Fabricated reflector; transducer; generator; amplifier; sensor; controller &
+Integrated instrument ready for testing \\
+
+Testing and final preparation &
+Assembled unit; electricity; distilled water; cooling water; test particles &
+Accepted instrument; collected samples; test and rinse wastewater; rework or rejects \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% __________________________________________
+% End of Radi's Part
+% __________________________________________
+
+
+% __________________________________________
+% Kashfy's Part
+% __________________________________________
+
+\section{Simplified Process Flow Diagram (PFD)}
+\label{sec:pfd}
+
+\subsection{Manufacturing Process Flow}
+
+The simplified PFD in Figure~\ref{figure_3} develops the sequence in Section~\ref{sec:manufacturing} into principal operations, material streams, and utility connections, on a basis of one manufactured concentrator. SS316L stock enters CNC machining, fabricated parts pass to assembly, and chips and offcuts leave as a separate stream. Purchased fluid-system components and purchased acoustic and control components enter their assembly stages in the quantities in Table~\ref{tab:aymen_bom}.
+
+The integrated unit then enters functional testing. The reservoir, chamber, and heat exchanger drawn in this stage are components of the product under test, not manufacturing machines. A water distiller supplies test and rinse water, a Raman spectrometer analyzes the recovered sample, and cooling water passes through a circuit separate from the sample. Deburring, passivation, inspection, and cleaning are required but are not drawn as separate symbols. The provisional power inputs of 3--4~kW for CNC machining, 1.5~kW for the distiller, and 80~W for Raman analysis support preliminary energy accounting but are not average operating loads.
+
+\subsection{Process Streams and Operating Requirements}
+
+Table~\ref{tab:phase3_streams} lists the streams using the bill of materials and the calculations in Section~\ref{sec:balances}. All tags, S-01 to S-12, appear on the PFD; S-11 and S-12 are the accepted product and the rejected or reworked units leaving acceptance testing. Steel quantities are geometry-based estimates, and water quantities are preliminary test allowances.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{xltabular}{\textwidth}{@{}L{1.0cm}L{3.6cm}Y@{}}
+\caption{PFD streams and preliminary quantities per accepted concentrator.}
+\label{tab:phase3_streams}\\
+
+\toprule
+\textbf{Tag} & \textbf{Stream} & \textbf{Quantity or calculation basis} \\
+\midrule
+\endfirsthead
+
+\multicolumn{3}{@{}l}{\textbf{Table \thetable\ continued}}\\
+\toprule
+\textbf{Tag} & \textbf{Stream} & \textbf{Quantity or calculation basis} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{3}{r@{}}{\textit{Continued on next page}}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+S-01 &
+SS316L stock &
+Approximately 1.166~kg: one chamber blank and one reflector blank; excludes additional stock losses and rejects \\
+
+S-02 &
+Fabricated chamber and reflector &
+At most approximately 1.001~kg before additional removal for ports and mounting features \\
+
+S-03 &
+Metal chips and offcuts &
+At least approximately 0.165~kg from the assumed cavity and reflector machining; excludes cutting fluid \\
+
+S-04 &
+Purchased fluid-system and mechanical components &
+Quantities from Table~\ref{tab:aymen_bom}, including the fluid circuit, mechanical valves, seals, fasteners, collection vessel, and frame; purchased masses remain unassigned \\
+
+S-05 &
+Purchased acoustic and control components &
+One transducer, generator, amplifier, temperature sensor, and controller, plus mounting leads and cables; fabricated reflector excluded from this purchased stream \\
+
+S-06 &
+Integrated unit sent for testing &
+One assembled instrument before acceptance testing \\
+
+S-07 &
+Clean test water and test particles &
+Initial allowance of at least 6~L of distillate, comprising a 5~L sample charge and a 1~L rinse allowance; particle loading set by the test method \\
+
+S-08 &
+Cooling-water supply &
+$V_c=\dot V_c t_c$; flow, temperature, and operating duration require specification; separate from the 6~L test-water allowance \\
+
+S-09 &
+Cooling-water return &
+Approximately equal to S-08 for a leak-free circuit; return temperature and reuse arrangement require specification \\
+
+S-10 &
+Test and rinse wastewater &
+Approximately 6~L in the initial fully drained, negligible-loss test scenario; includes collected fractions after analysis; additional cleaning or blanks increase this amount \\
+
+S-11 &
+Accepted finished product &
+One cleaned and verified instrument; total product mass requires purchased-component masses \\
+
+S-12 &
+Rejected or reworked material &
+Zero permanent rejects assumed in the baseline calculation; actual rejects and additional rework inputs recorded separately \\
+
+\end{xltabular}
+}
+
+S-07 is a transfer of distilled water from water preparation to testing; if distillation occurs on site, feed water and distiller residues must be added to the overall water inventory. Cutting-fluid and passivation inputs and their spent outputs are auxiliary streams not tagged on the simplified PFD, and S-10 groups test and rinse wastewater for accounting only, without mixing chemically different wastes. Electricity is accounted for separately, and the 150~mL/min circulation rate is a testing condition, not a fresh-water feed or production rate. No internal material recycle is assumed in the baseline; external scrap recycling and utility reuse are discussed in Section~\ref{sec:recycles}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figures/image.png}
+    \caption{Simplified process flow diagram for manufacturing and testing the microplastic benchtop concentrator, per accepted unit. Material amounts: S-01, 1.166~kg SS316L stock; S-02, at most 1.001~kg fabricated parts; S-03, at least 0.165~kg chips and offcuts; S-07, at least 6~L distilled water; S-10, approximately 6~L test and rinse wastewater. Energy inputs (provisional): CNC mill 3--4~kW, distiller 1.5~kW (about 4.8~kWh per unit), Raman spectrometer 80~W. Full stream data are given in Table~\ref{tab:phase3_streams}.}
+    \label{figure_3}
+\end{figure}
+
+
+\section{Material and Energy Balances}
+\label{sec:balances}
+
+\subsection{Calculation Basis and Assumptions}
+
+The primary basis is one accepted concentrator, with annual quantities evaluated at the assumed output of 25 units. The steel calculation uses a density of 7.90~g/cm$^3$ for SS316L, a 50$\times$50$\times$55~mm chamber blank, a 25$\times$25$\times$25~mm cavity, a 40~mm diameter by 8~mm thick reflector blank, and a 35~mm diameter by 5~mm thick reflector.\cite{sandmeyer2023alloy316} It assumes no permanent rejects and excludes saw kerf, stock allowances beyond the stated blanks, and machining of ports or mounting features. The nominal test uses a 5~L working sample and three 10~min trapping intervals at a provisional 150~mL/min, with an initial allowance of at least 6~L of distilled water for testing and rinsing; separate blanks, circuit filling, or repeated tests may require more. Equipment operating times, transducer and pump loads, coolant conditions, and purchased-component masses remain unspecified and are retained as variables.
+
+\subsection{Manufacturing Material Balance}
+
+The stainless-steel balance is
+
+\begin{equation}
+m_{\mathrm{SS,in}}
+=m_{\mathrm{chamber}}+m_{\mathrm{reflector}}
++m_{\mathrm{scrap}}+m_{\mathrm{reject}}.
+\label{eq:ss_balance}
+\end{equation}
+
+All terms are in kg per accepted unit. With dimensions in cm and density in g/cm$^3$, the chamber stock mass is
+
+\begin{equation}
+m_{\mathrm{chamber,stock}}
+=\frac{(7.90)(5.0)(5.0)(5.5)}{1000}
+=1.08625\ \mathrm{kg}.
+\label{eq:chamber_stock}
+\end{equation}
+
+Removing the assumed cavity gives
+
+\begin{equation}
+m_{\mathrm{cavity}}
+=\frac{(7.90)(2.5)^3}{1000}
+=0.12344\ \mathrm{kg}.
+\label{eq:cavity_mass}
+\end{equation}
+
+The chamber mass before additional port and mounting machining is therefore approximately $1.08625-0.12344=0.96281$~kg. For the reflector blank and finished disc,
+
+\begin{equation}
+m_{\mathrm{reflector,stock}}
+=\frac{(7.90)\pi(2.0)^2(0.8)}{1000}
+\approx0.07942\ \mathrm{kg},
+\label{eq:reflector_stock}
+\end{equation}
+
+\begin{equation}
+m_{\mathrm{reflector}}
+=\frac{(7.90)\pi(1.75)^2(0.5)}{1000}
+\approx0.03800\ \mathrm{kg}.
+\label{eq:reflector_finished}
+\end{equation}
+
+The combined stock requirement is approximately 1.16567~kg per unit (1.17~kg in Section~2), the combined finished-part mass is at most 1.00082~kg, and the minimum machining scrap is
+
+\begin{equation}
+m_{\mathrm{scrap,min}}
+=1.16567-1.00082
+\approx0.16485\ \mathrm{kg/unit}.
+\label{eq:scrap_min}
+\end{equation}
+
+Further removal for ports, threads, mounting features, or finishing increases scrap and lowers finished-part mass, so the usable mass yield is bounded by
+
+\begin{equation}
+Y_{\mathrm{SS}}
+=\frac{m_{\mathrm{chamber}}+m_{\mathrm{reflector}}}
+       {m_{\mathrm{SS,in}}}
+\leq\frac{1.00082}{1.16567}
+\approx0.859.
+\label{eq:ss_yield}
+\end{equation}
+
+The 85.9\% value is an upper bound on geometric material yield, not a measured acceptance rate. At 25 units per year, the same basis gives approximately 29.14~kg/year of stock and at least 4.12~kg/year of machining scrap before additional losses. Purchased-component masses are not yet available, so the total instrument mass cannot be calculated.
+
+\subsection{Test-Water and Particle Balances}
+
+The 25$\times$25$\times$25~mm acoustic region has a geometric volume of 15.625~mL, which does not establish the chamber hold-up or the volume drained after trapping. The collection vessel of at least 50~mL assumes three nominal fractions of about 15.6~mL each, to be checked against the final chamber and draining procedure. Because the chamber outlets return water to the reservoir, the pump throughput for three 10~min trapping intervals is
+
+\begin{equation}
+V_{\mathrm{circulated}}
+=(0.150\ \mathrm{L/min})(3)(10\ \mathrm{min})
+=4.50\ \mathrm{L}.
+\label{eq:circulated}
+\end{equation}
+
+This equals 0.90 turnovers of the 5~L working sample, excluding warm-up and filling or draining; it is not fresh-water consumption and does not establish a particle recovery. The test-system water balance is
+
+\begin{equation}
+V_{\mathrm{water,in}}+V_{\mathrm{makeup}}
+=V_{\mathrm{collected}}+V_{\mathrm{discharged}}
++V_{\mathrm{retained}}+V_{\mathrm{loss}}.
+\label{eq:water_balance}
+\end{equation}
+
+For the initial 6~L allowance, a fully drained test with negligible loss produces approximately 6~L of liquid outputs, including the collected fractions, which must not be counted again as wastewater. At 25 units per year, this is at least 150~L/year of distillate, excluding additional blanks, repeated tests, cleaning, and cooling water; on-site distillation also consumes feed water for distiller residuals and losses. Particle recovery and concentration factor require separate measurement. If $N_0$ is the initial number of test particles and $N_{\mathrm{collected}}$ is the number in the collected fraction, then
+
+\begin{equation}
+\eta_N=\frac{N_{\mathrm{collected}}}{N_0},
+\qquad
+CF=\frac{N_{\mathrm{collected}}/V_{\mathrm{collected}}}
+         {N_0/V_0}
+=\eta_N\frac{V_0}{V_{\mathrm{collected}}}.
+\label{eq:particle_performance}
+\end{equation}
+
+These expressions assume a consistent counting method with blank correction and must account for particles left in the reservoir, deposited on wetted surfaces, or lost during collection. Recovery and enrichment are therefore acceptance-test measurements, not consequences of the geometric volume ratio.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{xltabular}{\textwidth}{@{}L{3.7cm}L{3.2cm}Y@{}}
+\caption{Material and utility calculation basis per accepted concentrator.}
+\label{tab:balance_basis}\\
+
+\toprule
+\textbf{Quantity} & \textbf{Value or expression} & \textbf{Basis and limitation} \\
+\midrule
+\endfirsthead
+
+\multicolumn{3}{@{}l}{\textbf{Table \thetable\ continued}}\\
+\toprule
+\textbf{Quantity} & \textbf{Value or expression} & \textbf{Basis and limitation} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{3}{r@{}}{\textit{Continued on next page}}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+Manufacturing output &
+1 accepted unit &
+Annual planning output: 25 units \\
+
+SS316L stock &
+Approximately 1.166~kg &
+Assumed chamber and reflector blanks \\
+
+Finished chamber and reflector &
+At most 1.001~kg &
+Additional port and mounting removal excluded \\
+
+Machining scrap &
+At least 0.165~kg &
+Assumed cavity and reflector machining; no rejects \\
+
+Steel mass yield &
+At most 85.9\% &
+Geometry-based material yield \\
+
+Working sample &
+5.0~L &
+Reservoir working volume \\
+
+Acoustic region volume &
+15.625~mL &
+Geometric region, not confirmed drain volume \\
+
+Nominal circulation &
+4.50~L &
+Three 10~min intervals at 150~mL/min \\
+
+Test and rinse water &
+At least 6~L &
+Initial allowance; additional cleaning and blanks excluded \\
+
+Cooling water &
+$\dot V_c t_c$ &
+Separate utility; flow and duration unspecified \\
+
+Manufacturing electricity &
+$\sum_i P_i t_i$ &
+Provisional loads available; operating times incomplete \\
+
+\end{xltabular}
+}
+
+\subsection{Energy Balance}
+
+Manufacturing electricity includes fabrication, powered assembly, water preparation, and acceptance testing. For average electrical input $P_i$ in kW and operating time $t_i$ in hours,
+
+\begin{equation}
+E_{\mathrm{manufacturing}}=\sum_i P_i t_i
+\label{eq:manufacturing_energy}
+\end{equation}
+
+is expressed in kWh per accepted unit; rejects and repeated operations increase the energy allocated to each accepted product. Nameplate or diagram power values are preliminary estimates, not measured average demand. Using the provisional loads in Figure~\ref{figure_3}, the CNC contribution is approximately $(3\mbox{--}4)t_{\mathrm{CNC}}$~kWh and the Raman contribution $0.080t_{\mathrm{Raman}}$~kWh, with times in hours; the 80~W Raman value is a PFD assumption until a model is selected. The RF amplifier, signal generator, pump, stirrer, controller, cooling utilities, and powered finishing operations require additional terms. The 10--15~min warm-up plus three 10~min trapping intervals gives a preliminary acoustic-test period of 40--45~min, before handling, resonance adjustment, and retesting.
+
+The candidate Durastill 46C is listed with a 1.5~kW heating element and a rated output of up to 12~US~gal/day, approximately 45.4~L/day.\cite{durastill46c} At that rate, producing 6~L requires
+
+\begin{equation}
+t_{\mathrm{distiller}}
+\approx\frac{6}{45.4/24}
+\approx3.17\ \mathrm{h},
+\label{eq:distiller_time}
+\end{equation}
+
+giving a heater-only estimate of
+
+\begin{equation}
+E_{\mathrm{distiller,heater}}
+\approx(1.5)(3.17)
+\approx4.8\ \mathrm{kWh/unit}.
+\label{eq:distiller_energy}
+\end{equation}
+
+This screening estimate assumes rated output with the heater energized throughout and excludes startup, the fan and controls, additional water demand, and storage losses. It is not the total manufacturing electricity, which still requires machining and testing times and the remaining loads. Distillation electricity is counted once, as water preparation. The cooling-water heat removal during testing is
+
+\begin{equation}
+\dot Q_{\mathrm{cooling}}
+=\dot m_c c_{p,c}(T_{c,\mathrm{out}}-T_{c,\mathrm{in}}).
+\label{eq:cooling_duty}
+\end{equation}
+
+For water near room temperature, using $c_{p,c}\approx4.18\times10^3$~J/(kg$\cdot$K) and density approximately 1~kg/L gives
+
+\begin{equation}
+\dot Q_{\mathrm{cooling}}\,[\mathrm{W}]
+\approx69.7\,\dot V_c\,[\mathrm{L/min}]\,
+\Delta T_c\,[\mathrm{K}].
+\label{eq:cooling_volumetric}
+\end{equation}
+
+Coolant flow and temperature rise have not been specified, so this duty remains parametric. Acoustic stability motivates cooling, but the RF electrical input alone does not establish the heat transferred to the coolant,\cite{vandenbrink2026acoustofluidic} and any cooling pump or chiller electricity must be added separately.
+
+
+\section{Material and Energy Recycles and Waste Management}
+\label{sec:recycles}
+
+\subsection{Material Recycles}
+
+The main quantified recovery opportunity is the SS316L machining scrap: at least 0.165~kg per unit, or about 4.12~kg/year, increasing with additional ports, finishing, stock cutting, and rejects. Chips and offcuts should be kept separate from mixed waste and managed according to the recycler's requirements for cutting-fluid contamination. External recycling is an output of the material balance; no internal return of usable stock is assumed.
+
+The concentrator recirculates sample water during testing, so cumulative pump throughput is not fresh-water demand. Reuse between tests is a separate decision, since water containing test particles or cleaning residues is not automatically suitable for the next sample or a procedural blank and must be evaluated against a defined cleaning and contamination-control procedure.\cite{brander2020qa} The baseline therefore takes no reduction in the 6~L allowance from reuse.
+
+\subsection{Energy Recycles}
+
+No dedicated heat-recovery system is included. Machining, distillation, and electrical testing release heat, but no usable recovered-energy stream has been identified, and the sample heat exchanger provides heat removal rather than energy recovery. A closed cooling-water loop could reduce fresh-water demand at the cost of pump or chiller electricity. The baseline energy balance assigns zero recovered-energy credit.
+
+\subsection{Waste Streams and Waste Management}
+
+Table~\ref{tab:waste_management} lists the expected waste streams and the quantities that can currently be estimated. Metal scrap is quantified from the assumed geometry, and the approximately 6~L liquid output applies only to the initial fully drained test. Cleaning and passivation solutions, cutting fluid, distiller residues, and cooling water are separate from that allowance and must be measured during prototype manufacturing.
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{xltabular}{\textwidth}{@{}L{3.1cm}L{3.5cm}Y@{}}
+\caption{Manufacturing and testing wastes, preliminary quantities, and proposed handling.}
+\label{tab:waste_management}\\
+
+\toprule
+\textbf{Waste stream} & \textbf{Quantity or source} & \textbf{Proposed handling} \\
+\midrule
+\endfirsthead
+
+\multicolumn{3}{@{}l}{\textbf{Table \thetable\ continued}}\\
+\toprule
+\textbf{Waste stream} & \textbf{Quantity or source} & \textbf{Proposed handling} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{3}{r@{}}{\textit{Continued on next page}}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+SS316L chips and offcuts &
+At least 0.165~kg/unit; at least 4.12~kg/year &
+Segregate for external metal recycling; manage cutting-fluid contamination separately \\
+
+Rejected components &
+Zero permanent rejects in baseline; actual amount depends on inspection &
+Evaluate rework or supplier return; record unrecoverable parts and additional inputs \\
+
+Spent cutting fluid &
+CNC machining; volume unspecified &
+Collect separately from metal and test water; determine handling from fluid composition \\
+
+Cleaning and passivation waste &
+Part finishing and final cleanup; volumes unspecified &
+Keep chemically different streams separate and follow the selected laboratory waste procedure \\
+
+Test and rinse wastewater &
+Approximately 6~L/unit in the initial drained-test scenario; additional tests increase output &
+Collect particle-containing water; include analyzed fractions once; assess contents before treatment or disposal \\
+
+Distiller residues &
+Feed-water impurities, residual water, and cleaning waste; quantities unspecified &
+Record separately from clean distillate and manage according to contents \\
+
+Cooling-water return &
+Approximately $\dot V_c t_c$ during testing &
+Keep separate from the sample circuit; evaluate utility reuse before assuming consumption or discharge \\
+
+Packaging and consumables &
+Purchased components, assembly, and analysis; amounts unspecified &
+Reuse or recycle suitable packaging and segregate contaminated consumables \\
+
+\end{xltabular}
+}
+
+Waste prevention should focus on accurate machining, inspection before final assembly, reliable connections, and contamination control so that parts and tests are not repeated unnecessarily. The manufacturing record should track stock issued, finished-part mass, scrap, rejects, fresh water, collected liquids, and electricity per accepted unit, so that measured values can replace the geometry-based bounds.
+
+% __________________________________________
+% End of Kashfy's Part
+% __________________________________________
+
+% __________________________________________
+% Zach's Part
+% __________________________________________
+
+\section{Main Manufacturing Equipment Required}
+
+\subsection{Equipment Selection}
+
+Equipment was selected to minimize the number of different machines and operations. This section covers the major equipment for chamber fabrication, water preparation, and performance verification; standard hand tools used in assembly are omitted.
+
+A computer numerical control (CNC) mill is proposed for the chamber and reflector plate because these parts require precise, custom metal features. Laser powder bed fusion (LPBF), the metal additive method used for the published trap,\cite{vandenbrink2026acoustofluidic} was considered as an alternative, but CNC milling is the baseline because it can produce the cavity, ports, and threaded connections with suitable tooling. Candidate mills include the Langmuir Systems MR-1 and the Tormach 1100MX,\cite{langmuirmr1,tormach1100mx} with planning budgets from approximately \$10,000 for a configured MR-1 to \$50,000 for a Tormach 1100MX package. These are not quotations, since the final cost depends on configuration, tooling, workholding, and installation, and no mill has been selected.
+
+A water distiller would supply water for equipment checks, procedural blanks, and rinsing, and its output must be checked for contamination before use. The Durastill 46C is a candidate at approximately \$2,000 for the distiller head, excluding a storage tank and accessories;\cite{durastill46c} whether on-site distillation is preferable to purchased laboratory water remains to be confirmed. A Raman spectrometer would evaluate particle identity and concentration: a sample with a known microplastic concentration is processed through the concentrator, and the recovered fraction is analyzed. The instrument and method must suit the particle sizes, polymers, and sample preparation used in the acceptance test, and no model has been selected.
+
+\subsection{Equipment Specifications and Operating Requirements}
+
+The CNC mill must accommodate the 50 $\times$ 50 $\times$ 55 mm chamber blank, the reflector blank, and the required workholding and tool access, and must mill, drill, and thread SS316L. Final tolerances and surface-finish requirements must be set on the drawings before a mill is selected. The distiller must supply at least 6 L per unit, covering the 5 L working sample and an initial rinse allowance, within the production schedule; for a production rate of $R$ concentrators per hour, the minimum average demand is $6R$ L/h before cleaning water and losses. The Raman spectrometer must support a validated procedure for the recovered particles, and its electrical rating, operating time, and throughput remain to be specified. Table~\ref{tab:zach_equipment} summarizes the requirements, inputs, and expected wastes of each item.
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+
+\begin{xltabular}{\textwidth}{@{}L{2.0cm}L{2.5cm}YL{2.5cm}L{2.5cm}@{}}
+\caption{Major manufacturing and testing equipment, preliminary requirements, inputs, and expected wastes.}
+\label{tab:zach_equipment}\\
+
+\toprule
+\textbf{Equipment} &
+\textbf{Function} &
+\textbf{Requirements} &
+\textbf{Inputs} &
+\textbf{Waste} \\
+\midrule
+\endfirsthead
+
+\multicolumn{5}{@{}l}{\textbf{Table \thetable\ continued}}\\
+\toprule
+\textbf{Equipment} &
+\textbf{Function} &
+\textbf{Requirements} &
+\textbf{Inputs} &
+\textbf{Waste} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{5}{r@{}}{\textit{Continued on next page}}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+CNC mill &
+Fabricate chamber and reflector plate &
+Accommodate the proposed 50 $\times$ 50 $\times$ 55 mm chamber blank plus workholding; machine SS316L; mill, drill, and produce threaded connections &
+SS316L stock; electricity; cutting lubricant or coolant &
+Used cutting fluid; machining chips; offcuts \\
+
+Water distiller &
+Produce water for testing and rinsing &
+Supply at least 6 L per finished unit within the production schedule; confirm final rinse allowance and water cleanliness &
+Feed water; electricity &
+Residual water; mineral deposits; cleaning waste \\
+
+Raman spectrometer &
+Analyze recovered microplastics during performance testing &
+Support the selected particle sizes, polymers, sample preparation, and measurement procedure &
+Prepared test samples; electricity; method-specific consumables &
+Used particle-containing samples; rinses; used consumables where applicable \\
+
+\end{xltabular}
+}
+
+% __________________________________________
+% End of Zach's Part
+% __________________________________________
+
+% __________________________________________
+% Gabi's Part
+% __________________________________________
+
+\section{Expected Manufacturing Scale-Up Challenges}
+\label{sec:gabi_scaleup}
+
+\subsection{Production Capacity and Limitations}
+\label{sec:gabi_capacity}
+
+Scaling up requires moving from individual prototype assembly to a process that produces multiple devices. Cong and Zhang describe how fabrication methods, component integration, and production requirements change when laboratory microfluidic devices are translated to larger-scale manufacturing.\cite{cong2022scaleup} Although their focus is microfluidic cartridges, these challenges apply to the proposed concentrator, which combines a custom-fabricated chamber with purchased fluid-handling and electronic components. Four bottlenecks are expected.
+
+First, machining the SS316L chamber and reflector, with their flow passages, inlet and outlet connections, and collection opening, requires precision and inspection that limit throughput, and machine availability, deburring, cleaning, and rework of parts that fail dimensional inspection add to this constraint. Second, the reservoir, pump, pulsation dampener, heat exchanger, transducer, and controls are installed manually, and integrating components made from different materials by different methods increases complexity as volume grows,\cite{cong2022scaleup} so the labor and technical expertise needed for assembly may limit capacity. Third, the PZT-8 transducer, RF amplifier, pump, and heat exchanger are purchased items with specific technical requirements, which may restrict suppliers and lengthen lead times, making supply-chain strategy important early in development.\cite{cong2022scaleup} Fourth, every unit must pass circulation, leak, temperature-control, acoustic, and particle-recovery tests; if testing is slower than fabrication or assembly, finished units accumulate, so testing capacity must be planned alongside fabrication and assembly capacity.
+
+\subsection{Manufacturing Consistency and Quality Control}
+\label{sec:gabi_quality}
+
+Consistent quality becomes essential as production increases, because the acoustic field that traps particles is sensitive to chamber geometry, surface finish, and the positioning of the transducer and reflector. Dimensional inspection after machining and alignment checks during assembly are therefore needed for every unit.
+
+Contamination control is the second challenge, since particles introduced by the equipment would bias the measurements the concentrator supports. Brander et al. identify laboratory equipment, plastic components, airborne particles, and cleaning water as sources of secondary microplastic contamination, and recommend minimizing plastic equipment, cleaning and storing equipment properly, and using controls.\cite{brander2020qa} For the concentrator, this requires attention to the tubing, fittings, reservoir, and other wetted surfaces, with a procedural blank of pre-filtered water circulated through each assembled unit. Finally, differences in transducer installation, electrical connections, or cooling performance could change particle collection near 2 MHz, so functional testing should verify resonance, temperature response, and recovery under standardized conditions to give reliable and comparable results.\cite{brander2020qa}
+
+\subsection{Potential Improvements}
+
+The limitations in Sections~\ref{sec:gabi_capacity} and~\ref{sec:gabi_quality} are best addressed by making the process repeatable before adding automation or capacity, consistent with Cong and Zhang's emphasis on early attention to manufacturability through material selection, standardized components, and simplified assembly.\cite{cong2022scaleup} Once the chamber geometry and tolerances are final, standardized CNC programs, inspection procedures, and dedicated fixtures for machining and for positioning the transducer and reflector would reduce variation between units. A modular design, in which the fluid-handling, acoustic, and electronic subassemblies are built and inspected separately before integration, together with standardized tubing, fittings, and electrical connections, would simplify installation and reduce assembly errors.\cite{cong2022scaleup} Qualifying multiple suppliers for critical purchased components would reduce the risk of interruptions from poor quality or procurement delay. Finally, standardized test procedures that include cleaning and procedural blanks in final inspection would make leak, circulation, temperature, resonance, and recovery checks consistent across units.\cite{brander2020qa}
+
+% __________________________________________
+% End of Gabi's Part
+% __________________________________________
+
+
+% __________________________________________
+% Sebastian's Part
+% __________________________________________
+
+\section{Societal and Environmental Considerations}
+
+\subsection{Materials and Manufacturing Impacts}
+
+The main environmental impacts of manufacturing arise from material production, electricity, water use, and waste. A cradle-to-gate assessment per accepted concentrator would cover raw materials and purchased components, their delivery, and fabrication, assembly, and testing, but it cannot yet be completed because supplier material data, component footprints, operating times, and transport distances are not established.
+
+The chamber and reflector require approximately 1.17 kg of SS316L stock per unit before losses, while the reservoir is borosilicate glass. A steel supplier with documented recycled content and a lower product carbon footprint could reduce this impact, although recycled content alone does not establish an emission factor, which should match the purchased product and its production route.\cite{outokumpu2025buyersguide} For illustration, Outokumpu's 2024 average footprint of 1.6 kg CO$_2$e per kg of stainless steel gives\cite{outokumpu2025buyersguide}
+
+\begin{equation}
+G_{\mathrm{steel,illustrative}}
+= (1.17\ \mathrm{kg/unit})
+  (1.6\ \mathrm{kg\ CO_2e/kg})
+\approx 1.9\ \mathrm{kg\ CO_2e/unit}.
+\label{eq:sebastian_steel_impact}
+\end{equation}
+
+This covers only the chamber and reflector stock, excluding other components, fabrication energy, and testing, and should be replaced with product-specific data once a supplier is selected. Stainless-steel chips should be collected separately and sent to a recycler, with collection and transport included in the assessment boundary, and no recycling credit should be subtracted without a consistent allocation method.
+
+\subsection{Water Use and Wastewater}
+
+Water is needed for leak checks, testing, procedural blanks, and rinsing, with a preliminary allowance of at least 6 L per unit. Recirculated water is not additional consumption, so fresh water supplied, water retained, collected fractions, and wastewater should be recorded separately. Water supply and wastewater treatment have separate greenhouse gas conversion factors, which should be applied to measured volumes for the manufacturing location and year,\cite{desnz2025factors} and distillation electricity must be included in the energy estimate. Test water containing microplastics and cleaning or machining residues should be collected separately; its nickel content and pH depend on the agents and procedures actually used and must be measured before a treatment or disposal route is selected. Particle-containing water should not be reused for blanks or later samples without a validated cleaning procedure.\cite{brander2020qa}
+
+\subsection{Energy Consumption and Transportation}
+
+Electricity for machining, distillation, powered assembly, and testing should be converted to emissions using a site-specific emission factor, with a defined allocation of shared facility loads such as lighting and ventilation. Heat released by the distiller, machining, and testing is not recovered, so no recovery credit is assumed. Transport of stock, components, and wastes adds emissions that depend on shipment mass, distance, and mode; per tonne-kilometre freight factors can be applied once the shipments and routes are defined.\cite{desnz2025factors}
+
+\subsection{Societal Benefits and Limitations}
+
+The concentrator could help universities, smaller laboratories, and monitoring facilities prepare water samples for FTIR or Raman analysis, but its benefit depends on demonstrated recovery, contamination control, cost, and compatibility with the laboratory's method, and it does not remove the need for spectroscopy equipment or trained operators. Improved monitoring could help identify locations that need investigation or assess treatment effectiveness; for context, a USGS summary reports approximately 112,000 microplastic particles per square mile of Great Lakes water, a historical sampling estimate rather than a uniform concentration.\cite{usgs2016microplastics} The instrument prepares samples and does not itself treat environmental water, so any pollution reduction depends on the source-control or treatment actions its measurements inform.
+
+\subsection{Operator Safety}
+
+Manufacturing and testing require precautions for moving machinery, sharp metal chips, electrical equipment, heated water, and cleaning chemicals: guarding and chip handling for machining, enclosed electrical connections protected from leaks, specified protective equipment for passivation agents, and containment of particle-containing samples during testing and cleanup.
+
+\section{Summary of Phase 3}
+
+
+The proposed concentrator would be made by machining the SS316L chamber and reflector and assembling them with purchased components. Afterward, the unit would be cleaned and tested for leaks, acoustic resonance, and particle recovery. Based on the assumed dimensions, each unit would require about 1.17~kg of steel and produce at least 0.165~kg of scrap, so the material yield would be at most 85.9\%. Testing and rinsing would require an initial allowance of 6~L of distilled water, with about 4.8~kWh estimated for the distiller heater. However, the total energy use and cooling requirements still need operating data. Final drawings and prototype testing are needed to confirm these estimates and the concentrator's performance.
+
+
+% Intentionally left blank until the complete report is assembled.
+
+% __________________________________________
+% End of Sebastian's Part
+% __________________________________________
+
+% __________________________________________
+% References
+% __________________________________________
+
+
+\newpage
+\renewcommand{\refname}{References}
+\bibliographystyle{achemso}
+\bibliography{references}
+
+\end{document}

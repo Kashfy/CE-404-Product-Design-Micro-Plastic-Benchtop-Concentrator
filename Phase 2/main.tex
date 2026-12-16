@@ -1,0 +1,1239 @@
+\documentclass[12pt,letterpaper]{article}
+
+% Page layout
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\setstretch{1.2}
+
+% Times-style font compatible with pdfLaTeX
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{textcomp}
+
+% Paragraph formatting
+\usepackage{indentfirst}
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{0pt}
+
+% Figures, tables, and links
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{float}
+\usepackage[super,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{xltabular}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,positioning,calc}
+\usepackage{subcaption}
+
+\captionsetup{
+    labelfont=bf,
+    labelsep=period,
+    justification=raggedright,
+    singlelinecheck=false
+}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Reference list with hanging indentation
+\newenvironment{references}
+    {\begin{list}{}{
+        \setlength{\leftmargin}{0.5in}
+        \setlength{\itemindent}{-0.5in}
+        \setlength{\itemsep}{0.75\baselineskip}
+        \setlength{\parsep}{0pt}
+    }}
+    {\end{list}}
+
+\begin{document}
+
+% __________________________________________
+% Cover page
+% __________________________________________
+
+\begin{titlepage}
+    \centering
+
+    {\Large\bfseries CE404: Product Design, Interim Report \#2\par}
+
+    \vspace{0.7in}
+
+    {\Huge\bfseries
+    Microplastic Benchtop Concentrator
+    \par}
+
+    \vspace{0.25in}
+
+    {\large Assigned Topic 2: Pollution Reduction Products\par}
+
+    \vspace{0.45in}
+
+    {\large Aymen Ahmad\par}
+
+    \vspace{0.15in}
+
+    {\large Kashfy Gazi\par}
+
+    \vspace{0.15in}
+
+    {\large Sebastian Hernandez\par}
+
+    \vspace{0.15in}
+
+    {\large Radi Imran\par}
+
+    \vspace{0.15in}
+
+    {\large Zachary Paolini\par}
+
+    \vspace{0.15in}
+
+    {\large Gabriel Pin de Jesus (Leader)\par}
+
+    \vspace{0.5in}
+
+    \begin{minipage}{0.9\textwidth}
+    \setstretch{1.2}
+    \noindent\textbf{Abstract.} Before microplastics in a water sample can be identified with FTIR or Raman spectroscopy, the particles have to be separated from a large volume of water, and current methods are slow, rely on chemical reagents, and lose particles. This report develops a benchtop acoustic concentrator for environmental testing laboratories to carry out this step. Twelve customer needs were ranked and translated into seven specifications, including particle recovery, concentration factor, and throughput. Afterward, four concepts were generated and screened against the Shimadzu MAP-100 as the reference competitor. Due to its high recovery, concentration factor, and throughput, a continuous acoustic flow-through concentrator was selected with a Stage 3 weighted total of 89.0\%, ahead of a spiral inertial concentrator at 86.0\% and the MAP-100 at 67.0\%. The final design uses a temperature-controlled, recirculating acoustic chamber, and a utility patent on the recirculating, temperature-controlled system is proposed to protect it.
+    \end{minipage}
+
+\end{titlepage}
+
+
+\newpage
+
+\section*{Contribution of Team Members}
+
+The team met on October 1, 2026, to review the Phase 2 requirements, divide the research, design, and writing responsibilities, and set a schedule for completing the report. The group agreed to complete the main written portion by October 7, 2026, allowing time to combine and review each section before submission. Gabriel Pin de Jesus served as team leader for Phase 2, coordinating meetings and deadlines, integrating the individual sections, and keeping terminology consistent across the report. The primary contributions of each team member during Phase 2 are as follows:
+
+\begin{itemize}
+
+    \item \textbf{Aymen Ahmad:} Developed the customer-needs assessment and ranked the needs using stakeholder priorities, workflow limitations, the literature, Phase 1 findings, and project objectives.
+
+    \item \textbf{Radi Imran:} Defined the project scope, including the product's purpose, inputs, outputs, and boundaries. He also identified the main stakeholders and users, their current workflows, and the problems they face.
+
+    \item \textbf{Kashfy Gazi:} Converted the ranked customer needs into engineering specifications with measurable metrics and marginal and ideal targets. Also performed the Stage 3 concept-criteria analysis and final concept selection.
+
+    \item \textbf{Zachary Paolini:} Benchmarked existing competing products and technologies and identified the reference product used in concept selection. Also developed the final product description and schematic for the selected concept.
+
+    \item \textbf{Gabriel Pin de Jesus:} Served as the Phase 2 team leader, coordinating meetings, deadlines, report integration, and the presentation. He also generated the initial product concepts, evaluated the advantages and limitations of each, and completed Stage 2 concept screening to determine which concepts advanced to Stage 3.
+
+    \item \textbf{Sebastian Hernandez:} Classified the product as a sustaining or disruptive change and evaluated its societal and environmental impacts. Also analyzed the product's novelty and possible protection strategies, including patents, trade secrets, and process know-how.
+
+\end{itemize}
+
+All team members contributed sources and citations for their respective sections and participated in the organization and review of the Phase 2 report.
+
+
+\newpage
+
+% __________________________________________
+% Report body
+% __________________________________________
+
+\pagenumbering{arabic}
+
+
+
+
+% __________________________________________
+% Radi's Part
+% __________________________________________
+
+\section{Project scope and stakeholders}
+
+\subsection{Project scope}
+
+Before microplastics can be identified, they have to be separated from a large volume of water, and the proposed product is a benchtop system that uses acoustic concentration for this step while limiting particle loss as well as manual handling. As a result, the system is only responsible for sample preparation, and identification would still be conducted with Fourier-transform infrared (FTIR) or Raman spectroscopy on instruments the laboratory already possesses. Since particle size and medium density change how microplastics focus,\cite{perera2022acoustic} the project also has to define the system's operating conditions and sample limits.
+
+The design scope covers sample introduction, acoustic concentration, collection of the enriched fraction, transfer to analysis, and cleaning and contamination control between samples. Recovery is one of the most important parts of the scope, since it differs substantially between particle types and size ranges,\cite{weber2023underestimating} and a step that holds on to some particles better than others would bias the final measurement.
+
+\subsection{Stakeholders and customer approach}
+
+The intended customers are municipal drinking-water and wastewater laboratories, commercial environmental testing laboratories, government laboratories, and university research groups. Technicians and analysts would operate the system, managers control purchasing, and agencies and researchers rely on the measurements. For instance, California alone had 475 environmental laboratories accredited under its Environmental Laboratory Accreditation Program (ELAP) in 2023, down from 626,\cite{cwea2023labs} and it planned to require 30 water agencies to begin testing drinking water for microplastics starting in fall 2023.\cite{cwea2022microplastics} A national count could not be found, since each state certifies and lists its own laboratories.\cite{epa2025statecert} As a result, California is used as the reference market for this project.
+
+Since there has not been any direct contact with customers yet, the initial customer needs will be gathered from published studies, laboratory workflows, and manufacturer information, with interviews of technicians and managers conducted if access is possible. \textbf{No input has been obtained from intended customers so far. Every customer need in this report is based on published literature and has not been confirmed by laboratory technicians, analysts, or managers.}
+
+
+% __________________________________________
+% End of Radi's Part
+% __________________________________________
+
+
+% __________________________________________
+% Aymen's Part
+% __________________________________________
+
+\section{Customer needs and importance ranking}
+
+\subsection{Customer needs assessment}
+
+The needs start from the stakeholder groups in Section~1.2 and from our Phase 1 findings. For each group we traced a water sample from arrival to the FTIR or Raman instrument and asked what it would want at each step. We merged two of the 13 candidate needs, recovery and minimal particle loss, because they describe one measurement. That leaves the 12 needs in Table~\ref{tab:needs}, each stated as an outcome so the wording carries straight into the specifications.
+
+\subsection{Ranking and justification}
+
+Each need received an importance score from 1 to 5. A 5 means the product fails its core function, or the enriched sample cannot support valid identification, if the need goes unmet. A 4 means results degrade or adoption is seriously limited. A 3 affects workload or purchasing and allows tradeoffs, a 2 is a convenience with only indirect evidence, and a 1 is minor. Table~\ref{tab:ranking} gives the evidence behind each rank. Ties went to the need that bears more directly on whether results can be trusted.
+
+Recovery, concentration, and FTIR/Raman-compatible output score 5 because the product fails without them. Contamination stays at 4 because blanks let a laboratory detect and correct it. The ranking has limits. No customer data stands behind it, and ranks 4 to 7 could swap on small changes in evidence.
+
+\textbf{The report lists 12 needs, 7 specifications, 5 Stage 2 criteria, and 7 Stage 3 criteria, and Table~\ref{tab:trace} traces each need through all four. Seven needs have a measurable specification, and each Stage 3 criterion is scored against one of them. Contamination and repeatability apply to every concept equally, so the test protocol enforces them through blanks and repeat runs instead of the matrix. Reagent use, ease of operation, and footprint have no reliable metric yet and stay qualitative. Stage 2 used 5 broader criteria because the Stage 1 concepts were too early to score throughput or cost, so lower-priority needs were grouped under operational practicality until Stage 3 separated them.}
+
+
+% ---------------- Table 1 ----------------
+
+{\small
+\begin{xltabular}{\textwidth}{@{}L{3.0cm}YL{2.3cm}L{2.9cm}@{}}
+
+\caption{Customer needs assessment, showing each need, the workflow problem behind it, who is affected, and the specification metric it maps to.}
+\label{tab:needs}\\
+
+\toprule
+\textbf{Customer need} &
+\textbf{Workflow problem it addresses} &
+\textbf{Who is affected} &
+\textbf{Specification metric} \\
+\midrule
+\endfirsthead
+
+\multicolumn{4}{@{}l}{\textit{Table~\ref{tab:needs} (continued)}}\\
+\toprule
+\textbf{Customer need} &
+\textbf{Workflow problem it addresses} &
+\textbf{Who is affected} &
+\textbf{Specification metric} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+High particle recovery &
+Particles are lost at each transfer, filtration, and separation step &
+Operators, agencies &
+Particle recovery (\%) \\
+
+Reliable particle concentration &
+Large volumes must shrink before analysis, and the particles must survive the shrinking &
+Operators, managers &
+Concentration factor \\
+
+FTIR/Raman-compatible output &
+Identification runs on a substrate, in instruments the laboratory already owns &
+Operators, managers &
+Manual transfer steps to analysis filter \\
+
+Reduced contamination &
+Fibers, labware, and carryover add particles that were not in the sample &
+Operators, agencies &
+Test protocol, blanks \\
+
+Ability to process realistic environmental samples &
+Organic matter and sediment degrade methods validated only on clean standards &
+Managers, operators &
+Matrix recovery ratio (\%) \\
+
+Repeatable performance &
+Results vary between runs and between laboratories &
+Agencies, managers &
+Test protocol, repeat runs \\
+
+Reduced processing time &
+Separation is the bottleneck, and automated preparation still takes days &
+Managers, operators &
+Throughput (mL/min) \\
+
+Reduced operator involvement &
+Manual loading, transfers, and cleaning cost time and add loss &
+Operators, managers &
+Hands-on time (min per 1-L sample) \\
+
+Reduced reagent consumption &
+Preparation relies on reagents such as hydrogen peroxide and sodium iodide &
+Operators, managers &
+None yet \\
+
+Reasonable cost &
+New equipment competes with existing instruments and budgets &
+Managers &
+Estimated equipment cost (USD) \\
+
+Easy operation &
+Operators set up and clean the system between samples &
+Operators &
+None yet \\
+
+Small equipment footprint &
+The unit shares a bench with existing FTIR or Raman instruments &
+Managers, operators &
+None yet \\
+
+\end{xltabular}
+
+\noindent\textbf{Note.} Operators are the technicians and analysts in Section~1.2, and agencies are the environmental agencies and researchers. Who is affected is inferred from each group's role, not from interviews. Needs with no metric yet remain qualitative requirements.\par
+}
+
+
+% ---------------- Table 2 ----------------
+
+{\small
+\begin{xltabular}{\textwidth}{@{}C{0.8cm}L{2.8cm}C{1.7cm}L{1.5cm}Y@{}}
+
+\caption{Ranked customer needs with importance scores and justification.}
+\label{tab:ranking}\\
+
+\toprule
+\textbf{Rank} &
+\textbf{Customer need} &
+\textbf{Importance} &
+\textbf{Basis} &
+\textbf{Justification} \\
+\midrule
+\endfirsthead
+
+\multicolumn{5}{@{}l}{\textit{Table~\ref{tab:ranking} (continued)}}\\
+\toprule
+\textbf{Rank} &
+\textbf{Customer need} &
+\textbf{Importance} &
+\textbf{Basis} &
+\textbf{Justification} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+1 &
+High particle recovery &
+5 &
+S W L P O &
+Core function. One workflow recovered an average of 27\% of polypropylene and 9\% of particles under 50~\textmu m.\cite{weber2023underestimating} A separator fell from about 97\% to between 13\% and 39\% on real sediment.\cite{zobkov2017evaluation} Phase 1 agrees. \\
+
+2 &
+Reliable particle concentration &
+5 &
+S W L P O &
+Core function. A 2025 acoustic system reached over 1000-fold enrichment and over 90\% recovery in real laundry wastewater.\cite{ohori2025high} Both must be measured together. Phase 1 defines the product as a concentration step. \\
+
+3 &
+FTIR/Raman-compatible output &
+5 &
+S W L P O &
+The scope pairs the system with existing instruments. Raman and FTIR read particles on a substrate, and the substrate affects Raman spectra.\cite{shiwani2026filter} California's method uses Raman identification.\cite{california2021raman} Phase 1 keeps identification downstream. \\
+
+4 &
+Reduced contamination &
+4 &
+S W L P O &
+Guidelines call for blanks and clean containers,\cite{schymanski2021bestpractice} and only 4 of 50 studies met every quality criterion.\cite{koelmans2019critical} Phase 1 flags handling contamination, and the scope covers contamination control. Blanks let a laboratory detect it, so it scores 4. \\
+
+5 &
+Ability to process realistic environmental samples &
+4 &
+S W L P O &
+Clean-standard performance did not carry over to natural sediment,\cite{zobkov2017evaluation} and acoustic focusing depends on particle size and medium density.\cite{perera2022acoustic} Phase 1 lists sediment and organic matter as design inputs. The scope requires stating sample limits. \\
+
+6 &
+Repeatable performance &
+4 &
+S W L P &
+The first international comparison, across eight countries, followed poor comparability between studies.\cite{muller2020comparison} A 2026 review reports inconsistent results, mostly for nanoplastics.\cite{cavalcante2026separation} Phase 1 cites the same spread. \\
+
+7 &
+Reduced processing time &
+4 &
+S W L P O &
+Separation is the main bottleneck, and automated preparation still takes 3 days of digestion plus 3 hours of separation.\cite{cavalcante2026separation,ikezawa2025map100} Shortening preparation is a stated project goal. \\
+
+8 &
+Reduced operator involvement &
+3 &
+S W L P O &
+Fewer manual transfers mean less particle loss,\cite{weber2023underestimating} and Phase 1 lists lower operator involvement as a desired advantage. Needs 1 and 4 already count those effects, so the added value is mostly saved time. The scope aims to cut manual handling. \\
+
+9 &
+Reduced reagent consumption &
+3 &
+S W P &
+Automated preparation still uses hydrogen peroxide and sodium iodide.\cite{shimadzu2023map100} Phase 1 notes that sodium iodide costs more and zinc chloride is corrosive and hazardous. This affects cost and handling, and results stay valid. \\
+
+10 &
+Reasonable cost &
+3 &
+S L &
+NSF names low-cost concentration techniques as a topic of interest,\cite{nsf2020microplastics} and a review of analytical methods treats cost efficiency as a goal.\cite{primpke2020harmonized} Cost gates purchasing. \\
+
+11 &
+Easy operation &
+2 &
+S O &
+Operators set up and clean the system between samples, and the scope includes that cleaning. No direct literature was found, so interviews could raise this score. \\
+
+12 &
+Small equipment footprint &
+2 &
+S O &
+A benchtop unit is compact by definition, and the evidence is indirect. Bench space is a planned interview topic, so this score may change. \\
+
+\end{xltabular}
+
+\noindent\textbf{Basis.} S is stakeholder priorities, shown in Table~\ref{tab:needs}. W is existing workflow limitations, L is the literature, P is Phase 1 findings, and O is project objectives. Percentages and fold-changes are published results offered as evidence. They set no targets for this product.\par
+}
+
+
+% ---------------- Traceability table ----------------
+
+{\small
+\begin{xltabular}{\textwidth}{@{}C{0.8cm}L{3.0cm}L{3.3cm}YY@{}}
+
+\caption{Traceability of each customer need to its engineering specification and to the concept-criteria matrices.}
+\label{tab:trace}\\
+
+\toprule
+\textbf{Rank} &
+\textbf{Customer need} &
+\textbf{Specification (Table~\ref{tab:specifications})} &
+\textbf{Stage 2 criterion (Table~\ref{tab:stage2criteria})} &
+\textbf{Stage 3 criterion (Table~\ref{tab:stage3criteria})} \\
+\midrule
+\endfirsthead
+
+\multicolumn{5}{@{}l}{\textit{Table~\ref{tab:trace} (continued)}}\\
+\toprule
+\textbf{Rank} &
+\textbf{Customer need} &
+\textbf{Specification} &
+\textbf{Stage 2 criterion} &
+\textbf{Stage 3 criterion} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+1 & High particle recovery & Recovery (\%) & Expected particle recovery & Particle recovery \\
+2 & Reliable particle concentration & Enrichment factor & Concentration performance & Concentration factor \\
+3 & FTIR/Raman-compatible output & Manual transfer steps to analysis filter & FTIR/Raman compatibility & FTIR/Raman compatibility \\
+4 & Reduced contamination & Test protocol: procedural blanks & Not scored; protocol requirement & Not scored; protocol requirement \\
+5 & Realistic environmental samples & Matrix recovery ratio (\%) & Environmental-sample compatibility & Environmental-sample compatibility \\
+6 & Repeatable performance & Test protocol: repeat runs & Not scored; protocol requirement & Not scored; protocol requirement \\
+7 & Reduced processing time & Throughput (mL/min) & Not scored; too little data at screening & Throughput \\
+8 & Reduced operator involvement & Hands-on time (min per 1-L sample) & Operational practicality & Operational practicality \\
+9 & Reduced reagent consumption & Qualitative & Operational practicality & Operational practicality \\
+10 & Reasonable cost & Estimated equipment cost (USD) & Operational practicality (system complexity) & System complexity and estimated cost \\
+11 & Easy operation & Qualitative & Operational practicality & Operational practicality \\
+12 & Small equipment footprint & Qualitative & Operational practicality (system complexity) & System complexity and estimated cost \\
+
+\end{xltabular}
+}
+
+
+% __________________________________________
+% End of Aymen's Part
+% __________________________________________
+
+
+% __________________________________________
+% Kashfy's Part - Engineering Specifications
+% __________________________________________
+
+\section{Engineering specifications and metrics}
+
+Table~\ref{tab:specifications} translates the customer needs into seven measurable metrics, one for each Stage 3 criterion in Section~7. The marginal values are initial design thresholds and the ideal values are preferred performance, and both are proposed requirements rather than measured results.
+
+Recovery should be reported by size range and polymer type so that a high overall value cannot hide poor performance for particular particles. Extraction efficiencies of approximately 70\% below 180~$\mu$m and 82\% above 180~$\mu$m have been reported at 12~mL/min,\cite{perera2022acoustic} which inform the 70\% marginal target, while recovery above 90\% in laundry effluent supports a 90\% ideal target.\cite{ohori2025high} However, these results cannot be transferred directly to the proposed design, and recovery has to be measured together with concentration factor.
+
+Due to the large drop in recovery seen on natural samples,\cite{zobkov2017evaluation} the matrix recovery ratio checks whether the concept still works on real water, and the marginal cost matches the roughly \$14,000 MAP-100.
+
+
+\begin{table}[htbp]
+\centering
+
+\caption{Provisional engineering specifications. All numerical targets are proposed design choices informed by literature or planning assumptions, rather than demonstrated product performance.}
+\label{tab:specifications}
+
+\begin{tabularx}{\textwidth}{@{}XccX@{}}
+\toprule
+\textbf{Need and metric} &
+\textbf{Marginal} &
+\textbf{Ideal} &
+\textbf{Measurement method} \\
+\midrule
+
+Retain particles: recovery (\%) &
+$\geq 70$ &
+$\geq 90$ &
+Collected particle count divided by introduced count, multiplied by 100; report by size and polymer. \\
+
+Concentrate sample: enrichment factor &
+$\geq 10$ &
+$\geq 100$ &
+Particle concentration in the collected fraction divided by inlet concentration. \\
+
+Process samples efficiently: throughput (mL/min) &
+$\geq 10$ &
+$\geq 50$ &
+Feed volume divided by operating time, while meeting recovery and enrichment targets. \\
+
+Deliver analysis-ready output: manual transfer steps to analysis filter &
+$\leq 2$ &
+$\leq 1$ &
+Count of manual transfers between collection and the FTIR/Raman filter; a procedural blank filter is checked for added particles and spectral interference. \\
+
+Handle real samples: matrix recovery ratio (\%) &
+$\geq 75$ &
+$\geq 90$ &
+Recovery in a spiked environmental matrix divided by recovery in clean water, multiplied by 100. \\
+
+Reduce manual work: hands-on time (min per 1-L sample) &
+$\leq 15$ &
+$\leq 5$ &
+Time spent loading, collecting, and cleaning; excludes unattended operation. \\
+
+Keep cost reasonable: estimated equipment cost (USD) &
+$\leq 14{,}000$ &
+$\leq 7{,}000$ &
+Component cost estimate for the full benchtop unit, excluding installation. \\
+
+\bottomrule
+\end{tabularx}
+
+\medskip
+
+\begin{minipage}{\textwidth}
+\footnotesize
+Recovery, enrichment, and throughput targets are informed by experimental acoustic systems reported in the literature.\cite{perera2022acoustic,ohori2025high} The enrichment targets sit below the more than 1000-fold enrichment reported for an acoustic system,\cite{ohori2025high} but their feasibility still has to be tested. The marginal cost equals the MAP-100 reference price,\cite{shimadzu2023map100} and the matrix recovery ratio is included because recovery on clean standards has not carried over to natural samples.\cite{zobkov2017evaluation} The transfer-step, matrix-ratio, cost, and hands-on time limits, as well as the 1-L test volume, are provisional planning assumptions requiring customer feedback. All targets must be assessed under a common test protocol.
+\end{minipage}
+
+\end{table}
+
+
+% __________________________________________
+% End of Engineering Specifications
+% __________________________________________
+
+
+% __________________________________________
+% Zach's Part - Competitor Benchmarking
+% __________________________________________
+
+\section{Competitor benchmarking}
+
+Although microplastic testing is a relatively small market, three competitor products have been found for comparison (Table~\ref{tab:benchmark}). The most common competitor is a basic filtration setup, represented here by 0.8--10.0~\textmu m Isopore polycarbonate membrane filters, where a large volume of sample water is pushed through the filter and everything remaining on it is run through Raman or FTIR spectroscopy. The Isopore filters were chosen because polycarbonate doesn't exhibit similar bands to common microplastic materials,\cite{sigmaaldrichMembranes} and at around \$148 for a pack of one hundred they are much cheaper than any other system. The largest issue is that not only microplastics are filtered out, so anything else in the sample can mislead the spectroscopy testing.\cite{sigmaaldrichMembranes}
+
+The most complete system currently on the market is the Shimadzu MAP-100, which automatically digests organics, separates them out, and filters out the remaining microplastics.\cite{shimadzu2023map100} Although it has a very high recovery of around 94\%,\cite{jiao2026map100} its small sample volume (45~mL) and long processing time (20--75 hours) keep its throughput low,\cite{shimadzu2023map100,ikezawa2025map100} so it will be used as the reference for concept selection. The OSIL Microplastic Sampler, intended for marine sample collection, lets a large container of sample water settle naturally,\cite{osilMicroplasticsSampler} but its output must be processed further before spectroscopy.
+
+
+
+
+\begin{table}[H]
+\centering
+\small
+
+\caption{Comparison of commercial products for microplastic sample concentrators.}
+\label{tab:benchmark}
+
+\begin{tabularx}{\textwidth}{@{}L{3.0cm}YYY@{}}
+\toprule
+\textbf{Product} &
+\textbf{Isopore 0.8--10~\textmu m Polycarbonate Filters} &
+\textbf{Shimadzu MAP-100 (reference product)} &
+\textbf{OSIL Microplastic Sampler} \\
+\midrule
+
+Preparation method &
+Flowing sample through filter &
+Digestion of organics, density separation, filtration &
+Buoyancy separation \\
+
+Sample volume &
+--- &
+45~mL &
+50~L \\
+
+Throughput &
+0.4--4~L/min &
+10--40~\textmu L/min
+&
+0.4~L/min \\
+
+Automation &
+No &
+Yes &
+No \\
+
+Cost &
+\$148 per 100 &
+\$14,000 per unit &
+Unknown \\
+
+Downstream analysis compatibility &
+Raman \& FTIR spectroscopy &
+Raman \& FTIR spectroscopy &
+Visual / further processing \\
+
+Microplastic recovery &
+90--99\% (typical filters; no data for these specific filters) &
+94\% &
+Unknown \\
+
+Limitations &
+Cannot separate exclusively microplastics &
+Microplastic test size limited between 0.3--5~mm
+&
+Not compatible with spectroscopy testing \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+% __________________________________________
+% End of Zach's Benchmarking Part
+% __________________________________________
+
+
+% __________________________________________
+% Gabi's Part - Stage 1 Concept Generation
+% __________________________________________
+
+\section{Stage 1 Concept Generation}
+
+Building on the limitations we identified in current sample-preparation methods, we developed four concepts covering acoustic, electrical, filtration, and inertial separation, with the MAP-100 as a commercial reference. Figure~\ref{fig:concepts} shows a schematic of each concept, Table~\ref{tab:conceptdata} documents its operating principle and reported performance, and Table~\ref{tab:concepts} lists its process, advantages, and limitations.
+
+\paragraph{Concept A -- Continuous Acoustic Flow-Through Concentrator.}
+Concept A uses acoustic forces to capture and concentrate microplastics continuously as a water sample flows through the device (Figure~\ref{fig:concepts}a). The sample enters a flow-through chamber with a piezoelectric transducer on one wall and a reflector on the opposite wall, which together set up a standing acoustic wave. Suspended particles experience an acoustic radiation force that pushes them toward the nodes or antinodes of the wave, depending on the particle, where they build up while the cleaned water leaves. Once enough particles have been collected, the field is switched off and the concentrated fraction is released into a smaller volume. This force depends on particle size and on particle density relative to the medium, so it changes from one polymer to another.\cite{perera2022acoustic} An acoustofluidic trap at 2~MHz captured more than 95\% of 85~$\mu$m polystyrene particles at 150~mL/min, although performance dropped during extended operation as temperature shifted the resonance.\cite{vandenbrink2026trap}
+
+\paragraph{Concept B -- Dielectrophoretic Microplastic Concentrator.}
+Concept B concentrates microplastics using dielectrophoresis (DEP) instead of acoustic forces (Figure~\ref{fig:concepts}b). The sample would flow over patterned electrodes driven by an alternating voltage, which generate a nonuniform electric field. A particle that polarizes differently from the water feels a force toward or away from the strongest field, and in negative DEP it is pushed away from the electrode edges toward collection regions, which an electrode design for microplastics has demonstrated.\cite{yamaoka2025electrode} What the study does not establish is performance with large sample volumes, since the force is strongest close to the electrodes, or with sediment and organic matter.
+
+\paragraph{Concept C -- Acoustic Pre-Concentration with Membrane Filtration.}
+Concept C pairs acoustic pre-concentration with membrane filtration (Figure~\ref{fig:concepts}c). An acoustic stage like the one in Concept A would first concentrate the microplastics into a smaller-volume stream while the depleted water is discharged. That stream would then pass through a membrane, where the particles are retained by size exclusion on a surface that can go directly to FTIR or Raman analysis. Recycled polystyrene membranes have achieved greater than 80\% microplastic rejection,\cite{sriani2024polyimide} and 0.45~$\mu$m nylon membranes have been used ahead of ATR-FTIR identification.\cite{gautam2025rural} That said, the exact combined system has not been demonstrated.
+
+\paragraph{Concept D -- Spiral Inertial Microfluidic Concentrator.}
+Concept D relies on spiral inertial microfluidics, without membranes, acoustic fields, or electric fields (Figure~\ref{fig:concepts}d). In a curved microchannel, inertial lift and Dean drag, which comes from the secondary flow that the curvature creates, move larger particles toward an equilibrium position near the inner wall. A split outlet then collects a microplastic-rich stream and a depleted water stream, and the concentrated stream could be recirculated for further enrichment. A portable spiral concentrator built for environmental microplastic samples achieved greater than 90\% recovery and up to 100-fold volumetric concentration,\cite{chen2022portable} and a multiplexed version reached removal efficiencies approaching 99\% at the 10-L scale and about 125~mL/min.\cite{jeon2025spiral}
+
+
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.95, every node/.style={font=\scriptsize}]
+  % chamber
+  \draw[thick] (0,0) rectangle (4,2);
+  % transducer and reflector
+  \fill[orange!70] (0.4,-0.28) rectangle (3.6,0);
+  \node[below] at (2,-0.28) {PZT transducer ($\sim$2 MHz)};
+  \fill[gray!60] (0.4,2) rectangle (3.6,2.22);
+  \node[above] at (2,2.22) {Reflector};
+  % standing-wave nodal planes
+  \foreach \y in {0.5,1.0,1.5} \draw[dashed, blue!60] (0.15,\y) -- (3.85,\y);
+  % trapped particles on nodal planes
+  \foreach \x in {0.9,1.4,1.9,2.4,2.9,3.3} {\fill[red!70!black] (\x,1.0) circle (0.06);}
+  \foreach \x in {1.2,2.2,3.0} {\fill[red!70!black] (\x,0.5) circle (0.06); \fill[red!70!black] (\x+0.2,1.5) circle (0.06);}
+  % flows
+  \draw[-{Latex}, thick] (-1.1,1.0) -- (0,1.0) node[pos=0.35, above] {Sample in};
+  \draw[-{Latex}, thick] (4,1.6) -- (5.1,1.6) node[pos=0.6, above] {Depleted};
+  \draw[-{Latex}, thick, red!70!black] (4,0.4) -- (5.1,0.4) node[pos=0.6, below, align=center] {MP-rich\\(field off)};
+\end{tikzpicture}
+\caption{Concept A: acoustic flow-through trap}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.95, every node/.style={font=\scriptsize}]
+  \draw[thick] (0,0) rectangle (4,1.6);
+  % electrodes
+  \foreach \x in {0.4,0.9,1.4,1.9,2.4} \fill[black!80] (\x,0) rectangle (\x+0.25,0.12);
+  % AC source
+  \draw (1.4,-0.9) circle (0.25);
+  \draw (1.27,-0.9) sin (1.335,-0.82) cos (1.4,-0.9) sin (1.465,-0.98) cos (1.53,-0.9);
+  \draw (1.15,-0.9) -- (0.52,-0.9) -- (0.52,0);
+  \draw (1.65,-0.9) -- (2.27,-0.9) -- (2.27,0);
+  \node[right] at (2.3,-0.9) {AC voltage};
+  % particles pushed upward (nDEP)
+  \foreach \x/\y in {0.7/0.45, 1.2/0.7, 1.7/0.95, 2.2/1.15, 2.7/1.3} {\fill[red!70!black] (\x,\y) circle (0.06);}
+  \draw[-{Latex}, red!70!black] (1.0,0.3) -- (1.0,0.8);
+  \draw[-{Latex}, red!70!black] (2.0,0.3) -- (2.0,0.8);
+  % collection region
+  \draw[dashed, red!70!black] (2.9,1.0) rectangle (3.9,1.55);
+  \node[red!70!black, above] at (3.4,1.6) {Collection region};
+  \draw[-{Latex}, thick] (-1.1,0.8) -- (0,0.8) node[pos=0.35, above] {Sample in};
+  \draw[-{Latex}, thick] (4,0.4) -- (5.1,0.4) node[pos=0.6, above] {Depleted};
+  \draw[-{Latex}, thick, red!70!black] (4,1.27) -- (5.1,1.27) node[pos=0.6, above] {MP-rich};
+  \node[below] at (3.2,-0.05) {Electrodes};
+\end{tikzpicture}
+\caption{Concept B: negative DEP concentrator}
+\end{subfigure}
+
+\vspace{0.6em}
+
+\begin{subfigure}[b]{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.95, every node/.style={font=\scriptsize}]
+  \draw[thick] (0,0) rectangle (2.6,1.6);
+  \node[align=center] at (1.3,0.8) {Acoustic\\pre-concentration\\(as in A)};
+  \draw[-{Latex}, thick] (-1.0,0.8) -- (0,0.8) node[pos=0.4, above] {Sample};
+  \draw[-{Latex}, thick] (1.3,1.6) -- (1.3,2.2) node[above] {Depleted water};
+  \draw[-{Latex}, thick, red!70!black] (2.6,0.8) -- (3.7,0.8) node[pos=0.5, below, align=center] {MP-rich\\stream};
+  % filter holder
+  \draw[thick] (3.7,0.15) rectangle (4.6,1.45);
+  \draw[very thick, blue!70, dash pattern=on 2pt off 1pt] (4.15,0.2) -- (4.15,1.4);
+  \foreach \y in {0.4,0.65,0.9,1.15} \fill[red!70!black] (4.05,\y) circle (0.06);
+  \draw[-{Latex}, thick] (4.6,0.8) -- (5.4,0.8) node[pos=0.5, above] {Filtrate};
+  \node[above, align=center] at (4.15,1.45) {Membrane to\\FTIR/Raman};
+\end{tikzpicture}
+\caption{Concept C: acoustic stage plus membrane}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.95, every node/.style={font=\scriptsize}]
+  \draw[line width=3.2pt, gray!35, domain=0.6:18.85, samples=300, smooth, variable=\t]
+    plot ({0.085*\t*cos(\t r)},{0.085*\t*sin(\t r)});
+  \draw[thin, domain=0.6:18.85, samples=300, smooth, variable=\t]
+    plot ({0.085*\t*cos(\t r)},{0.085*\t*sin(\t r)});
+  \fill[black] ({0.085*0.6*cos(0.6 r)},{0.085*0.6*sin(0.6 r)}) circle (0.07);
+  \draw[-{Latex}] (-1.9,-1.3) node[below] {Inlet (center)} -- ({0.085*0.6*cos(0.6 r)-0.05},{0.085*0.6*sin(0.6 r)-0.05});
+  % outlet split at outer end (t = 6*pi -> point (1.6,0))
+  \draw[-{Latex}, thick, red!70!black] (1.60,0.05) -- (2.6,0.45) node[right, align=left] {MP-rich\\(inner wall)};
+  \draw[-{Latex}, thick] (1.60,-0.05) -- (2.6,-0.45) node[right] {Depleted};
+  \draw[-{Latex}, dashed, red!70!black] (2.4,0.75) to[out=110, in=60] node[above, pos=0.5] {Optional recirculation} (0.15,0.35);
+\end{tikzpicture}
+\caption{Concept D: spiral inertial microfluidics}
+\end{subfigure}
+\caption{Schematics of the four Stage 1 concepts. Red dots and arrows mark microplastics and the microplastic-rich stream. Drawings are conceptual and not to scale.}
+\label{fig:concepts}
+\end{figure}
+
+
+{\footnotesize
+\begin{xltabular}{\textwidth}{@{}L{2.0cm}YYYYY@{}}
+
+\caption{Operating principle and documented performance of the Stage 1 concepts and the MAP-100 reference product.}
+\label{tab:conceptdata}\\
+
+\toprule
+ & \textbf{A -- Acoustic flow-through} & \textbf{B -- Dielectro\-phoretic} & \textbf{C -- Acoustic + membrane} & \textbf{D -- Spiral inertial} & \textbf{MAP-100 reference} \\
+\midrule
+\endfirsthead
+
+\multicolumn{6}{@{}l}{\textit{Table~\ref{tab:conceptdata} (continued)}}\\
+\toprule
+ & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{MAP-100} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+Separating force &
+Acoustic radiation force &
+Dielectrophoretic force &
+Acoustic radiation force, then size exclusion &
+Inertial lift and Dean drag &
+Chemical digestion, density separation, filtration \\
+
+Controlling particle property &
+Size and density relative to the medium\cite{perera2022acoustic} &
+Size and electrical properties relative to the medium &
+Same as A; membrane pore size &
+Size relative to the channel &
+Density relative to NaI solution \\
+
+Key hardware &
+PZT transducer, reflector, flow chamber, signal generator and amplifier &
+Patterned electrodes, AC signal source &
+Acoustic stage, membrane filter holder &
+Spiral microchannels, split outlet, recirculation pump &
+Automated digestion, separation, and filtration unit \\
+
+Reported operating point &
+2~MHz at 150~mL/min\cite{vandenbrink2026trap} &
+Not reported for large volumes\cite{yamaoka2025electrode} &
+0.45~$\mu$m nylon membrane\cite{gautam2025rural} &
+$\sim$125~mL/min harvesting at 10-L scale\cite{jeon2025spiral} &
+45~mL per sample, 20--75~h\cite{shimadzu2023map100,ikezawa2025map100} \\
+
+Reported recovery &
+$>$95\% (85~$\mu$m PS);\cite{vandenbrink2026trap} $>$90\% in laundry effluent\cite{ohori2025high} &
+Not established for environmental samples &
+$>$80\% rejection by membrane\cite{sriani2024polyimide} &
+$>$90\%;\cite{chen2022portable} up to $\sim$99\% removal\cite{jeon2025spiral} &
+92.8--96.8\% (0.5--4~mm)\cite{jiao2026map100} \\
+
+Reported enrichment &
+$>$1000-fold\cite{ohori2025high} &
+Not reported &
+Not reported for the combined system &
+Up to 100-fold volumetric\cite{chen2022portable} &
+Not a concentration step \\
+
+Smallest particles reported &
+2~$\mu$m (EchoGrid)\cite{costa2024echogrid} &
+Not reported &
+Set by membrane pore size &
+Size-dependent; small particles harder to focus &
+0.3~mm\cite{shimadzu2023map100} \\
+
+Reagents &
+None & None & None & None & H$_2$O$_2$, NaI \\
+
+Output to FTIR/Raman &
+Concentrated liquid, filtered onto analysis substrate &
+Concentrated liquid from collection region &
+Particles already on membrane &
+Concentrated liquid stream &
+Particles on filter \\
+
+Main uncertainty &
+Resonance drift with temperature; particle build-up &
+Large-volume throughput; complex matrices &
+Membrane fouling; two stages to integrate &
+Size-dependent focusing; nonplastic particles co-concentrate &
+Slow; small volume; one sample at a time \\
+
+\end{xltabular}
+}
+
+
+{\footnotesize
+\begin{xltabular}{\textwidth}{@{}L{1.7cm}L{3.3cm}YY@{}}
+
+\caption{Stage 1 concepts and MAP-100 reference product: process, advantages, and limitations.}
+\label{tab:concepts}\\
+
+\toprule
+\textbf{Concept} &
+\textbf{Process} &
+\textbf{Advantages} &
+\textbf{Limitations} \\
+\midrule
+\endfirsthead
+
+\multicolumn{4}{@{}l}{\textit{Table~\ref{tab:concepts} (continued)}}\\
+\toprule
+\textbf{Concept} &
+\textbf{Process} &
+\textbf{Advantages} &
+\textbf{Limitations} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+A -- Acoustic flow-through &
+Environmental water $\rightarrow$ acoustic flow chamber $\rightarrow$ acoustic trapping/concentration $\rightarrow$ concentrated MP fraction $\rightarrow$ FTIR/Raman analysis &
+Runs continuously; does not need a chemical density-separation reagent; has shown high particle-capture potential; can concentrate relatively small particles; and could potentially be built into automated sample preparation. &
+Performance depends heavily on particle size and acoustic properties; temperature can affect the resonance; accumulated particles may interfere with long-term operation; and extra equipment is needed to generate and control the acoustic field. \\
+
+B -- Dielectrophoretic &
+Environmental water $\rightarrow$ DEP chamber $\rightarrow$ nonuniform electric field $\rightarrow$ MP concentration/collection region $\rightarrow$ concentrated MP fraction $\rightarrow$ FTIR/Raman analysis &
+Manipulates particles without a membrane; separation can be controlled electrically; no density-separation chemicals are needed; the system could potentially be compact; and DEP has already been applied to microplastic collection. &
+Needs electrodes and electrical control hardware; how well it works depends on the electrical properties of both the particles and the medium; compatibility with environmental samples is not well established; and current evidence says little about large-volume throughput. \\
+
+C -- Acoustic + membrane &
+Environmental water $\rightarrow$ acoustic pre-concentration $\rightarrow$ reduced-volume MP-rich stream $\rightarrow$ membrane filtration $\rightarrow$ captured MPs $\rightarrow$ FTIR/Raman analysis &
+Brings together two established particle-separation mechanisms; acoustic pre-concentration could reduce the volume the membrane has to process; the membrane provides a defined final collection surface; and filtration can be worked into workflows that lead to FTIR characterization. &
+Adds equipment compared with a single-stage system; membranes are still susceptible to fouling and clogging; MPs have to be recovered from the membrane or analyzed after membrane capture; and the proposed combination requires integrating two processes that have each been demonstrated independently. \\
+
+D -- Spiral inertial &
+Environmental water $\rightarrow$ spiral microchannels $\rightarrow$ inertial particle focusing $\rightarrow$ MP-rich outlet + depleted-water outlet $\rightarrow$ optional recirculation $\rightarrow$ concentrated MP sample $\rightarrow$ FTIR/Raman analysis &
+Operates continuously without a membrane; needs no chemical separation reagent; has been demonstrated directly with microplastics and environmental samples; showed high recovery under the conditions tested; can increase concentration through recirculation; and multiplexing offers a path toward higher throughput. &
+Separation performance depends heavily on particle size; very small microplastics may be harder to focus; nonplastic particles with similar physical characteristics may also end up in the concentrated stream; highly contaminated samples may affect the microchannels; and an additional collection/preparation step may still be needed before spectroscopic analysis. \\
+
+MAP-100 reference &
+Environmental sample $\rightarrow$ H$_2$O$_2$ digestion $\rightarrow$ NaI density separation $\rightarrow$ filtration $\rightarrow$ isolated MPs $\rightarrow$ FTIR/Raman analysis\cite{shimadzu2023map100} &
+Highly automated; combines several sample-preparation steps into one device; high reported recovery for the particle sizes tested ($92.8 \pm 2.71$\% for 0.5~mm and $96.8 \pm 1.60$\% for 4~mm particles\cite{jiao2026map100}); limited particle fragmentation; and established compatibility with FTIR/Raman analysis. &
+Long processing time; relatively small sample volume; handles only one sample at a time; requires chemical reagents; targets a relatively large particle-size range compared with some emerging microplastic methods; and has difficulty with high-sediment samples. \\
+
+\end{xltabular}
+}
+
+
+% __________________________________________
+% Gabi's Part - Stage 2 Concept Screening
+% __________________________________________
+
+\section{Stage 2 Concept Screening}
+
+\subsection{Screening Criteria and Concept-Criteria Matrix}
+
+The four concepts from Stage 1 were compared using a concept-criteria matrix to decide which ones should move on to Stage 3. The importance values in Table~\ref{tab:stage2criteria} follow the customer-needs ranking in Section~2, and operational practicality groups several lower-priority needs, which keeps the screening broad. Each concept was rated from 1 to 5, multiplied by the criterion's importance, and summed, and the weighted total is that score divided by the maximum of $22(5)=110$ (Table~\ref{tab:stage2matrix}).
+
+
+\begin{table}[H]
+\centering
+\small
+
+\caption{Stage 2 concept-screening criteria and importance values.}
+\label{tab:stage2criteria}
+
+\begin{tabularx}{\textwidth}{@{}L{4.2cm}C{1.4cm}Y@{}}
+\toprule
+\textbf{Criterion} &
+\textbf{Weight} &
+\textbf{Reason for Inclusion} \\
+\midrule
+
+Expected Particle Recovery &
+5 &
+Measures the expected ability to retain microplastics in the concentrated fraction while limiting particle loss. \\
+
+Concentration Performance &
+5 &
+Evaluates whether the concept can substantially enrich the microplastic concentration and reduce the sample volume. \\
+
+FTIR/Raman Compatibility &
+5 &
+Considers whether the concentrated output can be transferred to the downstream spectroscopy workflow. \\
+
+Environmental-Sample Compatibility &
+4 &
+Evaluates expected performance with realistic samples containing sediment, organic matter, and varied particle properties. \\
+
+Operational Practicality &
+3 &
+Considers operator involvement, reagent requirements, system complexity, cleaning, and maintenance. \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\begin{table}[H]
+\centering
+\small
+
+\caption{Stage 2 concept-criteria screening matrix.}
+\label{tab:stage2matrix}
+
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+
+\textbf{Screening Criterion} &
+\textbf{Weight} &
+\textbf{A} &
+\textbf{B} &
+\textbf{C} &
+\textbf{D} &
+\textbf{MAP-100 Reference} \\
+\midrule
+
+Expected Particle Recovery &
+5 & 4 & 3 & 4 & 5 & 5 \\
+
+Concentration Performance &
+5 & 5 & 2 & 3 & 5 & 2 \\
+
+FTIR/Raman Compatibility &
+5 & 4 & 3 & 5 & 4 & 5 \\
+
+Environmental-Sample Compatibility &
+4 & 3 & 2 & 4 & 4 & 4 \\
+
+Operational Practicality &
+3 & 4 & 3 & 2 & 4 & 3 \\
+
+\midrule
+
+\textbf{Weighted Total (\%)} &
+-- &
+\textbf{80.9\%} &
+\textbf{51.8\%} &
+\textbf{74.5\%} &
+\textbf{89.1\%} &
+\textbf{77.3\%} \\
+
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+
+\subsection{Concepts Advancing to Stage 3}
+
+The Stage 2 screening shows that Concepts A, C, and D should move on to Stage 3, with Concept D highest at 89.1\% and Concepts A and C still competitive at 80.9\% and 74.5\%. Concept B scored 51.8\% and was eliminated due to limited evidence for large-volume concentration and realistic samples, while the MAP-100 scored 77.3\% as a baseline rather than a threshold for advancing. Advancing three concepts also keeps acoustic, hybrid, and hydrodynamic alternatives open for Stage 3.
+
+
+% __________________________________________
+% End of Gabi's Part
+% __________________________________________
+
+
+
+% __________________________________________
+% Kashfy's Part - Stage 3 Concept Selection
+% __________________________________________
+
+\section{Stage 3 concept selection}
+
+\subsection{Stage 3 evaluation criteria and scoring}
+
+Stage 3 compares Concepts A, C, and D against the MAP-100 using seven criteria, each tied to one specification in Section~3 (Table~\ref{tab:stage3criteria}). Particle recovery (25\%) and concentration factor (20\%) received the highest weights because they describe the main purpose of the product, and together with throughput and FTIR/Raman compatibility (15\% each) they make up 75\% of the total. As a result, a concept cannot rank highly mainly because it is cheaper to operate, and cost received only 5\% since no detailed estimate exists yet.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Stage 3 evaluation criteria and weights.}
+\label{tab:stage3criteria}
+
+\begin{tabularx}{\textwidth}{@{}L{4.2cm}C{2.0cm}Y@{}}
+\toprule
+\textbf{Criterion} &
+\textbf{Weight (\%)} &
+\textbf{Reason for inclusion} \\
+\midrule
+
+Particle recovery &
+25 &
+Measures the expected fraction of introduced microplastics retained in the concentrated product stream. \\
+
+Concentration factor &
+20 &
+Measures how effectively the concept can enrich the microplastic concentration while reducing sample volume. \\
+
+Throughput &
+15 &
+Measures the ability to process environmental-water samples within a practical operating time. \\
+
+FTIR/Raman compatibility &
+15 &
+Evaluates whether the concentrated output can be transferred into the existing spectroscopy workflow with minimal additional preparation. \\
+
+Environmental-sample compatibility &
+10 &
+Evaluates expected performance with samples containing sediment, organic material, and particles with varying properties. \\
+
+Operational practicality &
+10 &
+Considers operator involvement, cleaning, maintenance, reagent use, and routine operation. \\
+
+System complexity and estimated cost &
+5 &
+Considers the relative amount of equipment, specialized hardware, and expected system complexity required by each concept. \\
+
+\midrule
+\textbf{Total} &
+\textbf{100} &
+\\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Each concept was scored from 1 to 5, where a score near 3 represents expected performance around the marginal target in Table~\ref{tab:specifications} and a score near 5 represents performance approaching the ideal target. For complexity and cost, a higher score represents a simpler and less expensive system. The weighted score for concept $j$ is $S_j = \sum_i w_i s_{ij}$, where $w_i$ is the weight of criterion $i$ and $s_{ij}$ is the score of concept $j$, so the weighted total is $S_j/500\times 100$.
+
+\subsection{Stage 3 concept-criteria matrix}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Stage 3 concept-criteria matrix for the advancing concepts and MAP-100 reference product.}
+\label{tab:stage3matrix}
+
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+
+\textbf{Evaluation criterion} &
+\textbf{Weight (\%)} &
+\textbf{A} &
+\textbf{C} &
+\textbf{D} &
+\textbf{MAP-100 reference} \\
+\midrule
+
+Particle recovery &
+25 & 5 & 4 & 5 & 5 \\
+
+Concentration factor &
+20 & 5 & 4 & 4 & 2 \\
+
+Throughput &
+15 & 5 & 3 & 4 & 1 \\
+
+FTIR/Raman compatibility &
+15 & 4 & 5 & 4 & 5 \\
+
+Environmental-sample compatibility &
+10 & 3 & 4 & 5 & 4 \\
+
+Operational practicality &
+10 & 4 & 2 & 4 & 3 \\
+
+System complexity and estimated cost &
+5 & 3 & 2 & 3 & 2 \\
+
+\midrule
+
+\textbf{Weighted score} &
+-- &
+\textbf{445} &
+\textbf{370} &
+\textbf{430} &
+\textbf{335} \\
+
+\textbf{Weighted total (\%)} &
+-- &
+\textbf{89.0\%} &
+\textbf{74.0\%} &
+\textbf{86.0\%} &
+\textbf{67.0\%} \\
+
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+As shown in Table~\ref{tab:stage3matrix}, Concept A had the highest score at 89.0\%, with Concept D close behind at 86.0\%, Concept C at 74.0\%, and the MAP-100 at 67.0\%. Concept A received a 3 for environmental-sample compatibility because acoustic behavior can change with particle properties and temperature.\cite{perera2022acoustic,vandenbrink2026trap} Concept D received a 5 there,\cite{chen2022portable,jeon2025spiral} but its concentration-factor score was lowered from 5 to 4, since 100-fold volumetric concentration is not automatically a 100-fold increase in particle concentration once recovery is considered. Concept C was held back by membrane fouling and complexity, and the MAP-100 by its small sample volume and long processing time.\cite{shimadzu2023map100,ikezawa2025map100}
+
+\subsection{Final concept selection}
+
+Based on the Stage 3 matrix, Concept A, the Continuous Acoustic Flow-Through Concentrator, was selected as the final concept. It received the highest possible score in recovery, concentration factor, and throughput, and it avoids the membrane fouling and extra filtration step of Concept C. However, only 15 points out of 500 separate Concepts A and D. Lowering Concept A's recovery score by one point would reduce its score to 420, and raising Concept D's concentration-factor score by one point would raise its score to 450, so either change would place Concept D ahead. As a result, Concept D remains the strongest alternative.
+
+% __________________________________________
+% End of Kashfy's Stage 3 Part
+% __________________________________________
+
+
+
+
+% __________________________________________
+% Zach's Part - Final Product Design
+% __________________________________________
+
+\section{Final Concept Description and Schematic}
+
+\subsection{Final Product Description and Schematic}
+
+The final design is an acoustic flow concentrator that reduces a large volume of sample water to a small volume for Raman/FTIR spectroscopy. Its major components (Table~\ref{tab:components}) were chosen based on an experimental acoustofluidic separator designed by Van den Brink et al.,\cite{vandenbrink2026trap} modified to accommodate a higher sample size and allow for a greater microplastic recovery rate.
+
+The sample water will be kept well-mixed in a stirred reservoir and recirculated, such that the sample removed from the reservoir will be added back in after running through the concentrator, which increases the recovery percentage.\cite{vandenbrink2026trap} A peristaltic pump prevents contamination of the sample by any material in the pump. Since a relatively small change in temperature could decrease the efficiency of the separator,\cite{vandenbrink2026trap} the pump output will flow through a heat exchanger whose cold-water flow is adjusted by a process controller to keep the chamber temperature constant.
+
+The acoustic chamber will be of a symmetrical design, with the flow entering at opposite sides, which is meant to prevent microplastics from avoiding the acoustic waves.\cite{vandenbrink2026trap} The microplastics will be pushed into fixed positions by standing waves from a piezoelectric transducer (PZT) at around 2~MHz, and a valve on the bottom of the chamber will then release the concentrated sample into a collection vessel. Figure~\ref{fig:zach_final_product} shows the schematic of the design, with the chamber in a top-down view.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Major components of the final design.}
+\label{tab:components}
+
+\begin{tabularx}{\textwidth}{@{}L{3.6cm}Y@{}}
+\toprule
+\textbf{Component} &
+\textbf{Specification} \\
+\midrule
+
+Sample reservoir &
+5.1~L tank filled to 5~L, leaving room for air; stirring mechanism; recirculated return line \\
+
+Peristaltic pump &
+Pulsation dampener at the discharge end \\
+
+Heat exchanger &
+Double-pipe design; sample flow in the center tube, cold water in the outer shell; cold-water flow set by a process controller using the chamber outlet temperature (tuned after production) \\
+
+Acoustic concentration chamber &
+SS316L stainless steel; symmetrical, with split inlets on opposite sides and two outlets next to them; concentration region scaled up to 25$\times$25$\times$25~mm; bottom drain valve \\
+
+Piezoelectric transducer &
+PZT-8 disc, 1~mm thick and at least 30~mm in diameter; around 2~MHz; powered by a signal generator and RF power amplifier with built-in power metering\cite{vandenbrink2026trap} \\
+
+Reflector &
+SS316L stainless-steel disc opposite the transducer \\
+
+Collection vessel &
+Below the chamber; disconnected after processing for spectroscopy testing \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{figures/zach_final_product.jpg}
+    \caption{Schematic for final product design. The blue represents the shell of the heat exchanger, where only cold water flows. Arrows represent the direction of fluid flow.}
+    \label{fig:zach_final_product}
+\end{figure}
+
+\subsection{Properties, Performance, and Procedure}
+
+The chamber and reflector will be made of SS316L stainless steel due to its acoustic properties and the lack of a possibility of plastic contamination, and the PZT should be made of PZT-8 due to its superior acoustic performance.\cite{vandenbrink2026trap} The acoustic concentration region will be scaled up to 25$\times$25$\times$25~mm, which should help to handle the greater quantity of microplastics.
+
+The operating procedure for one sample is listed in Table~\ref{tab:procedure}. The run time and the number of runs are starting values, and testing with a finished product could optimize both. Assuming three runs with a similar efficiency (95\%) as Van den Brink et al.'s design, we could expect a concentration factor of roughly 100.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Operating procedure for one sample.}
+\label{tab:procedure}
+\begin{tabularx}{\textwidth}{@{}C{0.8cm}Y@{}}
+\toprule
+\textbf{Step} & \textbf{Action} \\
+\midrule
+1 & Fill the acoustic chamber with sample water to remove all air, and set the pump flow to 150~mL/min. \\
+2 & Turn on the PZT and leave it running for 10--15 minutes so the temperature approaches a steady state, then turn on the temperature process controller. \\
+3 & Vary the signal generator frequency while measuring the power; the frequency at the local power maximum is the resonance frequency of the chamber at its temperature.\cite{vandenbrink2026trap} \\
+4 & Run for about 10 minutes while the microplastics are held in the standing wave. \\
+5 & Stop the pump, shut the inlets and outlets, and turn off the PZT. \\
+6 & Empty the chamber through the bottom valve into the collection vessel. \\
+7 & Repeat steps 1--6; three runs is the starting assumption. \\
+8 & Disconnect the collection vessel for FTIR or Raman testing. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% __________________________________________
+% End of Zach's Final Product Design
+% __________________________________________
+
+
+
+% __________________________________________
+% Sebastian's Part
+% __________________________________________
+
+\section{Change Classification, Societal Impact, Novelty, and Protection Strategy}
+
+\subsection{Sustaining vs. Disruptive Change}
+
+The benchtop product would be a sustaining change to the current workflow for microplastic analysis. A sustaining change improves a product on the measures that current customers already value, while a disruptive change starts out worse on those measures but is simpler or cheaper and opens up a new market. The benchtop product is aimed at the same laboratories that already test water, and it improves what they care about, such as recovery, preparation time, and chemical use, while still using the FTIR or micro-Raman instruments they already own. The current market uses density, filtration, hydrodynamics, and selective dissolution,\cite{rani2023extraction} which require chemicals or multiple separation steps, while acoustic separation would not require chemicals and would decrease the cost to test microplastics in water. Though this would make chemical-based systems such as the MAP-100 seem slower and more expensive, the product does not create a new market or change the analysis step, so it is better described as sustaining.
+
+
+\subsection{Societal Impact}
+
+Societal impacts of the technology can be seen as preventing waste caused by current methods and alerting the public of microplastic contamination. One of the major wastes produced by current separation methods is the chemical solutions and acids used for filtering out microplastics, and though sodium chloride and calcium chloride solutions are easily disposed of, zinc chloride solutions and nitric acid are more harmful.\cite{gunther2024extraction,rani2023extraction,schutze2022salts} Since acoustic separation does not require chemical solutions and acids to separate the plastics, there would be no need to use these solutions in the first place. This matters more now that California requires water agencies to test drinking water for microplastics,\cite{cwea2022microplastics} since every sample prepared with chemicals adds to this waste. Though the benchtop product does not clean the water itself, improved testing will allow wastewater and municipal plants to know if their water is heavily contaminated and to filter it further before it is returned to nature and to the public.\cite{pennstate2025waters,usgsMicroplasticsWaterways} Aside from that, quicker testing will allow commercial labs to offer cheaper tests to private or community properties.
+
+
+\subsection{Novelty Analysis}
+
+Acoustic separation of microplastics on its own is not new, since laboratory devices have already trapped microplastics with standing waves\cite{perera2022acoustic,vandenbrink2026trap,costa2024echogrid,ohori2025high} and a patent covers a filter-free acoustic separator.\cite{patentWO2023142511} The novelty of the benchtop product is in turning this laboratory method into a sample-preparation instrument that a testing laboratory can run routinely. The first novelty is scale. Instead of a laboratory-scale trap, the product processes a 5~L sample by recirculating it through a scaled-up 25$\times$25$\times$25~mm chamber. The second novelty is stability. Since Van den Brink et al.'s trap lost performance as temperature shifted the resonance,\cite{vandenbrink2026trap} the product adds closed-loop temperature control of the chamber and a resonance search before every run, which would keep the trap working over a full sample. The third novelty is that the whole preparation is reagent-free and fast compared to the MAP-100, which needs hydrogen peroxide and sodium iodide and 20 to 75 hours for a 45~mL sample,\cite{shimadzu2023map100,ikezawa2025map100} while the benchtop product runs at 150~mL/min. Based on the benchmarking in Section~4, no commercial product currently delivers a reagent-free, microplastic-rich fraction ready for FTIR or Raman analysis from a liter-scale water sample.
+
+
+\subsection{Protection Strategy}
+
+Since existing patents already cover a sweeping acoustic separator, a separator combining deterministic lateral displacement with dielectrophoresis, and surface acoustic wave chromatography,\cite{patentWO2023142511,patentCN114770800,patentUS10082455} a patent on acoustic separation in general would not be granted. Due to this, a utility patent would focus on what is new about the benchtop product, which is the recirculating, temperature-controlled system and its operating method, including the recirculation loop, the closed-loop cooling of the chamber, and the resonance search and drain cycle. A utility patent fits since the product is a machine and a process with a clear practical use,\cite{usptoUtilityGuidelines} and it would protect the design for up to 20 years. Some parts would be better kept as trade secrets, such as the tuned run time, number of runs, controller settings, and resonance search procedure, since these are hard to reverse engineer from the device and would become public if written into a patent. Process know-how from testing different sample matrices would also stay in-house.
+
+
+% __________________________________________
+% End of Sebastian's Part
+% __________________________________________
+
+
+\newpage
+\renewcommand{\refname}{References}
+\bibliographystyle{achemso}
+\bibliography{references}
+
+\end{document}
+

@@ -1,0 +1,172 @@
+\documentclass[12pt,letterpaper]{article}
+
+% Packages
+\usepackage[margin=1in,headheight=24pt]{geometry}
+\usepackage{fontspec}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xltabular}
+\usepackage{textcomp}
+\usepackage{indentfirst}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,positioning,calc}
+\usepackage{fancyhdr}
+\usepackage[super,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{enumitem}
+
+% Formatting
+\setmainfont{Times New Roman}
+\setstretch{1.2}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{0pt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\captionsetup{labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false}
+
+% Contents
+\renewcommand{\contentsname}{TABLE OF CONTENT}
+\renewcommand{\listfigurename}{TABLE OF FIGURES}
+\renewcommand{\listtablename}{TABLE OF TABLES}
+\renewcommand{\refname}{Bibliography}
+
+% Header and footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Product Design -- Final Report. Fall 2026}
+\fancyhead[R]{\includegraphics[width=2.5in]{figures/UB_logo.png}}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+% Cover page
+\begin{titlepage}
+    \thispagestyle{empty}
+    \noindent\includegraphics[width=4.5in]{figures/UB_logo.png}
+
+    \begin{center}
+        \vspace*{0.55in}
+        {\Large\bfseries CE404: Chemical Engineering Product Design, Fall 2026\par}
+        \vspace{0.2in}
+        {\Large\bfseries Final Report, Design Group 7\par}
+        \vspace{0.55in}
+        {\large Assigned Topic 2: Pollution Reduction Products\par}
+        \vspace{0.2in}
+        {\Large\bfseries Microplastic Benchtop Concentrator\par}
+        \vspace{0.35in}
+        Aymen Ahmad\\
+        Kashfy Gazi\\
+        Sebastian Hernandez\\
+        Radi Imran\\
+        Zachary Paolini\\
+        Gabriel Pin de Jesus
+        \vfill
+        {\large\bfseries Abstract}
+    \end{center}
+
+    A benchtop acoustic concentrator was designed as a proposed sample preparation instrument for FTIR or Raman spectroscopy for microplastics identification. Existing preparation methods and customer needs were reviewed and 4 concepts were compared to the Shimadzu MAP-100. The continuous acoustic fluid flow-through concept got the highest weighted score (89\%). The design chosen includes a recirculating sample loop, stainless steel structure and closed-loop temperature control. The initial manufacturing plan is to produce 25 units per year. The economic baseline requires startup funding of \$284,715 and provides simple payback of 3.43 years at the high sales scenario. The break-even point goes up to 23 units a year, reflecting updated costs for manufacturing and marketing. Particle recovery, operating conditions, production costs and customer demand must be validated before full-scale commercialization can be recommended.
+
+    \vfill
+    \begin{center}
+        {\large\bfseries Fall 2026}
+    \end{center}
+\end{titlepage}
+
+\setcounter{page}{2}
+
+% Amendments
+\section*{Amendments}
+
+\subsection*{Phase 1}
+\begin{itemize}
+    \item Reorganized the original technical background, global context, and product analysis into the final report structure.
+\end{itemize}
+
+\subsection*{Phase 2}
+\begin{itemize}
+    \item Integrated the customer needs, specifications, concept selection, and final product description while retaining the original design and evaluation results.
+\end{itemize}
+
+\subsection*{Phase 3}
+\begin{itemize}
+    \item Consolidated the manufacturing process, material and energy balances, equipment requirements, and scale-up discussion without changing the original calculations.
+\end{itemize}
+
+\subsection*{Phase 4}
+\begin{itemize}
+    \item Integrated the market and economic analyses, retaining the original financial estimates and commercialization recommendation.
+\end{itemize}
+
+\newpage
+
+% Contribution of team members
+\section*{Contribution of the team members:}
+
+\begin{itemize}
+    \item \textbf{Aymen Ahmad:} Existing testing workflows; customer needs and ranking; Phase 3 coordination, recipe, materials and manufacturing operations; initial investment, financing, and fixed costs.
+    \item \textbf{Kashfy Gazi:} Technical background, acoustic separation, spectroscopy, engineering specifications, Stage 3 selection, material and energy balances, market benchmarking and pricing, and Phase 4 coordination.
+    \item \textbf{Sebastian Hernandez:} Market research, change classification, novelty and protection strategies, societal and environmental considerations, and marketing.
+    \item \textbf{Radi Imran:} Phase 1 coordination and background research, project scope and stakeholders, manufacturing process description, and market size and demand.
+    \item \textbf{Zachary Paolini:} Global and regulatory context, competitor benchmarking, final design schematic, manufacturing equipment and PFD, and component and variable-cost estimates.
+    \item \textbf{Gabriel Pin de Jesus:} Sample-preparation limitations, Phase 2 coordination, concept generation and Stage 2 screening, BFD and scale-up analysis, financial models and economic forecast.
+\end{itemize}
+
+\newpage
+% Mentoring meetings
+\section*{Meetings with mentors: }
+
+Three mentor meetings were held:
+\begin{itemize}[leftmargin=1in]
+    \item September 4, 2026: Product ideas discussion.
+    \item October 23, 2026: Phase 3 report review.
+    \item November 20, 2026: Phase 4 report review.
+\end{itemize}
+
+The Phase 2 report was sent to our mentor for review. No meeting was held for Phase 2.
+
+
+
+% Table of contents
+\clearpage
+\tableofcontents
+
+% Table of figures
+\clearpage
+\listoffigures
+
+% Table of tables
+\clearpage
+\listoftables
+
+% Body of report
+\clearpage
+\input{body}
+
+% Bibliography
+\clearpage
+\bibliographystyle{achemso}
+\bibliography{references}
+
+% Appendix I
+\clearpage
+\section*{APPENDIX I -- FIGURES}
+\input{appendix_figures}
+
+% Appendix II
+\clearpage
+\section*{APPENDIX II -- TABLES}
+\input{appendix_tables}
+
+\end{document}

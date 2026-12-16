@@ -1,0 +1,657 @@
+\section{Introduction}
+
+The accurate assessment of microplastics in environmental water is challenging due to the presence of particles of different sizes, shapes, densities, polymer compositions, and degradation states, as well as sediment, minerals, microorganisms, natural organic matter, and many other suspended substances. The U.S. Environmental Protection Agency (EPA) acknowledges that the separation of plastics from organic and inorganic contaminants is a major hurdle for the development of microplastic methodologies. NOAA laboratory protocols also require isolation, separation and cleanup prior to final characterization.\cite{us_epa_microplastics_2022,mausra_laboratory_nodate} As shown in Figure~\ref{fig:identification-workflow}, microplastic analysis is not only one detection process, but several phases.
+
+
+\paragraph*{Identification and Sample Preparation}
+
+Fourier transform infrared (FTIR) and Raman spectroscopy are standard techniques for the chemical identification of microplastics since both provide molecular-vibration spectra that can be compared with reference spectra to identify polymer composition. \cite{ivleva_chemical_2021} These methods perform the downstream identification step whose effectiveness depends on the state of the sample submitted to the device. Prior to analysis of individual particles, the environmental debris and other interfering substances must be minimized. The EPA says analysis of microplastics is a labor-intensive process that requires filtration, chemical pretreatment and the removal of extraneous substances before characterization. \cite{us_epa_assessing_2023}
+
+The product presented in this report is intended to address the upstream preparation problem, not to replace FTIR, Raman or other identification methods. Its purpose is to concentrate a large volume of environmental water sample into a smaller particle-enriched fraction for subsequent cleanup and spectroscopic studies. The function needed was first defined without taking into account the concentration mechanism. We considered filtration, density-dependent separation, hydrodynamic techniques, acoustic manipulation and other means as possibilities to achieve this.
+
+This final report for CE404 covers the assessment of existing products, customer needs, concept selection, production method and financial feasibility.
+
+\section{Global context}
+
+\paragraph*{Scientific and Regulatory Definitions}
+
+Scientists usually describe microplastics as solid particles of polymer less than 5 mm across, though there is some disagreement about what the smallest size should be. Koelmans et al. note that particles smaller than about 1~$\mu$m are usually defined separately as nanoplastics. \cite{koelmans_microplastics_2019} The U.S. Environmental Protection Agency (EPA) studies define microplastics as plastic fragments ranging from 5 mm to 1 nm, and particles smaller than 1~$\mu$m are classified as nanoplastics. \cite{us_epa_microplastics_2022} Microplastics can be primary particles that are produced intentionally at a very small size and secondary particles that are formed by degradation and fragmentation of larger plastic materials. \cite{us_epa_microplastics_2022}
+
+The scientific definitions may differ from the regulatory definitions, which may be narrower. The European Union's REACH regulation defines synthetic polymer microparticles as solid polymers that are incorporated within or on the surface of particles of 5 mm or less, and fiber-like particles that are 15 mm or less. Where analytical techniques cannot measure the quantities of the small particles, the regulation imposes minimum size limits of 0.1~$\mu$m for particle sizes and 0.3~$\mu$m for the length of fibrous particles when enforcing the restriction. \cite{noauthor_commission_2023} These distinctions are relevant to product design in that the particle-size spectrum addressed by a monitoring or regulatory approach determines the collection, concentration, and identification capabilities that are needed.
+
+\paragraph*{Particle Characteristics and Environmental Aging}
+
+Environmental microplastics are heterogeneous particles. They differ in polymer composition, size, morphology, density and degradation state. In the freshwater and drinking-water research reviewed by Koelmans et al., the most frequently reported were polyethylene (PE) and polypropylene (PP), followed by P, polyvinyl chloride (PVC) and polyethylene terephthalate (PET). Common morphologies were fragments, fibers, films, foams and pellets. \cite{koelmans_microplastics_2019} This variability is shown in Figures~\ref{fig:shape-frequency} and \ref{fig:polymer-frequency}. These properties affect sample preparation, as particle morphology affects filtration and transport, and polymer density determines whether particles remain suspended or settle.
+
+When plastics enter the environment, changes occur that impact particle behavior. The surface chemistry of microplastics can be changed by aging and weathering processes, resulting in the creation of new surface functional groups and the colonization of the particles by microorganisms to form biofilms. These changes can affect aggregation, transport, interaction with pollutants and other environmental processes. \cite{liu_surface_2023} Microplastics with biofilms may sorb contaminants differently than pristine particles, suggesting that environmental particulates may behave differently than pristine polymer particles studied in controlled laboratory environments. \cite{wang_biofilm-developed_2021} Such increased variability is important for the proposed product, as candidate concentration techniques need to be tested on real environmental samples, rather than pristine polymer standards.
+
+\paragraph*{Environmental Sources and Monitoring Context}
+
+Microplastics enter aquatic systems through several pathways. Laundering synthetic textiles can release large numbers of fibers, with measured release rates varying substantially among different fabrics. \cite{cai_systematic_2020} Tire abrasion is another important source; one urban stormwater study found that tire-wear particles accounted for approximately 95\% of the particles detected at the sampled locations. \cite{ziajahromi_microplastics_2023} Additional sources include fragmented packaging and consumer products, industrial plastic losses, and the continued degradation of plastic debris already present in the environment. \cite{us_epa_microplastics_2022}
+
+Wastewater treatment captures much of the microplastic load entering municipal systems but does not eliminate it. Murphy et al. measured a decrease from 15.70 particles/L in influent to 0.25 particles/L in final effluent, corresponding to a 98.41\% reduction, while the large treated-water flow still resulted in an estimated discharge of approximately 65 million particles per day. \cite{murphy_wastewater_2016} Microplastics have also been reported in source water, treated drinking water, bottled water, rivers, lakes, groundwater, and wastewater. \cite{koelmans_microplastics_2019,noauthor_microplastics_nodate}
+
+Reported concentrations can vary substantially because studies use different sampling methods, particle-size cutoffs, preparation procedures, and identification techniques. Only four of the 50 freshwater and drinking-water studies reviewed by Koelmans et al. satisfied all of their proposed quality criteria, while broader reviews have similarly identified inconsistent collection, processing, quantification, and identification methods as barriers to comparison between studies. \cite{koelmans_microplastics_2019,elkhatib_acritical_2020} EPA has therefore identified standardized collection, extraction, quantification, and identification methods as an important research need, while NSF has highlighted low-cost methods for concentrating and rapidly measuring micro- and nanoplastics in aquatic systems. \cite{us_epa_microplastics_2022,noauthor_critical_2020} These limitations further establish the need for a reliable concentration step before downstream microplastic identification.
+
+\subsection{Current deficiencies of existing products}
+
+\paragraph*{Sample Collection and Laboratory Preparation}
+
+The methods of collection are governed by the context of sampling and the specific particle-size spectrum being sampled. Surface-water investigations generally employ trawl-based samplers, whereas pump-based systems with progressively finer sieves may be used in river, wastewater, and various water-quality assessments. The prominent techniques include traditional manta trawl, rapid AVANI trawl, adjustable-depth MuMi sampler and pump-driven cascade-sieve apparatuses. \cite{noauthor_manta_nodate,eriksen_microplastic_2018,montoto-martinez_comparison_2022,bryksa_high_2024} The main operational differences are summarized in Table~\ref{tab:water-collection}.
+
+Once in the laboratory, additional preparation is typically necessary before spectroscopic identification. Chemical digestion can be used to remove organic substances. Density separation is often used to separate plastic particles from heavier mineral matter. \cite{stock_sampling_2019} The sequence needed is dependent upon the sample matrix and can take quite a bit of time to process especially for samples with sediment or heavy organic content. \cite{stock_sampling_2019,cavalcante_analytical_2026} These preparatory phases represent the part of the current workflow, where the most benefit from a specialized concentration apparatus could be expected.
+
+\paragraph*{Existing Sample-Preparation Systems}
+
+Commercial and research systems have been developed to reduce the need for manual sample preparation. The MAP-100 combines digestion, density separation and filtration into one software-controlled process, instead of requiring each step to be done separately. \cite{noauthor_analysis_nodate,scientific_map-100_nodate} This process is depicted in Figure~\ref{fig:map100-workflow}. The system reduces the need for operator intervention but still uses chemical reagents and density separation. The guidelines mention limitations for samples with large quantities of sand or mud. \cite{scientific_map-100_nodate}
+
+The Munich Plastic Sediment Separator (MPSS) was designed for density separation of microplastics from sediment in a sediment vessel, standpipe and partitioned chamber. \cite{imhof_novel_2012} Its effectiveness further emphasizes the necessity of evaluating separation systems with real-world environmental samples. Zobkov and Esiukova reported near 97\% extraction efficiencies for synthetic reference particles, but only 13--39\% for microplastics extracted from natural marine sediments, where the presence of organic matter and other environmental substances hindered the separation process. \cite{zobkov_evaluation_2017} This difference means that performance using clean or laboratory generated particles may not be a good representation of performance in real world environmental settings.
+
+\paragraph*{Filtration and Sample Cleanup}
+
+Microplastic analysis today can involve a number of steps from water sampling to spectroscopic detection and there is no one universal preparation protocol that is appropriate for all sample matrices. \cite{stock_sampling_2019} Filtration is a common technique for separating out and concentrating particles in water. Preliminary sieving / bulk filtration: removal of larger substances. Finer membrane filtration: capture of smaller suspended particles. Particle size classes can be separated and the load on individual filters reduced by using a sequence of filters with progressively smaller pore sizes. \cite{schymanski_analysis_2021} Jacob et al. in a controlled experiment filtered a 1~L PET-in-water sample with vacuum filtration on a 0.8~$\mu$m membrane before Raman analysis and rinsed the filtration apparatus afterward to improve particle transfer. \cite{jacob_towards_2024}
+
+Samples with a significant amount of organic material or sediment may require additional remediation. Chemical digestion is used to remove organic matter while attempting to preserve microplastics, using oxidative, alkaline and enzymatic procedures. \cite{stock_sampling_2019} These techniques involve trade-offs between treatment time, organic matter removal, cost and potential polymer degradation. Concentrated saline solutions can then be used for density separation of plastic particles from heavier mineral substances. NaCl is inexpensive and has low toxicity, but may not efficiently recover higher density polymers. NaI offers higher solution density at a higher cost, and ZnCl$_2$ offers high density but is corrosive and dangerous. \cite{stock_sampling_2019}
+
+The extracted particles are usually collected on an appropriate substrate or filter for FTIR or Raman analysis after purification and separation. \cite{schymanski_analysis_2021} The precise workflow is dependent on the sample matrix, with relatively clean water requiring fewer steps than wastewater or samples with a high content of sediment and organic material. Figure~\ref{fig:microplastic-workflow} shows a summary of this general preparation procedure.
+
+\paragraph*{Particle Recovery and Contamination}
+
+Although these techniques allow for the isolation of microplastics for identification, each additional preparation step may lead to particle loss or contamination. Smaller filter pore sizes will increase retention of small particles, but may also reduce the rate of filtration, and increase chances for clogging or overloading of the filter. \cite{schymanski_analysis_2021} Recovery can also decrease in a multistage process. A methodology including sampling, oxidative treatment, density separation, subsampling and $\mu$-Raman analysis was assessed by Weber and Kerpen. The mean recoveries were $27 \pm 10\%$ for polypropylene (PP) and $78 \pm 14\%$ for polyvinyl chloride (PVC). The recovery of PP particles from 20 to 50~$\mu$m decreased to only 9\%. \cite{weber_underestimating_2023}
+
+Sample management adds further losses and contamination risks. Particles can stick to containers and filtration apparatus during transfer. During laboratory procedures, airborne particles and fibers can contaminate the sample. Therefore, equipment rinses, covered samples, filtered water, controlled work environments, and procedural blanks are often used to maximize recovery and minimize contamination. \cite{schymanski_analysis_2021,jacob_towards_2024}
+
+\paragraph*{Processing Time and Reproducibility}
+
+Complex samples requiring digestion or multiple separation and filtration steps may take a considerable time to prepare. Wastewater and sludge samples are particularly problematic as the high organic load may necessitate multiple digestion steps before spectroscopic analysis. \cite{cunsolo_optimising_2021} Differences in preparation method may also decrease reproducibility. Müller et al. compared microplastic measurements from 17 laboratories across eight countries and found large differences both between analytical methods and among laboratories using similar methods. \cite{muller_microplastic_2020}
+
+Together, these constraints indicate that sample preparation and concentration are important areas for improvement. While a benchtop concentrator may not always obviate the need for digestion, filtration or spectroscopic identification, the reduction of initial water volume to a more concentrated particle fraction may reduce subsequent handling and preparation needs.
+
+\subsection{Legislation, regulation and incentives}
+
+\paragraph*{Regulatory Actions}
+
+As the presence of microplastics in water and other ecosystems has been more and more demonstrated, government action has escalated. An early federal effort in the United States was the Microbead-Free Waters Act of 2015, which prohibits the manufacture and interstate commerce of rinse-off cosmetics containing intentionally added plastic microbeads. The legislation defines a plastic microbead as a solid plastic particle of 5 mm or less in size that is used for exfoliating or cleansing. \cite{commissioner_microbead-free_2024} The rule targets one source of primary microplastics, but it represents an early action the federal government took to reduce the discharge of tiny plastic particles into wastewater systems.
+
+Most recently, microplastics were added to the list of contaminants in the draft Sixth Contaminant Candidate List (CCL 6), released in April 2026 by the Environmental Protection Agency (EPA) \cite{us_epa_draft_2022}. The CCL lists contaminants that are not currently regulated by national primary drinking-water standards but are known or likely to occur in public water systems and that may require regulation under the Safe Drinking Water Act in the future. Microplastics are not currently regulated in national drinking-water standards, but their presence on the CCL 6 highlights the need for reliable analytical techniques and consistent monitoring data in any future regulatory actions.
+
+\paragraph*{Standardization of Microplastic Analysis}
+
+California has taken another step toward standardizing monitoring of microplastics in drinking water. In 2022, the California State Water Resources Control Board introduced a policy handbook to provide a consistent methodology for the analysis and reporting of microplastics in drinking water. The state developed standardized protocols for the extraction and quantification of microplastic particles by Raman and infrared spectroscopy. \cite{california_microplastics_drinkingwater_nodate} These measures demonstrate that standardization is not only relevant for the definitive spectroscopic identification, but also for the preparatory and extraction processes that define the particles finally delivered to the analytical instrument.
+
+Discrepancies in microplastic analysis methodologies are becoming the subject of international standards. ISO 24187:2023 provides basic principles for the analysis of microplastics in environmental matrices, such as particle-size classification, sampling methods, sample preparation and evaluation of representative sample quantities. \cite{noauthor_iso_nodate} The standard defines basic analytical criteria intended to improve the uniformity and to enable a more reliable comparison of results obtained by different methods.
+
+\paragraph*{Implications for Product Development}
+
+The demand for consistent microplastic sample preparation is increasing due to such regulatory and standardization activities. As monitoring requirements continue to grow, laboratories will need techniques that can evaluate environmental water samples with accurate particle recovery and compatibility with existing downstream identification protocols. The proposed benchtop concentrator could achieve this requirement by implementing a reproducible upstream concentration process.
+
+\section{Market analysis}
+
+\subsection{Size of the market and target}
+
+The proposed concentrator is designed for a stand-alone sample preparation step for environmental testing laboratories before Fourier transform infrared (FTIR) or Raman analysis. The product would not replace these instruments but would concentrate the suspended microplastics into a smaller liquid fraction and minimize the handling associated with traditional preparation techniques. The aim of the apparatus is to determine whether the advantages of the extra equipment would justify the cost of its purchase and upkeep to laboratories. This distinction is important because a technical requirement does not automatically create demand for apparatus. The California State Water Resources Control Board (SWRCB) reports that current methods to analyze microplastics are expensive and time-consuming. \cite{swrcb2025} However, the proposed concentrator has not yet been demonstrated to function or to be cost-effective under normal laboratory conditions. Given the outstanding technical uncertainties of the design, the market viability has to be assessed.
+
+California is the principal benchmark market. The number of accredited laboratories in California's Environmental Laboratory Accreditation Program dropped to 475 in 2023 from 626, the California Water Environment Association (CWEA) said.\cite{cwea2023laboratories,swrcb2024} Please take note that these numbers are for the setup of the entire environmental testing framework and not the number of labs testing microplastics or planning to buy the proposed product as of now.
+
+The State Water Board's 2025 drinking-water initiative revealed that only three laboratories were certified to test drinking-water samples for microplastics, and the complexity and cost of current methods halted the proposed monitoring program.\cite{swrcb2025} Potential users may be other research and environmental laboratories but their instrument capabilities, testing capacities and purchasing intentions are not verified. The present laboratory numbers are not enough to provide a good estimate of potential buyers.
+
+Phase 3 estimated an annual output of 25 concentrators but this is a production number and not a sales forecast. Table~\ref{tab:sales_scenarios} gives examples of annual sales figures at or below this threshold for a preliminary economic evaluation. The values are assumptions for sensitivity analysis, not derived from customer interviews or purchase contracts. The following income and profitability assessments show the variation of economic results with demand and thereby the uncertainty.
+
+\subsection{End-users and customers}
+
+Potential customers include commercial environmental testing laboratories, municipal drinking water and wastewater treatment facilities, governmental laboratories and university research groups. The main users will be the technicians and analysts who are involved in sample preparation. Usually the laboratory managers and procurement departments are responsible for acquiring the equipment. Water authorities may create a demand for testing services without directly purchasing a concentrator. Therefore the number of organizations collecting samples is not to be taken as the number of potential customers for apparatus.
+
+The most relevant clients would be those that currently perform or plan to perform microplastic identification through FTIR or Raman spectroscopy and have enough volume of water samples in their laboratories to make a dedicated concentration process economically viable. Factors affecting their purchasing decisions were particle recovery, contamination control, sample processing capability, compatibility with current methods and total cost. Laboratory credentials also restrict regulatory assessments. State laboratory certification programs are used to assess drinking-water conformity, according to the U.S. Environmental Protection Agency (EPA).\cite{epa2026} The proposed device is therefore not suitable for regulatory purposes unless the required method validation and laboratory approval are carried out.
+
+\subsection{Benchmarking analysis}
+
+Microplastic samples are prepared via a series of steps including field collection, particle filtration and chemical separation. The equipment used for these activities cannot be judged by cost alone, as each has a different function. Table~\ref{tab:phase4_competitors} summarizes features, functionalities, and public pricing of three commercial options and the proposed benchtop concentrator. The nearest commercial analog to laboratory sample preparation prior to spectroscopic examination is the Shimadzu MAP-100.
+
+Membrane filtration is a cost effective way to collect suspended particles. Isopore polycarbonate membranes (0.8~$\mu$m, 47~mm) are available from MilliporeSigma at a cost of \$216 per 100-pack.\cite{milliporesigma_isopore} The cost listed is for the membranes only and does not include the cost of filtration apparatus or other materials or labor. The membranes also filter by particle size, so they can't tell the difference between microplastics and other suspended materials. MAP-100 requires a more complex preparation protocol, which includes digestion with hydrogen peroxide, density separation with sodium iodide and subsequent filtration.\cite{shimadzu2023_announcement,shimadzu2023map100} The sample volume is 45~mL and it isolates particles in the range of 0.3--5 mm.\cite{shimadzu2023map100} This performance is a benchmark for the existing apparatus and does not so far show comparable recovery in an acoustic concentration system.
+
+The OSIL Microplastics Sampler is designed for field collection and primary volume reduction, not for laboratory processing of samples. It collects approximately 50~L of water and by settling concentrates the sample to a 5~L residual fraction.\cite{osil_microplastics} The benchtop apparatus proposed here is for a later stage of the process, where water is circulated through an acoustic chamber and a concentrated liquid fraction is collected for further analysis. It does not have the digestion, density separation and final filtration capabilities of the MAP-100. The main advantage is that you can concentrate a good amount of water before the next preparation steps. But there is no empirical data on the recovery of particles, the level of contamination and the processing time of the finished concentrator.
+
+Table~\ref{tab:benchmark} includes the concept-screening evaluation and the original pricing assumptions. The MAP-100 was retained as the standard for concept evaluation because of its ability to perform laboratory sample preparation prior to spectroscopy. The concept evaluation is based on the stated processing time of 20--75 hours for a 45~mL sample.\cite{shimadzu2023map100,ikezawa2025map100} The price indicators subsequently issued in the market valuation are not a verified U.S. selling price.
+
+\subsection{Marketing strategies}
+
+Identification of research and environmental laboratories is needed for the promotion of the product. Advertising methods such as television and radio are not as appropriate given the specialized consumer demographic. Exhibitions and trade fairs such as Pittcon, the Technical Exhibition and Conference of the Water Environment Federation and the Society of Environmental Toxicology and Chemistry provide opportunities to connect with potential clients and researchers.\cite{pittcon,weftec,setac} Presentations can cover the research behind the benchtop concentrator, and an exhibitor booth provides a direct means of product promotion.\cite{pittcon2026_numbers}
+
+Digital platforms, such as a corporate website, can be used to bring together research, specifications and application of the device in one repository, enabling consumers to compare the concentrator to competing offerings.\cite{kaplan2020_website} Collaborating with suppliers of FTIR and Raman instrumentation can help both parties to promote their product.\cite{forbes2024_crosspromotion} GlobalSpec and LabNotes are two examples of lab newsletters that provide additional opportunities for reaching out to the target consumers.\cite{globalspec,brandtech_newsletters}
+
+Table~\ref{tab:marketing_budget} presents a first yearly budget for marketing. Pittcon's 2027 exhibition has a fully equipped booth package of 10 by 10 ft for \$4,900.\cite{pittcon2027_booth} The remaining costs are planning provisions. The budget assumes participation in one exhibition annually to limit expenses.
+
+The societal and ecological implications of the use of the benchtop concentrator depend on the response of governmental agencies and treatment facilities to the data output from the concentrator and its analytical companion. The acoustic concentration system may allow agencies and laboratories to prepare water samples for analysis more efficiently. The information gained could assist agencies and treatment plants in more accurately identifying sources of contaminated water, assessing treatment options and warning the public of potential contamination. However, the device does not remove microplastics from the ecosystem and has yet to be empirically proven to be effective. Its ecological footprint is further compounded by its manufacturing process, energy usage and disposal of concentrated samples. The EPA's ongoing work to address microplastics in drinking water could increase the demand for tools that allow their detection and study.\cite{epa2026_microplastics}
+
+\section{Ideas for a new product}
+
+The available products demonstrate that the preparation of microplastic samples is currently addressed using either automated conventional processing or tools for individual collection and filtration. The closest direct commercial comparison is the MAP-100, but it works by digestion, density separation and filtration. Other products reduce sample volume or separate out particles by size but do not independently generate a clean, concentrated microplastic fraction.
+
+This presents an opportunity for a compact benchtop device for rapid concentration of environmental water samples before downstream preparation and identification. Preferred advantages are reduced sample volumes, reduced particle loss and contamination, reduced operator involvement, and reduced dependence on chemical separation reagents. These features are design goals, not proven product specifications. Candidate concentration schemes were evaluated for their ability to fulfill these requirements.
+
+Microplastics need to be separated from large volumes of water before they can be identified. The proposed product is a benchtop system that uses acoustic concentration to separate microplastics, while reducing particle loss and manual handling. Thus the system has to do only the sample preparation. The identification will be done with Fourier-transform infrared (FTIR) or Raman spectroscopy on instruments already owned by the lab. Microplastic focusing depends on particle size and density of the medium,\cite{perera2022acoustic} so operating conditions and sample limits of the system have also to be specified in the project.
+
+The design scope includes sample introduction, acoustic concentration, collection of the enriched fraction, transfer to analysis and cleaning and contamination control between samples. Recovery is one of the most important parts of the scope, as it differs substantially between particle types and size ranges,\cite{weber_underestimating_2023} and a step that holds on to some particles better than others would bias the final measurement.
+
+\section{Customer/stakeholders approach strategies}
+
+Since there was no direct contact with the customers, the initial customer needs were derived from published research, laboratory protocols and manufacturer information. If access is given, interviews will be held with technicians and managers. \textbf{So far, there has been no feedback from the target clientele. All customer requirements in this report are based on published literature and have not been verified by laboratory technicians, analysts, or managers.}
+
+\subsection{List of customer needs}
+
+The requirements are derived from the stakeholder groups identified in Section~3.2 and based on our Phase 1 findings. For each group, we followed a water sample from its arrival to the FTIR or Raman apparatus and queried its needs at every step. We combined two of the 13 candidate requirements, recovery and minimal particle loss, as they apply to a single measurement. This leads to the 12 requirements, as described in Table~\ref{tab:needs}, in the form of an outcome to ensure that the terminology translates directly into the specifications.
+
+\subsection{Rank of customer needs}
+
+The significance level of each requirement was set to a value between 1 and 5. A rating of 5 means the product does not fulfill its main function or the enriched sample does not permit accurate identification if the requirement is not met. A rating of 4 means outcomes get worse or acceptance is very limited. A rating of 3 influences workload or procurement and allows trade-offs; a rating of 2 is a convenience with only indirect evidence; a rating of 1 is negligible. The justification of the ranking is given in Table~\ref{tab:ranking}. Ties were given to the need that more directly affects the reliability of the results.
+
+Recovery, concentration, and FTIR/Raman-compatible output score 5. Without these the product fails. Blanks allow a lab to determine if there is contamination and correct it. Contamination is still at 4. There are constraints on the ranking. There is no customer information to support it, and positions 4--7 may be interchanged with minor data changes.
+
+\textbf{The document lists 12 requirements, 7 specifications, 5 Stage 2 criteria, and 7 Stage 3 criteria, with Table~\ref{tab:trace} mapping each requirement across all four. Seven requirements have measurable specifications and each criterion in Stage 3 is judged against one of these. Contamination and repeatability are concept-agnostic so the testing protocol requires their enforcement through blanks and repeated trials rather than the matrix. Currently, the use of reagents, ease of operation and space requirements have no reliable measures and remain qualitative. Stage 2 employed five broad criteria, because the concepts from Stage 1 were too premature to evaluate throughput or cost, thus relegating lower priority requirements to operational feasibility until Stage 3 delineated them.}
+
+\section{Product specifications and metrics}
+
+The seven quantitative measures, one for each Stage 3 criterion in Section~8, are derived from the client requirements and presented in Table~\ref{tab:specifications}. The marginal values are preliminary design limits, the ideal values are desired performance and both are suggested criteria, not empirical results.
+
+Recoveries should be demonstrated by size range and polymer type to ensure that a high aggregate value is not masking poor performance for specific particles. Extraction efficiencies of nearly 70\% for particles smaller than 180~$\mu$m and 82\% for particles larger than 180~$\mu$m have been reported at a flow rate of 12~mL/min,\cite{perera2022acoustic} informing a marginal target of 70\%, while a recovery rate of over 90\% in laundry effluent endorses a 90\% optimal target.\cite{ohori2025high} However, these results cannot be extrapolated to the proposed design and the recovery should be evaluated in conjunction with the concentration factor.
+
+The matrix recovery ratio evaluates the performance of the concept on real water, especially given the significant reduction in recovery seen in natural samples.\cite{zobkov_evaluation_2017} The budgetary constraint of \$14,000 was based on the original Phase 2 MAP-100 pricing estimate. That estimate is not an established U.S. selling price. The later market assessment in Section~3.3 gives the updated pricing context.
+
+\section{Product concepts}
+
+Based on the limitations we identified in current sample-preparation methods, we developed four concepts that include acoustic, electrical, filtration and inertial separation, using the MAP-100 as a commercial benchmark. Figure~\ref{fig:concepts} shows a diagram of each concept, Table~\ref{tab:conceptdata} lists its operational principle and documented performance, and Table~\ref{tab:concepts} lists its process, benefits and drawbacks.
+
+\paragraph{Concept A -- Continuous Acoustic Flow-Through Concentrator.}
+Concept A utilizes acoustic forces to continuously trap and concentrate microplastics as a water sample flows through the device (Figure~\ref{fig:concepts}a). The sample is placed in a flow-through cell with a piezoelectric transducer on one side and a reflector on the other, which together form a standing acoustic wave. An acoustic radiation force acts on the suspended particles, driving them to either the nodes or antinodes of the wave, depending on the type of particle, and thus concentrating them as the depleted water flows out. When enough particles have gathered the field is removed and the concentrated fraction is delivered into a smaller volume. This force depends on the size of the particles and their density relative to the medium, so that it varies from one polymer to another.\cite{perera2022acoustic} The 2~MHz acoustofluidic trap was able to trap over 95\% of the 85~$\mu$m polystyrene particles with a flow rate of 150~mL/min. Nevertheless, its efficiency was reduced during extended operation due to the resonance shift by the temperature.\cite{vandenbrink2026trap}
+
+\paragraph{Concept B -- Dielectrophoretic Microplastic Concentrator.}
+Concept B uses dielectrophoresis (DEP) to collect microplastics instead of acoustic forces (Figure~\ref{fig:concepts}b). The specimen would be passed over patterned electrodes activated by an alternating voltage and creating a nonuniform electric field. A particle with a different polarization than water will experience a force that pulls it toward or pushes it away from the strongest field, and in negative dielectrophoresis it is pushed away from the edges of the electrode and into collection areas, as shown by an electrode configuration for microplastics.\cite{yamaoka2025electrode} The study does not establish performance with large sample volumes, since the forces are largest near the electrodes, or in the presence of sediment and organic material.
+
+\paragraph{Concept C -- Acoustic Pre-Concentration with Membrane Filtration.}
+Concept C combines acoustic pre-concentration with membrane filtration (Figure~\ref{fig:concepts}c). First, it would use an acoustic platform such as Concept A to concentrate the microplastics into a smaller flow volume as the depleted water is discharged. Then, the stream would be passed through a membrane where the particles would be retained by size exclusion on a surface that can be directly analyzed by FTIR or Raman. Recycled polystyrene membranes were found to reject microplastics with an efficiency of over 80\%.\cite{sriani2024polyimide} 0.45~$\mu$m nylon membranes were used before ATR-FTIR analysis.\cite{gautam2025rural} But the particular integrated system has yet to be demonstrated.
+
+\paragraph{Concept D -- Spiral Inertial Microfluidic Concentrator.}
+Concept D is based on spiral inertial microfluidics, without the use of membranes, acoustic fields or electric fields (Figure~\ref{fig:concepts}d). In curved microchannels, the inertial lift and the Dean drag, resulting from the secondary flow induced by the curvature, move larger particles to a stable position near the inner wall. A split outlet then collects a concentrated flow of microplastics and a depleted flow of water. The concentrated flow can be recycled for further concentration. A mobile spiral concentrator for environmental microplastic samples achieved greater than 90\% recovery and up to a 100-fold increase in volumetric concentration,\cite{chen2022portable} and a multiplexed variant reached removal efficiencies close to 99\% at a 10-L scale and approx. 125~mL/min.\cite{jeon2025spiral}
+
+\section{Concept-criteria matrix: own products and competitors}
+
+\paragraph*{Screening Criteria and Concept-Criteria Matrix}
+
+The four Stage 1 concepts were evaluated by means of a concept-criteria matrix to determine which concepts would proceed to Stage 3. The significance values in Table~\ref{tab:stage2criteria} follow the customer-needs hierarchy presented in Section~5. Operational feasibility is an aggregation of several lower priority requirements and therefore has a wide scope for screening. Each idea was scored from 1 to 5, then multiplied by the criterion significance and aggregated. The weighted total was that score divided by the maximum of $22(5)=110$ (Table~\ref{tab:stage2matrix}).
+
+\paragraph*{Concepts Advancing to Stage 3}
+
+The evaluation at Stage 2 shows that Concepts A, C and D are eligible to proceed to Stage 3. Concept D is leading with 89.1\%, but Concepts A and C are still viable with 80.9\% and 74.5\% respectively. Concept B was disqualified due to insufficient evidence of high-volume concentration and authentic samples, scoring 51.8\%. The MAP-100 achieved a score of 77.3\% and served as a baseline, not as a criterion for progression. Advancing three concepts simultaneously keeps acoustic, hybrid and hydrodynamic options open in Stage 3.
+
+\paragraph*{Stage 3 evaluation criteria and scoring}
+
+In Stage 3 we assess Concepts A, C and D against the MAP-100 using seven criteria, each aligned with a specification in Section~6 (Table~\ref{tab:stage3criteria}). Particle recovery (25\%) and concentration factor (20\%) were the most important as they include the main objective of the product and with the throughput and FTIR/Raman compatibility (15\% each) make 75\% of the overall evaluation. Thus, a concept cannot be ranked high mainly because of its lower operational costs. The financial aspect gets only 5\% as no comprehensive estimate was provided.
+
+Each concept was rated 1 to 5, with a score close to 3 indicating expected performance at the marginal target in Table~\ref{tab:specifications} and a score close to 5 indicating expected performance close to the optimal target. For complexity and cost, the higher the score, the simpler and cheaper the system would be. The weighted score of concept $j$ is computed as $S_j = \sum_i w_i s_{ij}$, where $w_i$ is the weight of criterion $i$ and $s_{ij}$ is the score of concept $j$, resulting in a weighted total of $S_j/500 \times 100$.
+
+\paragraph*{Stage 3 concept-criteria matrix}
+
+The results in Table~\ref{tab:stage3matrix} show that Concept A achieved the highest score with 89.0\%, followed by Concept D with 86.0\%, Concept C with 74.0\%, and MAP-100 with 67.0\%. Concept A was assigned a score of 3 for environmental-sample compatibility. Acoustic behavior is dependent on the characteristics of the particles and the temperature.\cite{perera2022acoustic,vandenbrink2026trap} Concept D scored 5 for environmental-sample compatibility,\cite{chen2022portable,jeon2025spiral} but its concentration factor rating was reduced from 5 to 4 because a 100-fold concentration by volume does not necessarily equate to a 100-fold increase in particle concentration when recovery is taken into account. Concept C had the problem of membrane fouling and complexity, and MAP-100 was limited by the small volume of sample and long processing time.\cite{shimadzu2023map100,ikezawa2025map100}
+
+\section{Final product choice}
+
+Concept A, the Continuous Acoustic Flow-Through Concentrator, was the final concept selected in the Stage 3 matrix. It received the highest scores for recovery, concentration factor and throughput. It also avoided membrane fouling and the additional filtration stage of Concept C. However, Concepts A and D are separated by only 15 of the 500 points. If Concept A's recovery score were lowered by one point, it would fall to 420, and if Concept D's concentration-factor score were raised by one point, it would rise to 450, either of which would put Concept D ahead. Therefore, Concept D is the strongest alternative.
+
+\paragraph*{Final Product Description and Schematic}
+
+The final design is an acoustic flow concentrator that reduces a large volume of sample water to a small volume for Raman/FTIR spectroscopy. The major components (Table~\ref{tab:components}) were chosen based on an experimental acoustofluidic separator developed by Van den Brink et al.,\cite{vandenbrink2026trap} with modifications to allow a larger sample volume and to improve the efficiency of microplastic recovery.
+
+The water sample is thoroughly stirred in a stirred reservoir and is recirculated so that the sample withdrawn from the reservoir, after passing through the concentrator, is returned to the reservoir, thereby increasing the recovery rate.\cite{vandenbrink2026trap} A peristaltic pump limits contact with the internal components but the wetted tubing must be validated for contamination. A slight change in temperature may decrease the efficiency of the separator.\cite{vandenbrink2026trap} To keep the temperature in the chamber constant, the output of the pump will be circulated through a heat exchanger, the flow of cold water being controlled by a process controller.
+
+To avoid microplastics escaping the acoustic waves, the acoustic chamber will be symmetrically configured, and the flow will enter from opposite sides.\cite{vandenbrink2026trap} A piezoelectric transducer (PZT) at about 2~MHz will generate standing waves to move the microplastics to static positions. A valve at the bottom of the chamber will release the concentrated sample into a collection vessel. The schematic of the design is shown in Figure~\ref{fig:zach_final_product}, showing the chamber from a bird's-eye view.
+
+\paragraph*{Properties, Performance, and Procedure}
+
+The chamber and reflector will be made of SS316L stainless steel for its acoustic properties and reduced possibility of plastic contamination. The PZT will be made of PZT-8 for its increased acoustic efficiency.\cite{vandenbrink2026trap} The acoustic concentration region will be scaled up to 25$\times$25$\times$25~mm. This is useful to handle a larger quantity of microplastics.
+
+The procedure to process a single specimen is listed in Table~\ref{tab:procedure}. The duration of operation and the number of runs are initial parameters and evaluation of a completed product may improve both. Assuming three runs and a similar efficiency (95\%) as the design by Van den Brink et al., we could expect a concentration factor of about 100. This is not a verified recovery or throughput for the recirculating system.
+
+\subsection{Sustaining or disruptive change}
+
+The benchtop product would be a sustaining change in the current workflow of microplastic analysis. A sustaining change makes a product better, according to what existing customers care about. A disruptive change initially performs poorly by those criteria, but is simpler or cheaper, and so creates a new market. The benchtop unit is designed for the same laboratories that are currently doing water testing and helps improve their priorities such as recovery, time to prepare, and amount of chemicals used while using their existing FTIR or micro-Raman instruments. Current market methods are density separation, filtration, hydrodynamics and selective dissolution,\cite{rani2023extraction} which require chemicals or many stages of separation. Acoustic separation would eliminate the need for chemicals in the concentration step and potentially reduce sample preparation costs. This may render chemical systems such as the MAP-100 slower and more expensive by comparison. However the product does not create a new market or change the analytical phase and hence is more properly described as sustaining.
+
+\subsection{Strategies to protect the final product choice}
+
+\paragraph*{Novelty Analysis}
+
+The idea of using acoustics to separate microplastics is not new, as laboratory equipment has already been demonstrated to capture microplastics by means of standing waves.\cite{perera2022acoustic,vandenbrink2026trap,costa2024echogrid,ohori2025high} Also, there is a patent for a separator that can work without filters.\cite{patentWO2023142511} The benchtop device's innovation is to convert this laboratory technique into a sample preparation tool that can be routinely used by a testing laboratory. The first innovation is about scale. Instead of a laboratory-scale trap, the product is designed to handle a 5~L sample by recirculating it through an enlarged chamber of 25$\times$25$\times$25~mm. The other innovation is stability. As the resonance changes with temperature, the effectiveness of the trap of Van den Brink et al. decreases.\cite{vandenbrink2026trap} We implement a closed-loop temperature regulation of the chamber and a resonance search before each operation to keep the trapping performance over the whole sample. Third, the acoustic concentration process is designed to be reagent-free and faster than the MAP-100, which requires hydrogen peroxide and sodium iodide and takes 20 to 75 hours for a 45~mL sample,\cite{shimadzu2023map100,ikezawa2025map100} while the proposed benchtop device has a circulation rate target of 150~mL/min. The products reviewed do not provide an equivalent proposed liter-scale acoustic concentration function as assessed in Section~3.3.
+
+\paragraph*{Protection Strategy}
+
+Since there are patents on a sweeping acoustic separator, a separator that integrates deterministic lateral displacement with dielectrophoresis, and surface acoustic wave chromatography,\cite{patentWO2023142511,patentCN114770800,patentUS10082455} it is improbable that a patent would be issued for acoustic separation per se. Thus, a utility patent would focus on the novel elements of the benchtop product, i.e., the recirculating, temperature-controlled system and method of operation, including the recirculation loop, the closed-loop cooling of the chamber, and the resonance search and drainage cycle. Since this is a machine and a process that has a clear practical application a utility patent is appropriate.\cite{usptoUtilityGuidelines} It could protect the design for a maximum of 20 years. Some elements are best kept as trade secrets such as the optimized run time, the number of runs, the controller configurations, and the resonance search methodology. These are difficult to reverse engineer from the device and would be revealed if disclosed in a patent. The know-how obtained from the analysis of different sample matrices would be kept in-house.
+
+\section{Manufacturing process}
+
+\subsection{Recipe for manufacturing process: components, materials, operations}
+
+\paragraph*{Major Components and Materials}
+
+The chamber and reflector are specified as SS316L stainless steel. This material has previously been used in this application, as stainless steel channels and tubes have been used to acoustically concentrate microplastics.\cite{perera2022acoustic,vandenbrink2026trap} The composition of the 316L alloy is 16--18\% chromium, 2--3\% molybdenum for better corrosion resistance and low content of carbon to protect welds against intergranular corrosion.\cite{sandmeyer2023alloy316} Metal also follows the guidance to replace plastic laboratory equipment with glass or metal.\cite{brander2020qa}
+
+The transducer is a PZT-8 disk, a hard Navy Type III ceramic for high-power transmitters.\cite{sensortechhardpzt} The commercial Navy Type III material APC 880 has a mechanical quality factor of 1000 and a dielectric loss of 0.4\%, so energy dissipation as heat is minimal.\cite{apcproperties} The resonance in thickness mode is simply the frequency constant divided by the disk thickness; so the vendor's value of 2110 Hz$\cdot$m gives roughly 2.1 MHz for a 1 mm disk, consistent with the 2 MHz design.\cite{apcproperties} The effectiveness of the resonator depends on thickness matching, so it is necessary to measure the installed frequency.\cite{lenshof2012resonators}
+
+\paragraph*{Bill of Materials and Component Quantities}
+
+The parts for one complete concentrator are listed in Table~\ref{tab:aymen_bom} and grouped into subassemblies so that no part is repeated, and the same structure is shown in Figure~\ref{figure_1}. The chamber and reflector are the only parts manufactured, due to the specific geometry of their design. All other parts are off-the-shelf or a custom order (TBD supplier). The recipe is obtained by the combination of Tables~\ref{tab:aymen_bom} and~\ref{tab:aymen_operations}. Since there was no chamber drawing, a 50 $\times$ 50 $\times$ 55 mm blank was assumed with a 25 $\times$ 25 $\times$ 25 mm acoustic zone, giving a 12.5 mm margin on each side for each 50 mm dimension. This results in a blank mass of about 1.09 kg and a chamber structure weighing at most 0.963 kg before machining of the ports and mounting elements (Section~\ref{sec:balances}).\cite{sandmeyer2023alloy316}
+
+\paragraph*{Manufacturing Requirements}
+
+The basis for the calculation is a completed and tested single concentrator. The team has not identified a production goal, and for planning purposes has assumed a figure of 25 units per year, roughly 5\% of the 475 accredited California laboratories identified in an industry report from 2023. This is not a validated demand estimate.\cite{cwea2023laboratories} The estimated blanks require approx. 1.17 kg of SS316L per piece, which amounts to 29.1 kg per year, not taking into account cutting losses or defects.
+
+Table~\ref{tab:aymen_operations} shows the operations for every stage of the block flow diagram. The work-hardening characteristics of 316L require the use of sharp tools, slower speeds, large feeds and efficient lubrication during machining.\cite{sandmeyer2023alloy316} The parts are then washed, passivated in nitric or citric acid and rinsed according to ASTM A967.\cite{astm2017a967} The transducer should not be subjected to high temperatures during installation, as the manufacturer restricts its operation to 155 $^\circ$C, i.e. half of its Curie temperature of 310 $^\circ$C.\cite{apcproperties} The fabricated trap was manufactured by metal 3D printing,\cite{vandenbrink2026trap} but surfaces produced by laser powder bed fusion have Ra values of approximately 10 $\mu$m or higher, with loose or partially fused powder on downward facing surfaces which may retain particles.\cite{vu2024lpbf} Machining is considered as the base method and 3D printing is considered as a substitute when the internal flow passages cannot be machined.
+
+There are no quality requirements or chamber tolerances established so far so the drawings have to specify the cavity dimensions and the orientation of the transducer and reflector surfaces. Each unit must pass a leak test, a resonance test, and a procedural blank test to check whether it introduces particles,\cite{brander2020qa} and the electronics should meet IEC 61010-1 standards for laboratory equipment.\cite{iec2016_61010} The chamber envelope, tubing and valve counts and transducer mounting technique remain assumptions. The PZT-8 values are based on vendor test specimens not universally applicable to different configurations.\cite{apcproperties}
+
+In the technical production base a commercially available casing is used. A different cost assumption in Section~11.5 is the economic baseline that includes an outsourced injection-molded enclosure and tooling. This revision has not been approved as the final enclosure design. The stock sizes in the technical BOM and the priced BOM are different. Both are tentative and have to be matched with the complete drawings and vendor estimates.
+
+\subsection{Block Flow Diagram and Simplified Process Flow Diagram}
+
+\label{sec:manufacturing}
+
+\paragraph*{Manufacturing Process Overview}
+
+Manufacturing includes receipt of components, fabrication of custom metal parts, assembly of instruments, and function validation. Manufacturing does not include routine preparation of environmental samples after delivery. The basis is one approved concentrator at a projected rate of 25 units per year (see Section~10.1). The chamber and reflector are machined from SS316L using CNC and then deburred, cleaned, passivated and inspected, while the remaining components are purchased in the quantities shown in Table~\ref{tab:aymen_bom}. Selection of suppliers, detailed schematics, machining times and acceptance criteria have to be confirmed.
+
+\paragraph*{Manufacturing and Assembly Sequence}
+
+\textbf{Material preparation and inspection.} The manufacturing process starts by receiving the SS316L blanks from Table~\ref{tab:aymen_bom} and the purchased components. The incoming checks confirm material documentation, component quantities, physical dimensions and electrical compatibility. The reservoir volume and the dimensions and frequency of the transducer are design parameters, not proven manufacturing tolerances.
+
+\textbf{Chamber and reflector fabrication.} The chamber cavity, inlet and outlet connections, bottom collection opening and mounting features are manufactured by CNC milling, and the reflector is machined to an estimated diameter of 35~mm and a thickness of 5~mm. For the material balance, the initial cavity volume is the 25$\times$25$\times$25~mm acoustic region, but the final design will dictate the configuration of the finished walls and port. Components are deburred, cleaned, passivated according to ASTM A967/A967M, rinsed and inspected.\cite{astm2017a967} Metal shavings and scrap are collected separately from used cutting fluid and by-products from cleaning.
+
+\textbf{Fluid-system assembly.} The agitated reservoir is connected to the peristaltic pump, pulsation dampener and heat exchanger, and then the flow splits to two chamber inlets. The chamber outlets return the sample back to the reservoir. Four isolation valves seal the ports before the bottom drain valve discharges the concentrate into a collection vessel. The sample pathway uses glass and stainless steel wherever possible, contains a qualified pump tube and appropriate seals and has a separate cooling-water circuit. Cleaning, leak checks and procedural blanks assess contamination introduced by the built system.\cite{brander2020qa}
+
+\textbf{Acoustic and control-system integration.} The PZT-8 transducer and reflector are located on opposite sides of the chamber, with the transducer connected to the signal generator and radio-frequency (RF) power amplifier. A temperature sensor and controller at the outlet control the flow of cooling water through the heat exchanger, as heating can change the acoustic resonance and reduce trapping.\cite{vandenbrink2026trap} During the prototype assessment, it's necessary to check the attachments, connections, face alignment and the controller settings.
+
+\textbf{Functional testing and final preparation.} Each unit is tested for leaks, circulation, resonance sweep and temperature response. Procedural blanks are used to evaluate the introduction of particles by the equipment and a sample with a known concentration of particles is used to evaluate recovery and enrichment. The temporary timetable includes a circulation rate of 150~mL/min, a warm-up period of 10--15~min and three intervals of trapping for 10~min each. It is only a framework for planning, not established acceptance standards. Section~\ref{sec:balances} allows a minimum of 6~L of distilled water per unit dedicated to sample charging and rinsing. The retrieved particles are analyzed by Raman spectroscopy. The test liquids used are collected and the instrument is cleaned for transport.
+
+\paragraph*{Block Flow Diagram Discussion}
+
+The five phases, from receipt to conclusive testing are encapsulated in Figure~\ref{figure_2} and their key inputs and outputs are listed in Table~\ref{tab:manufacturing_stages}. The acquired parts are sent to their respective assembly stages and the chamber and reflector originate from fabrication. The chamber and reflector labels on the top branches of the BFD indicate their entry into the fluid-system assembly and acoustic integration, but both are fabricated in the fabrication stage (Table~\ref{tab:aymen_bom}). Manufacturing also generates chips, offcuts and used process fluids which are recorded in the balances and waste inventory, although they are not itemized separately.
+
+\paragraph*{Simplified Process Flow Diagram (PFD)}
+\label{sec:pfd}
+
+\paragraph*{Manufacturing Process Flow}
+
+Figure~\ref{figure_3} shows a simplified PFD with more details of the sequence described in Section~\ref{sec:manufacturing}. The PFD describes major operations, material flows and utility connections. The PFD is for one manufactured concentrator. SS316L inventory goes to CNC machining, fabricated parts go to assembly and chips and offcuts leave as a separate stream. Procured acoustic and control components and acquired fluid-system components enter assembly in the quantities given in Table~\ref{tab:aymen_bom}.
+
+The consolidated unit is then evaluated functionally. At this point the shown reservoir, chamber and heat exchanger are part of the product being tested and not part of the manufacturing equipment. The water for the test and rinsing is supplied by a water distillation apparatus. The extracted sample is analyzed by a Raman spectrometer. Cooling water circulates in a circuit separate from the sample. Deburring, passivation, inspection and cleaning are required but are not shown as individual symbols. The provisional power inputs are 3--4~kW for CNC machining, 1.5~kW for the distiller, and 80~W for Raman analysis. These provisional power values are useful for a first estimate of energy needs but do not reflect average operational loads.
+
+\paragraph*{Process Streams and Operating Requirements}
+
+Table~\ref{tab:phase3_streams} lists the streams using the bill of materials and the calculations presented in Section~\ref{sec:balances}. The PFD shows all the labels, S-01 thru S-12. S-11 and S-12 are the approved product and rejected or reprocessed units leaving acceptance testing. The steel quantities are calculated geometrically and the water quantities are tentative provisions for preliminary testing.
+
+S-07 includes the transfer of distilled water from the water preparation stage to testing; if distillation is performed on-site, both feed water and distillation residues must be included in the total water inventory. Cutting-fluid and passivation inputs and spent outputs are auxiliary streams not tagged on the simplified PFD. S-10 groups test and rinse wastewater for accounting only, without mixing chemically different wastes. The circulation rate of 150~mL/min is a test parameter rather than a fresh-water supply or production rate. Electricity is accounted for separately. The baseline does not include any internal material recycling. External scrap recycling and utility reuse are included in Section~\ref{sec:recycles}.
+
+\paragraph*{Material and Energy Balances}
+\label{sec:balances}
+
+\paragraph*{Calculation Basis and Assumptions}
+
+The basis is a single accepted concentrator, with annual amounts calculated at the assumed output of 25 units. For steel computation, a density of 7.90~g/cm$^3$ is used for SS316L. Chamber blank is 50$\times$50$\times$55~mm, cavity is 25$\times$25$\times$25~mm, reflector blank is 40~mm diameter and 8~mm thickness, and reflector is 35~mm diameter and 5~mm thickness.\cite{sandmeyer2023alloy316} It assumes no permanent rejects and does not include saw kerf, stock allowances in excess of the specified blanks and machining of ports or mounting features. The nominal test uses a 5~L working sample and three 10~min trapping periods at a provisional flow rate of 150~mL/min with an initial provision of at least 6~L of distilled water for test and rinse. Additional blanks, system priming, or repeat tests may require more. Equipment running times, transducer and pump loads, coolant conditions and masses of purchased components are not specified and maintained as variables.
+
+\paragraph*{Manufacturing Material Balance}
+
+The stainless-steel balance is
+
+\begin{equation}
+m_{\mathrm{SS,in}}
+=m_{\mathrm{chamber}}+m_{\mathrm{reflector}}
++m_{\mathrm{scrap}}+m_{\mathrm{reject}}.
+\label{eq:ss_balance}
+\end{equation}
+
+All terms are in kg per accepted unit. With dimensions in cm and density in g/cm$^3$, the chamber stock mass is
+
+\begin{equation}
+m_{\mathrm{chamber,stock}}
+=\frac{(7.90)(5.0)(5.0)(5.5)}{1000}
+=1.08625\ \mathrm{kg}.
+\label{eq:chamber_stock}
+\end{equation}
+
+Removing the assumed cavity gives
+
+\begin{equation}
+m_{\mathrm{cavity}}
+=\frac{(7.90)(2.5)^3}{1000}
+=0.12344\ \mathrm{kg}.
+\label{eq:cavity_mass}
+\end{equation}
+
+The chamber mass before additional port and mounting machining is therefore approximately $1.08625-0.12344=0.96281$~kg. For the reflector blank and finished disc,
+
+\begin{equation}
+m_{\mathrm{reflector,stock}}
+=\frac{(7.90)\pi(2.0)^2(0.8)}{1000}
+\approx0.07942\ \mathrm{kg},
+\label{eq:reflector_stock}
+\end{equation}
+
+\begin{equation}
+m_{\mathrm{reflector}}
+=\frac{(7.90)\pi(1.75)^2(0.5)}{1000}
+\approx0.03800\ \mathrm{kg}.
+\label{eq:reflector_finished}
+\end{equation}
+
+The combined stock requirement is approximately 1.16567~kg per unit (1.17~kg in Section~10.1), the combined finished-part mass is at most 1.00082~kg, and the minimum machining scrap is
+
+\begin{equation}
+m_{\mathrm{scrap,min}}
+=1.16567-1.00082
+\approx0.16485\ \mathrm{kg/unit}.
+\label{eq:scrap_min}
+\end{equation}
+
+Further removal for ports, threads, mounting features, or finishing increases scrap and lowers finished-part mass, so the usable mass yield is bounded by
+
+\begin{equation}
+Y_{\mathrm{SS}}
+=\frac{m_{\mathrm{chamber}}+m_{\mathrm{reflector}}}
+       {m_{\mathrm{SS,in}}}
+\leq\frac{1.00082}{1.16567}
+\approx0.859.
+\label{eq:ss_yield}
+\end{equation}
+
+The 85.9\% value is an upper bound on geometric material yield, not a measured acceptance rate. At 25 units per year, the same basis gives approximately 29.14~kg/year of stock and at least 4.12~kg/year of machining scrap before additional losses. Purchased-component masses are not yet available, so the total instrument mass cannot be calculated.
+
+\paragraph*{Test-Water and Particle Balances}
+
+The 25$\times$25$\times$25~mm acoustic region has a geometric volume of 15.625~mL, which does not establish the chamber hold-up or the volume drained after trapping. The collection vessel of at least 50~mL assumes three nominal fractions of about 15.6~mL each, to be checked against the final chamber and draining procedure. Because the chamber outlets return water to the reservoir, the pump throughput for three 10~min trapping intervals is
+
+\begin{equation}
+V_{\mathrm{circulated}}
+=(0.150\ \mathrm{L/min})(3)(10\ \mathrm{min})
+=4.50\ \mathrm{L}.
+\label{eq:circulated}
+\end{equation}
+
+This equals 0.90 turnovers of the 5~L working sample, excluding warm-up and filling or draining; it is not fresh-water consumption and does not establish a particle recovery. The test-system water balance is
+
+\begin{equation}
+V_{\mathrm{water,in}}+V_{\mathrm{makeup}}
+=V_{\mathrm{collected}}+V_{\mathrm{discharged}}
++V_{\mathrm{retained}}+V_{\mathrm{loss}}.
+\label{eq:water_balance}
+\end{equation}
+
+For the initial 6~L allowance, a fully drained test with negligible loss produces approximately 6~L of liquid outputs, including the collected fractions, which must not be counted again as wastewater. At 25 units per year, this is at least 150~L/year of distillate, excluding additional blanks, repeated tests, cleaning, and cooling water; on-site distillation also consumes feed water for distiller residuals and losses. Particle recovery and concentration factor require separate measurement. If $N_0$ is the initial number of test particles and $N_{\mathrm{collected}}$ is the number in the collected fraction, then
+
+\begin{equation}
+\eta_N=\frac{N_{\mathrm{collected}}}{N_0},
+\qquad
+CF=\frac{N_{\mathrm{collected}}/V_{\mathrm{collected}}}
+         {N_0/V_0}
+=\eta_N\frac{V_0}{V_{\mathrm{collected}}}.
+\label{eq:particle_performance}
+\end{equation}
+
+These expressions assume a consistent counting method with blank correction and must account for particles left in the reservoir, deposited on wetted surfaces, or lost during collection. Recovery and enrichment are therefore acceptance-test measurements, not consequences of the geometric volume ratio.
+
+
+\paragraph*{Energy Balance}
+
+Manufacturing electricity includes fabrication, powered assembly, water preparation, and acceptance testing. For average electrical input $P_i$ in kW and operating time $t_i$ in hours,
+
+\begin{equation}
+E_{\mathrm{manufacturing}}=\sum_i P_i t_i
+\label{eq:manufacturing_energy}
+\end{equation}
+
+is expressed in kWh per accepted unit; rejects and repeated operations increase the energy allocated to each accepted product. Nameplate or diagram power values are preliminary estimates, not measured average demand. Using the provisional loads in Figure~\ref{figure_3}, the CNC contribution is approximately $(3\mbox{--}4)t_{\mathrm{CNC}}$~kWh and the Raman contribution $0.080t_{\mathrm{Raman}}$~kWh, with times in hours; the 80~W Raman value is a PFD assumption until a model is selected. The RF amplifier, signal generator, pump, stirrer, controller, cooling utilities, and powered finishing operations require additional terms. The 10--15~min warm-up plus three 10~min trapping intervals gives a preliminary acoustic-test period of 40--45~min, before handling, resonance adjustment, and retesting.
+
+The candidate Durastill 46C is listed with a 1.5~kW heating element and a rated output of up to 12~US~gal/day, approximately 45.4~L/day.\cite{durastill46c} At that rate, producing 6~L requires
+
+\begin{equation}
+t_{\mathrm{distiller}}
+\approx\frac{6}{45.4/24}
+\approx3.17\ \mathrm{h},
+\label{eq:distiller_time}
+\end{equation}
+
+giving a heater-only estimate of
+
+\begin{equation}
+E_{\mathrm{distiller,heater}}
+\approx(1.5)(3.17)
+\approx4.8\ \mathrm{kWh/unit}.
+\label{eq:distiller_energy}
+\end{equation}
+
+This screening estimate assumes rated output with the heater energized throughout and excludes startup, the fan and controls, additional water demand, and storage losses. It is not the total manufacturing electricity, which still requires machining and testing times and the remaining loads. Distillation electricity is counted once, as water preparation. The cooling-water heat removal during testing is
+
+\begin{equation}
+\dot Q_{\mathrm{cooling}}
+=\dot m_c c_{p,c}(T_{c,\mathrm{out}}-T_{c,\mathrm{in}}).
+\label{eq:cooling_duty}
+\end{equation}
+
+For water near room temperature, using $c_{p,c}\approx4.18\times10^3$~J/(kg$\cdot$K) and density approximately 1~kg/L gives
+
+\begin{equation}
+\dot Q_{\mathrm{cooling}}\,[\mathrm{W}]
+\approx69.7\,\dot V_c\,[\mathrm{L/min}]\,
+\Delta T_c\,[\mathrm{K}].
+\label{eq:cooling_volumetric}
+\end{equation}
+
+Coolant flow and temperature rise have not been specified, so this duty remains parametric. Acoustic stability motivates cooling, but the RF electrical input alone does not establish the heat transferred to the coolant,\cite{vandenbrink2026trap} and any cooling pump or chiller electricity must be added separately.
+
+\subsection{Main Equipment of the manufacturing process}
+
+\paragraph*{Equipment Selection}
+
+The machinery was selected to minimize the number of different devices and processes. This section covers the main equipment used to build the chambers, prepare the water and verify performance. Standard hand tools used during assembly are not included.
+
+It is suggested that the chamber and reflector plate be fabricated on a computer numerical control (CNC) milling machine, due to the need for precise, custom-made metal features. The standard is CNC milling, which can make the cavity, ports and threaded connections with the right tools. An alternative that was explored was the metal additive process, laser powder bed fusion (LPBF), used for the reported trap.\cite{vandenbrink2026trap} Candidate options include the Langmuir Systems MR-1 and the Tormach 1100MX,\cite{langmuirmr1,tormach1100mx} with estimated budgets ranging from about \$10,000 for a configured MR-1 to \$50,000 for a Tormach 1100MX setup. These are not quotes, because final cost is a function of configuration, tooling, workholding, and installation. No mill has been selected.
+
+Water for equipment verification, procedural blanks, and rinsing will be provided by a water distiller and its output must be tested for contamination before use. The Durastill 46C distillation head costs about \$2,000, not counting a storage tank and other accessories.\cite{durastill46c} Whether distilling water on site is better than purchasing laboratory water remains to be seen. A Raman spectrometer would identify and quantify the particles: a sample with a known concentration of microplastic is run through the concentrator and the resulting fraction is analyzed. No model has been chosen. The apparatus and technique used in the acceptance evaluation should be suitable to the sample preparation, polymers and particle dimensions.
+
+\paragraph*{Equipment Specifications and Operating Requirements}
+
+The CNC mill must be able to accommodate the 50 $\times$ 50 $\times$ 55 mm chamber blank, the reflector blank, and provide sufficient workholding and tool access, as well as perform milling, drilling and threading on SS316L. The mill selection should be made after the final tolerances and surface finish requirements are finalized on the drawings. As a baseline, the production timeline requires the distiller to provide a minimum of 6 liters per unit, which includes the 5 liters for the working sample and an initial rinse allowance. If the number of concentrators produced per hour is $R$, then the baseline average demand would be $6R$ liters per hour, excluding cleaning water and losses. The Raman spectrometer will have to support a validated protocol for the retrieved particles but the electrical specifications, the length of time it will be in operation and the throughput are yet to be determined. Table~\ref{tab:zach_equipment} describes the specs, inputs and expected waste for each item.
+
+For the financial baseline, Raman instrument time is contracted out rather than purchasing a spectrometer. Section~11.5 deals with contract machining, but the CNC mill is still an internal capital asset.
+
+\subsection{Waste management in the manufacturing process}
+
+\label{sec:recycles}
+
+\paragraph*{Material Recycles}
+
+The largest measurable potential for recovery is from SS316L machining scrap with a minimum of 0.165~kg/unit or about 4.12~kg/year, increasing with the addition of ports, finishing, stock cutting and rejects. Chips and offcuts must be separated from mixed waste and handled according to the recycler's specifications for cutting-fluid contamination. External recycling is an output of the material balance; no internal reintegration of usable inventory is assumed.
+
+The test process recirculates test water within the concentrator, so the cumulative pump throughput is not indicative of the fresh water demand. Reuse between tests is a separate decision since water with test particles or cleaning residues is not inherently suitable for subsequent samples or procedural blanks and must be evaluated according to a specified cleaning and contamination-control protocol.\cite{brander2020qa} The baseline therefore does not account for any reduction in the 6~L allowance due to reuse.
+
+\paragraph*{Energy Recycles}
+
+There is no specific heat recovery system provided. Machining, distillation and electrical testing generate heat, but no viable recovered-energy stream has been identified and the sample heat exchanger is used for heat dissipation rather than energy recovery. A closed cooling-water system can cut down on use of fresh water, but it costs electricity for the pumps or chillers. The basic energy balance makes no allowances for recovered energy.
+
+\paragraph*{Waste Streams and Waste Management}
+
+The expected waste streams and quantities that can be estimated at this moment are given in Table~\ref{tab:waste_management}. The estimate of metal scrap is based on the assumed geometry. The approximately 6 liters of liquid output only refers to the first completely drained test. Cleaning and passivation agents, cutting fluids, distillation residues and cooling water are not included in that allowance and have to be quantified during prototype production.
+
+Waste mitigation should focus on accurate machining, rigorous inspection before final assembly, reliable connections and contamination control in an effort to avoid unnecessary rework and repeated testing. The production log must record the stock dispensed, the mass of finished parts, scrap, rejects, freshwater usage, collected liquids and electricity consumption per approved unit, which will allow replacing the geometry-based limits with measured values.
+
+\paragraph*{Materials and Manufacturing Impacts}
+
+The main ecological impacts of manufacturing activities occur during the production of materials, consumption of energy, consumption of water, and generation of waste. An evaluation from cradle to gate for each approved concentrator would include raw materials and procured components, their transportation and manufacturing, assembly and testing, but is incomplete due to the lack of supplier material data, component footprints, operational durations and transportation distances.
+
+The chamber and reflector need 1.17 kg of SS316L material per unit before losses, and the reservoir is made of borosilicate glass. This effect can be mitigated by a steel vendor who has documented recycled content and a reduced carbon footprint. But recycled content alone does not determine an emission factor, which must match the product purchased and the manufacturing process.\cite{outokumpu2025buyersguide} For example, Outokumpu reports an average carbon footprint in 2024 of 1.6 kg CO$_2$e per kg of stainless steel, which gives us\cite{outokumpu2025buyersguide}
+
+\begin{equation}
+G_{\mathrm{steel,illustrative}}
+= (1.17\ \mathrm{kg/unit})
+  (1.6\ \mathrm{kg\ CO_2e/kg})
+\approx 1.9\ \mathrm{kg\ CO_2e/unit}.
+\label{eq:sebastian_steel_impact}
+\end{equation}
+
+This only applies to the chamber and reflector stock and not to any other elements, manufacturing energy or testing, and needs to be replaced with product specific data once a supplier is selected. Stainless-steel shavings need to be collected separately and sent to a recycling facility. Collection and transport of shavings are included in the assessment parameters. No recycling credit should be deducted unless there is a uniform allocation approach.
+
+\paragraph*{Water Use and Wastewater}
+
+Water is needed for leak checking, testing, procedural blanks and rinsing. A preliminary supply of not less than 6 liters per unit is required. Water supply (fresh water), retained water, collected fractions and wastewater must be documented separately, as recirculated water does not represent an additional consumption. The greenhouse gas conversion factors for water supply and wastewater treatment are different and should be applied to the measured volumes for the manufacturing site and year.\cite{desnz2025factors} The energy estimate should include the electricity used for distillation. Water samples with microplastics and residues from cleaning or machining should be collected separately; the nickel concentration and the pH depend on the agents and methods used and must be determined prior to the selection of a treatment or disposal method. Water containing particles shall not be reused for blanks or follow-up samples unless a validated cleaning protocol exists.\cite{brander2020qa}
+
+\paragraph*{Energy Consumption and Transportation}
+
+Electricity for machining, distillation, powered assembly and testing must be converted to emissions using a site-specific emission factor, plus a specified distribution of common facility loads such as lighting and ventilation. It is therefore not expected that any recovery credit would be given for the heat produced by distillation, machining and testing. Movement of inventory, parts and waste generates emissions that depend on the mass of the shipment, the distance traveled and the mode of transport; freight factors per tonne-kilometre can be applied once shipments and routes are identified.\cite{desnz2025factors}
+
+\paragraph*{Operator Safety}
+
+Safety procedures are required for moving machines, metal chips, electrical equipment, hot water and cleaning chemicals in manufacturing and testing, including guarding and chip control for machining, enclosed electrical connections protected from leakage, appropriate protective equipment for passivation chemicals, and containment of samples containing particles during testing and decontamination.
+
+\subsection{Challenges expected for scaling up the manufacturing process}
+
+\label{sec:gabi_scaleup}
+
+\paragraph*{Production Capacity and Limitations}
+\label{sec:gabi_capacity}
+
+To scale up, one has to move from the construction of a single prototype to a process that makes many devices. Cong and Zhang describe the changes in fabrication methods, component integration, and production demands when scaling up microfluidic devices developed in the lab for commercial production.\cite{cong2022scaleup} While these challenges are highlighted for microfluidic cartridges, they apply to the proposed concentrator which integrates a custom-designed chamber with commercially available fluidics and electronics. There is anticipation of four impediments.
+
+First, the construction of the SS316L chamber and reflector, their flow paths, inlet and outlet connections and collection aperture requires painstaking precision and assessment that restricts throughput. The need for deburring, cleaning and reworking of components failing dimensional requirements adds to this limitation. Second, the reservoir, pump, pulsation dampener, heat exchanger, transducer and controls are assembled manually. The integration of components made of different materials and fabricated by different techniques increases the complexity as volume increases,\cite{cong2022scaleup} so the labor and technical skills for assembly can limit capacity. Third, the PZT-8 transducer, RF amplifier, pump and heat exchanger are purchased components with fixed technical specifications, which may limit the options of suppliers and increase lead times. This underscores the need for a supply-chain strategy early in the development process.\cite{cong2022scaleup} Fourth, each unit must successfully pass circulation, leak, temperature-control, acoustic, and particle-recovery tests. If testing lags behind fabrication or assembly, completed units will accumulate, so testing capacity must be matched with fabrication and assembly capacities.
+
+\paragraph*{Manufacturing Consistency and Quality Control}
+\label{sec:gabi_quality}
+
+As production scales up, consistent quality is paramount. The acoustic field that traps particles depends on the chamber geometry, surface finish and the arrangement of the transducer and reflector. Therefore, dimensional checks after machining and alignment checks during assembly are required for each unit.
+
+The second challenge is contamination control. The equipment can introduce particles that may interfere with the measurements that the concentrator is supporting. Brander et al. suggest that laboratory apparatus, plastic materials and airborne particulates and cleaning water are sources of secondary microplastic pollution and recommend reducing the number of plastic tools, properly cleaning and storing equipment and implementing controls.\cite{brander2020qa} Particular attention should be paid to the tubing, fittings, reservoir, and other liquid-contacting surfaces of the concentrator, with a procedural blank of prefiltered water circulated through each assembled unit. Finally, differences in transducer mounting, electrical connection, or cooling efficiency may affect particle collection at approximately 2~MHz. Therefore, functional testing must include checking of resonance, thermal response, and recovery under uniform conditions to yield reliable and comparable results.\cite{brander2020qa}
+
+\paragraph*{Potential Improvements}
+
+Cong and Zhang emphasize the need to prioritize manufacturability through careful material selection, standardized components and streamlined assembly, which lends itself to establishing a repeatable process before automation or capacity expansion as the best way to address the above production capacity and quality control constraints.\cite{cong2022scaleup} Once the chamber geometry and tolerances are set, the use of standard CNC programs, inspection procedures and specialized fixtures for machining and positioning the transducer and reflector would reduce the variations between units. A modular architecture, where the fluid management components, acoustic components and electronic components are built and tested separately before assembly, and where the tubing, fittings and electrical interfaces are all the same, would ease installation and reduce assembly errors.\cite{cong2022scaleup} Having multiple suppliers for key purchased components would mitigate the risk of disruptions from poor quality or procurement delays. Ultimately, standardized testing protocols with cleaning and procedural blanks in the final inspection would provide consistency in leak, circulation, temperature, resonance and recovery testing between units.\cite{brander2020qa}
+
+\section{Cost analysis}
+
+\subsection{Expenses and costs}
+
+Whether the business sells 5 units or 25 units, fixed operating expenses do not change. These cover the people, the structure, the insurance and the upkeep to build and send out a single unit. They are given in Table~\ref{tab:aymen_3}. Below the cash expenses are depreciation and interest on loans. Depreciation is not a cash outflow and interest is a cost of financing. Neither of these are in the cash fixed expenses or the working capital assessment. The baseline does not include the proposed \$10,000 per year marketing budget in Section~3.4, which is addressed separately in Section~13.
+
+Labor is the biggest fixed cost. The base case is a scenario with one full-time production technician and one part-time engineer. The average hourly pay for production workers in Buffalo-Cheektowaga in May 2025 was \$25.19, and for architecture and engineering workers, it was \$44.16.\cite{bls2026_buffalo_wages} As of June 2026, benefits accounted for 30.0\% of compensation expenses for private industry workers.\cite{bls2026_compensation} To find the total employer cost of each salary, divide the salary by 0.70.
+
+Starting with the December 2026 data, workers' compensation will be removed from this series, the BLS said.\cite{bls2026_compensation}
+
+A 25 unit a year production line would require less than 2,080 hours of labor. It takes approximately 113 hours to machine, not including time for assembly and testing. It is assumed that there is a full time technician on staff to ensure that there is at least one person available to operate the mill, assemble and test the units, and coordinate shipping. If the sales volume goes down, the labor costs remain the same because both positions are salaried. The part-time engineer is a contingency for changes in design, calibration and client support. The position could be eliminated, saving \$65,609 in fixed costs and \$32,805 in initial funding (Table~\ref{tab:aymen_6}).
+
+We will assume the facility is a 2,000 square foot light industrial space in Buffalo, that would house the mill, an assembly bench and storage. The only listing cited is a 10,000 sq ft warehouse in Buffalo (ZIP 14210) at \$4.50 per sq ft annually on a modified gross lease.\cite{crexi_buffalo_warehouse} The allocation is \$8.00 per square foot, which comes to \$16,000 yearly. If the rental fee was \$4.50, the fixed costs would fall by \$7,000. If the leasing fee is \$12.00, then the fixed costs would increase by \$8,000.
+
+In 2018, commercial buildings in the U.S. consumed on average 12.6 kWh of electricity per square foot.\cite{eia2018_building_electricity} In March 2026, the price of electricity for commercial customers in New York was 22.2 cents per kWh;\cite{nyserda_commercial_electricity} this means the facility would have an annual electricity allowance of \$5,594. Water, sewage, internet and telephone service are \$200 a month, or \$2,400 a year.
+
+In Section~11.1, the CNC mill and the water distiller both run on the same commercial electricity tariff. Their electricity is allocated to variable production costs and is not part of the fixed facility electricity budget. There has been no quantification of the actual facility and equipment electricity consumption.
+
+Annual insurance and local taxes are \$4,500, or 3.1\% of CAPEX, which is the normal ratio for local taxes and insurance in standard manufacturing cost methodologies.\cite{libretexts_manufacturing_costs} The allowance is approximately three times the median cost of a business owner's policy among manufacturers, which is \$1,517 per year,\cite{insureon2025_manufacturers} and also includes local taxes.
+
+Maintenance is expected to be 6\% of the equipment cost. It is the rate normally used for maintenance and repairs, calculated in the same way.\cite{libretexts_manufacturing_costs} The mold is not included, it being assumed that the molder will keep and maintain it. The administrative costs per year are \$7,500 for a team budget, which includes \$3,000 for accounting, \$2,000 for legal and filing fees, \$1,000 for software, and \$1,500 for office materials.
+
+The fixed cash costs per year are \$180,148. Add on straight-line depreciation of \$20,722, and first-year loan interest of \$28,719 for a total of \$229,589. This is \$9,184 per unit, divided among 25 units. This is 66\% of the \$14,000 price in Section~11.2 (before any COGS). At the production level of 15 units, the fixed cost per unit is \$15,306 which is higher than the selling price. When you produce 5 units, the fixed cost per unit is \$45,918. The \$229,589 total is 3.3 times the \$70,000 revenue in the low sales situation. Therefore, the fixed costs should be of more importance for the profitability than the variable costs in Section~11.1.
+
+The capital outlay of \$145,051 is depreciated over the life of the apparatus. Two methods are reported in Table~\ref{tab:aymen_4}. As shown in Table~\ref{tab:aymen_3}, the annual straight-line depreciation over a period of seven years is \$20,722. The seven-year MACRS schedule using the half-year convention provides for a tax deduction of 14.29\% in year one, 24.49\% in year two and 4.46\% in year eight.\cite{irs2025_depreciation} The final classification is up to a tax advisor.
+
+Current law allows for a 100\% bonus depreciation in the first year for qualifying assets acquired after January 19, 2025.\cite{irs2026_bonus_depreciation} This is not assumed as the model has not yet proven that the enterprise will have taxable income in year one and the assessment of profitability is based on the standard straight-line depreciation assumption. Pre-production costs and working capital are not depreciated in this case. Note: Income taxes are not included in the projection.
+
+The cost distribution used in the financial framework is summarized in Table~\ref{tab:aymen_5}. The CNC mill is owned and the depreciation, maintenance and the operator's wages are included in the fixed expenses. The variable costs therefore do not include commercial machining rates; stainless steel inventory, machining electricity and cutting tools and coolant are included in Section~11.1.
+
+The \$100 per enclosure does not include tooling, but the CAPEX includes the \$50,000 injection mold. External Raman analysis is a variable cost. The opening stock of parts is part of working capital and not an additional cost of manufacturing.
+
+Table~\ref{tab:aymen_6} presents how the main selections change the totals. Annual fixed costs are more influenced by personnel changes than any equipment choice. The part-time engineer's total labor cost is \$65,609 per year. The equipment choices that have a large impact on the startup capital are: buying a Raman device (adding \$109,725), outsourcing the machining (subtracting \$65,626), and removing the mold (subtracting \$65,000). The effect on rents is small.
+
+The totals are projected estimates. Some assumptions are very influential. Only the mill, distiller and Raman rates are derived from published prices, either as a list price or an hourly rate. The mold is based on documented ranges. The amounts for bench, certification, formation, administration, rent and staffing are team allocations. None of the totals are measured or validated by the vendor. The mill is purchased for about 113 hours of work per year. This suggests that the base case overestimates the machining needs of the company. Labor is 78\% of the cash fixed expenses and the staffing assumption has more effect on the result than any price in Table~\ref{tab:aymen_1}. All expenses are expressed in 2026 dollars, without inflation. Expenses associated with the prototype and the development work done so far are excluded. If any costs exceed expectations the loan, interest and working capital will increase accordingly as the loan is calculated at 90\% of total start-up financing.
+
+The expected costs for one completed concentrator are shown in Table~\ref{tab:zach_bom}. Where final components have not yet been established price ranges are used and package prices are adjusted to reflect quantities required per unit. The in-house machining of the chamber and reflector have projected machining times of 3--4 hours and 30 minutes respectively. The variable costs do not include commercial machining rates,\cite{rialto_cnc_cost} because the mill and its operator are included in Sections~11.5 and~11.1. The enclosure is estimated to cost \$100 per unit, excluding the mold, which is part of capital expenditures.
+
+The CNC mill requires an energy consumption of about 10.5--18 kWh per unit, assuming a power range of 3--4 kW (Phase 3) and a machining time of 3.5--4.5 h. At New York's commercial electricity price of \$0.222/kWh,\cite{nyserda_commercial_electricity} this is a cost of \$2.33--\$4.00/unit. Distillation requires 4.8 kWh per unit, which amounts to \$1.07. There is a temporary allocation of \$25 per unit for cutting tools and coolant. Outsourced Raman analysis requires 2 hours per unit at \$60.90--\$115.00/h, giving \$121.80--\$230.00/unit.\cite{umass_raman_rates,tulane_raman_rates}
+
+When these variable costs are added in, per unit production cost is estimated to range from \$2,155.79 to \$4,795.66, with a midpoint of \$3,475.73. The anticipated annual variable production cost for an output of 25 units per year is estimated in the range of \$53,895 to \$119,892. These are still rough estimates as the cost of the pulsation dampener, testing materials and final component specifications have not been fully valued as yet.
+
+\subsection{Sales}
+
+The proposed concentrator should be priced as a laboratory preparation device and not as a total replacement for equipment that already exists. Shimadzu Corporation, Japan released the MAP-100 at a price of 2 million yen (before tax).\cite{shimadzu2023_announcement} In the validation report of Japan's Ministry of the Environment, it also states that the primary unit costs JPY 2 million, and the installation and extra costs are separately listed.\cite{moe_japan2024} This data does not represent the current price in the U.S. and the MAP-100 also includes preparatory processes that the acoustic concentrator does not perform. The disclosed price provides some market context, but is not directly applicable to the proposed design.
+
+Initial revenue estimates are based on a unit selling price of \$14,000 for the concentrator. The figure shown is a projection, not a market price or a cost of production calculation. A commercially feasible price must include the cost of buying components, manufacturing, assembly, testing and a fair share of operational costs. The expected selling price is used only to estimate possible revenue outcomes as the actual production cost and the consumers' willingness to pay have not been determined.
+
+Table~\ref{tab:phase4_revenue} shows the projected revenue with unit price of \$14,000. The lowest revenue would be \$70,000 on 5 units. Maximum revenue is \$350,000 from the sale of 25 units. The intermediate scenario generates \$210,000 in revenue with a total of fifteen units sold. The numbers are for equipment sales and do not include manufacturing costs, marketing, financing and taxes, nor do they include revenue from maintenance or consumables. The forecasts are for potential sales revenue not profits so the financial results will depend on the selling price, actual demand and cost of production.
+
+The baseline profitability was calculated with the sales scenarios described in Section~3.1, using the initial cost projections, prior to the amendments in Section~11.1 and the marketing budget described in Section~3.4. The cumulative impact is separately assessed in Section~13. To calculate the profit before taxes in the first year, the selling price was estimated at \$14,000, and the variable manufacturing cost was initially \$3,469.50 per unit, taking into account fixed costs, depreciation and interest on loans. As can be seen in Table~\ref{tab:gabi_profitability}, only the highest sales scenario leads to a positive profit. This means that the profitability is highly dependent on reaching the projected production and sales volume.
+
+\subsection{Breakeven point}
+
+The baseline break-even point was calculated by dividing the fixed costs of the first year by the contribution margin per unit. The break-even point for the concentrator is approximately 22 units in annual sales, or 88\% of the estimated production capacity, with fixed costs of \$229,589 and a contribution margin of \$10,530.50. The association between income and total expenditures is shown in Figure~\ref{fig:gabi_breakeven}. Revised break-even projections are addressed in Section~13.
+
+\subsection{Payback}
+
+The simple payback period on the initial startup funding of \$284,715 is projected to be 3.43 years based on operating cash flow before financing with an annual sale of 25 units. The lower sales scenarios do not generate enough operating cash flow to recover the initial investment.
+
+\subsection{Initial investment}
+
+For a business, startup costs fall into three categories: the money spent on equipment that needs to be bought before the first unit is produced, one-time costs like patents and product safety certifications that need to be in place before the first sale, and the money needed to keep the business going until it is making a profit. They are all paid before any revenue is earned. They are constant across the sales scenarios described in Section~3.1 and are a single charge. Variable costs are those expenses that vary with the number of units produced, such as purchased parts, certain inspections, and outsourced services, as discussed in Section~11.1.
+
+The technical production strategy outlined the use of a CNC milling machine, a water distillation unit and the availability of a Raman spectrometer. The economic basis consists of the mill and distiller as capital goods and the purchase of Raman analysis as an external service. It also includes the injection mold for the structure and enclosure as specified in Section~11.1. All prices below are based on manufacturer lists, published rates or specific team allowances and are not vendor quotes. The Class 5 estimates are produced when approximately 1\% of the project scope is defined, and have an accuracy potential of -50\% to +100\%.\cite{winnipeg2022_class5} Table~\ref{tab:aymen_1} provides the enumeration of items.
+
+The chamber and reflector are made of SS316L. The mill is the main production machine. The Tormach 1100MX Premium package is priced at \$49,343 and includes a 12-pocket automatic toolchanger, a spindle probe and toolsetter, a flood coolant system, and tooling.\cite{tormach_1100mx} The webpage mentions an 11\% discount at checkout, but it is not clear whether this discount is already included in the listed price, so the full list price is cited. The Langmuir MR-1 is \$4,495, but its specs only list 303, 304, and 17-4 stainless steels as machinable, not 316L.\cite{langmuirmr1} The Tormach is the reference case. The MR-1 requires documented confirmation from the manufacturer that it is capable of machining 316L in accordance with the specifications in the chamber drawing.
+
+The mill would be idle for most of the year. Each unit is expected to take 3.5 to 4.5 hours of machining time, as described in Section~11.1. That is 113 hours per year at 25 units, or 5.4\% of a 2,080-hour work year. This would cost \$35 to \$60 per hour for 3-axis milling at contract shops,\cite{fabcon2026_cnc} so the unit cost would be on the order of \$123 to \$270. The first outsourcing analysis uses a range of \$110 to \$280 per unit that is not included in the in-house variable expenses in Section~11.1.
+
+The mill's annual cost of maintenance and depreciation is \$12,125, while equivalent machining services from a shop would cost between \$2,750 and \$7,000 per year for 25 units. Performing the machining in-house costs an additional \$5,100 to \$9,400 per year (Table~\ref{tab:aymen_6}). The mill is in the base case scenario, as in-house machining was chosen in Phase 3, although outsourcing could reduce startup funding by \$65,626.
+
+The Durastill 46C-4.0 distillation system costs \$2,235 and distills 46 liters (about 12 gallons) in 24 hours, powered by a 1,500 W heating element.\cite{megadepot_durastill} That is 150 liters of water required a year for 25 units. The distiller is not the bottleneck.
+
+In addition, a Raman spectrometer was proposed in Phase 3 to analyze the samples collected from the units. A purchasing guide indicates that a walk-up Raman apparatus for regular laboratories costs between \$70,000 and \$95,000, which is more than the mill, distiller, and bench combined (\$61,578).\cite{labx2026_raman} The baseline scenario therefore pays for the time to analyze externally.
+
+University of Massachusetts Amherst charges \$60.90 per hour for its DXR Raman microscope for outside industry users.\cite{umass_raman_rates} Tulane University charges \$115.00 per hour for its confocal Raman apparatus for users not affiliated with the university.\cite{tulane_raman_rates} No Raman method has been selected. The projection is based on 2 hours of instrument usage per unit. The cost per unit is between \$122 and \$230, so for 25 units, the annual cost will be between \$3,045 and \$5,750. This is a variable cost for Section~11.1 because it is charged per unit. Neither of those are in Buffalo, and the team hasn't tried to find a closer provider. The purchase of an instrument would add \$109,725 to initial capital and \$20,271 to fixed expenses annually. This would only be beneficial at around 90--170 units per year assuming each unit would take 2 hours (Table~\ref{tab:aymen_6}).
+
+The frame and casing are injection molded by an external company. The company pays for the mold in one expense, but the molder retains possession of the mold. Section~11.1 values the mold at \$50,000. Published tooling costs range from around \$10,000 for moderate production of small components to over \$100,000 for complex parts and large runs.\cite{xometry_molding} The main factor affecting the cost is the time needed to produce the mold, which increases with undercuts, additional features and fine surface finishes.\cite{protolabs_mold_cost} The final cost depends on the design of the enclosure, which is yet to be developed. It also alters the Phase 3 design that called for a standard purchased frame and enclosure with a little bit of drilling. The mold adds \$371 to the cost per unit over a seven-year depreciation schedule at a production rate of 25 units per year. Keeping the standard enclosure would mean a saving of \$65,000 in initial funding (Table~\ref{tab:aymen_6}).
+
+The assembly and test facility has a \$10,000 budget for workstations, hand tools, power sources, measuring instruments and fixtures. This item is not sourced. Phase 3 excluded the traditional hand assembly tools from its inventory.
+
+A reserve of \$33,473 (30\% of equipment expenditure) is provided for procurement, installation, transportation, workshop setup and price variations. It only includes normal variation. Class 5 equipment could cost \$55,789 less or \$111,578 more, the latter amount being more than three times the contingency. Total capital outlay is \$145,051.
+
+First of all, there are 3 upfront costs before the very first sale. In Phase 2, a utility patent was proposed on the recirculating temperature regulated system. The legal charge is set at \$10,000 according to the 2025 AIPLA economic survey's reported 2024 median cost of preparing and filing an original utility application for a moderately complex mechanical invention.\cite{aipla2025_survey} USPTO filing, search and examination fees add \$800 at small-entity rates, if the company qualifies.\cite{uspto_fee_schedule} The cost of product safety certification is estimated at \$15,000 and business formation expenses are estimated at \$3,000.
+
+Testing consumer products can range from a few hundred dollars to tens of thousands of dollars depending on the product and specifications.\cite{compliancegate_testing} The pre-production costs total \$28,800. Expenses associated with prototype development and evaluation are excluded.
+
+The company must have liquidity until it is able to finance its expenses from its income. The SBA advises new business owners to create a projection of startup costs that includes at least a year of monthly expenses.\cite{sba_startup_costs} The financing benchmark retains the original inventory allowance of \$3,465 per unit, or \$20,790 in total. This is a budget allocation and not the Section~11.1 amended component expense. Working capital is \$110,864. Adding a full 12 months' worth of cash reserves would add another \$90,074. Including marketing would add another \$5,000 for the six-month reserve before any inventory changes.
+
+The startup requires \$284,715 in aggregate funding. The financing package includes an SBA 7(a) loan and owner investment. The SBA requires a minimum 10\% equity investment for a startup,\cite{starfield2025_equity} which would be \$28,472 for the project cost, making the loan amount \$256,243.
+
+The SBA guidelines allow you to borrow over a ten year period unless the loan is for real estate or equipment with a useful life of greater than ten years.\cite{cfr_120_212} So, the assumption is a ten year term. The base rate is the prime rate or optional peg rate. The highest rate for variable-rate loans between \$250,000 and \$350,000 is the base rate + 4.5 percentage points.\cite{cfr_120_214} The prime rate as of November 19, 2026 was 7.00\%.\cite{federalreserve_h15} The applicable rate is the maximum of 11.50\%, which is a conservative estimate, as lenders may offer lower rates. Table~\ref{tab:aymen_2} presents the terms and first-year payments.
+
+Over a decade, the loan costs \$176,076 in interest, and a one-point change in rate changes the first-year interest by about \$2,542. No lender has reviewed the project and approval is not assured. The loan is only an assumption of funding. The year-by-year schedule is presented in Table~\ref{tab:aymen_4}.
+
+\section{Economic Forecast}
+
+\subsection{Cash Flow}
+
+The annual cash flow baseline was estimated over a ten-year period using fixed selling prices, production costs and sales volumes for each scenario. Operating cash flow was calculated as the annual revenue less variable production costs and fixed cash operating costs. Table~\ref{tab:gabi_annual_cashflow} presents the resulting cash flows before and after loan repayments. Only the highest sales scenario produces a positive cash flow after debt service, suggesting the proposed operation would have limited financial flexibility in the event of a decline in demand.
+
+\paragraph*{Cumulative Cash Flow}
+
+The baseline cumulative cash flow was reviewed to see if the project could recoup its initial start-up investment over the 10-year forecast period. As can be seen in Figure~\ref{fig:gabi_cumulative_cashflow}, the 5-unit and 15-unit sales scenarios are always negative over the whole analysis. In the upper sales scenario, a positive cumulative operating cash flow is generated in the fourth year and the value is about \$546,430 by Year 10 before financing and taxes. These results show the sensitivity of the project's financial performance to the assumed annual sales.
+
+\subsection{Value of the Project}
+
+Based on the baseline 10-year cumulative cash-flow projections, the project shows an undiscounted value of \$546,430 in the best sales scenario. However, both scenarios of lower sales lead to negative cumulative returns, implying that the economic viability of the project depends on sales levels that are close to the expected production capacity. These results suggest that the investment carries substantial financial risk unless consumer demand can be substantiated.
+
+\section{Recommendations to your firm}
+
+The financial analysis shows that the proposed concentrator can be profitable if sales conditions are favorable. The baseline break-even point of 22 units is 88\% of the predicted annual production capacity. The best sales projection results in a positive cumulative cash flow of \$546,430 over the ten-year period. But these forecasts are based on a \$14,000 selling price that hasn't been proven, estimated production costs, and uncertain consumer demand. With an adjusted unit cost of \$3,475.73 and an annual marketing budget of \$10,000, the first-year profit falls to about \$23,518 at 25 units, the break-even point increases to 23 units and the 10-year cumulative cash flow prior to financing and taxes decreases to approximately \$444,873, keeping the original startup funding and loan repayments. The need for funding has not been reassessed and income taxes and unpriced components can reduce returns further.
+
+\paragraph*{Final Recommendation}
+
+The initial economic evaluation indicates that full commercialization is not recommended at this point. The optimistic sales projection does allow for the possibility of profitability, but the initiative will require sales close to its projected production capacity to be financially viable. The next steps should be to confirm consumer demand, obtain supplier estimates to determine production costs, and demonstrate technical effectiveness in actual laboratory settings. Before the proposed manufacturing investment can be finalized, a revised economic analysis must be performed.
+
+\section{Summary}
+
+The development of a benchtop microplastic concentrator identified sample preparation as a major limitation of present-day analytical procedures. The proposed product would concentrate suspended particulates from environmental water samples for subsequent analysis by FTIR or Raman. Twelve client requirements were prioritized and turned into seven technical specifications. The continuous acoustic flow-through concept achieved the highest weighted score of 89\%, while the spiral inertial concept scored 86\% and the MAP-100 reference scored 67\%. The design chosen includes recirculation, a stainless-steel acoustic chamber and temperature control to overcome the problems mentioned in the existing acoustic traps. Such scores and the proposed operating parameters do not establish experimentally validated performance.
+
+The proposed concentrator will be fabricated by machining the SS316L chamber and reflector, and then assembling these parts with purchased components. The apparatus would then be cleaned and tested for leaks, acoustic resonance, and particle recovery. The estimated dimensions indicate each unit uses approximately 1.17~kg of steel, and produces a minimum of 0.165~kg of scrap, resulting in an upper limit of material yield of 85.9\%. The process of testing and rinsing requires the initial provision of 6~L of distilled water, with an estimated energy consumption of approximately 4.8~kWh for the distiller's heating element. However, the total energy use and cooling requirements still require operational data. There is a need for final drawings and prototype evaluations to validate these predictions and the performance of the concentrator.
+
+The financial baseline needs an initial capital of \$284,715 with a simple payback period of 3.43 years only for the best sales projection of 25 units per year. The adjusted variable cost and annual marketing budget raise the break-even point to 23 units per year. Full commercialization is not advisable due to the absence of validated price and sales projections and the presence of a variety of uncertain costs. Further work should focus on technical validation, supplier quotations and customer input before revisiting the investment decision.

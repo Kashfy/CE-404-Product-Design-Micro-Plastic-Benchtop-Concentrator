@@ -1,0 +1,615 @@
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage[super=true,articletitle=true,doi=true,biblabel=brackets]{achemso}
+
+\singlespacing
+\setlength{\parindent}{0.3in}
+\setlength{\parskip}{0pt}
+
+\begin{document}
+
+% Cover page
+\begin{titlepage}
+    \centering
+
+    {\Large\bfseries CE404: Chemical Engineering Product Design, Fall 2026\par}
+    \vspace{0.15in}
+    {\large Interim Report \#4, Design Group 7\par}
+
+    \vspace{0.4in}
+    {\large Phase 4: Market and Economics\par}
+
+    \vspace{0.4in}
+    {\Large\bfseries Microplastic Benchtop Concentrator\par}
+
+    \vspace{0.5in}
+    Aymen Ahmad\\
+    Kashfy Gazi (Leader)\\
+    Sebastian Hernandez\\
+    Radi Imran\\
+    Zachary Paolini\\
+    Gabriel Pin de Jesus
+
+    \vspace{0.6in}
+
+   \begin{abstract}
+The feasibility and economic practicality of a benchtop acoustic concentrator for microplastic sample preparation were evaluated. The main target customers were identified as environmental testing and research laboratories, and the existing sample preparation apparatus was analyzed to develop an initial pricing strategy. Economic estimates were prepared for annual sales of 5, 15, and 25 units at an assumed selling price of \$14,000 per unit. The initial evaluation has determined the requirement for startup financing at \$284,715, with a payback period of 3.43 years at the maximum sales volume of 25 units per year. When the adjusted production and advertising costs were included, the break-even point rose from 22 to 23 units per year. We do not recommend early commercialization because profitability is dependent on sales close to the estimated production capacity. Future developments should include experimental validation and verification of production costs and consumer demand analysis.
+\end{abstract}
+
+
+    
+\end{titlepage}
+
+\pagenumbering{arabic}
+
+\section{Introduction}
+% Kashfy: Summarize the selected product and the objective of the Phase 4 economic analysis.
+Microplastics cannot be detected in environmental water samples by Fourier-transform infrared (FTIR) or Raman spectroscopy until the particles have been isolated and prepared for analysis. This procedure can cause particle losses and contamination, both of which influence the reliability of the results.\cite{brander2020} In earlier stages this project has developed a benchtop acoustic concentrator to minimize the volume of water that needs to be managed prior to spectroscopic analysis. The proposed system reprocesses the sample in a stainless-steel chamber using an ultrasonic standing wave to capture suspended microplastics. Similar acoustic trapping principles have demonstrated particle retention in controlled settings. However, the trapping efficiency is affected by operating parameters and thermal consistency.\cite{vandenbrink2026}
+
+Phase 3 had a preliminary manufacturing plan. The chamber and reflector would be manufactured in SS316L, the rest would be purchased and assembled. The market demand was not verified with the planning assumption of 25 units per year. The next step is therefore to determine if the proposed design can be manufactured and sold at a financially feasible price. The analysis considers the target market, competitor products and services, pricing method, capital and operating expenses and projected cash flows. These projections will be used to evaluate profitability and to decide if continued development of the concentrator is economically justified.
+
+\section{Market Analysis}
+
+\subsection{Market Goals and Objectives}
+% Radi
+The proposed concentrator is designed for an independent sample preparation step for environmental testing laboratories before Fourier transform infrared (FTIR) or Raman analysis. Rather than replacing these instruments, the product would reduce the suspended microplastics into a smaller liquid fraction while reducing the handling associated with conventional preparation methods. The commercial purpose of the equipment is to determine if laboratories would gain enough benefit from the additional equipment to make it cost-effective to purchase and operate. This distinction is important because a technical requirement does not necessarily translate into demand for equipment. The California State Water Resources Control Board (SWRCB) noted that current analytical methods for microplastics are expensive and labor-intensive \cite{swrcb2025}. However, the proposed concentrator has not yet proven its performance or operating costs in routine laboratory settings. So the market feasibility must be evaluated along with the remaining technical uncertainties of the design.
+
+\subsection{Target Customers and End Users}
+% Radi
+Potential customers include commercial environmental testing laboratories, municipal drinking water and wastewater facilities, governmental laboratories, and university research teams. The primary users would be the technicians and analysts who prepare samples, while generally the laboratory managers and procurement departments would decide on the purchasing of equipment. The water authorities could create a demand for testing services without actually purchasing a concentrator. Therefore, the number of organizations collecting samples should not be considered the number of potential customers for equipment.
+
+The most relevant customers would be those who are already doing or intending to do microplastic identification by FTIR or Raman spectroscopy and have enough water samples going through their labs that a dedicated concentration step would make sense economically. The factors that affect their purchasing decisions were particle recovery, contamination control, sample processing capacity, compatibility with current techniques and total cost. Regulatory assessments are further restricted by laboratory qualifications. The U.S. Environmental Protection Agency (EPA) says state laboratory certification programs are used to assess drinking-water compliance.\cite{epa2026} Therefore, the proposed apparatus cannot be considered suitable for regulatory use until the required method validation and laboratory approval have been performed.
+
+\subsection{Market Size and Projected Demand}
+% Radi: Distinguish market demand from the assumed production rate of 25 units/year.
+California is the initial reference market to keep consistent with Phase 2. The California Water Environment Association (CWEA) said the number of accredited labs under the state’s Environmental Laboratory Accreditation Program dropped from 626 to 475 in 2023.\cite{cwea2023,swrcb2024} These numbers refer to the overall environmental testing system in place, and not the number of labs currently testing for microplastics or planning to purchase the recommended product.
+
+The State Water Board’s 2025 drinking-water initiative found that only three labs were certified to analyze microplastics in drinking-water samples, and the cost and complexity of current methods had stopped the planned monitoring program.\cite{swrcb2025} Other research and environmental laboratories may be potential users, but their instrument capabilities, testing capacities, and buying intentions have not been verified. The laboratory numbers that we have at present are not adequate to give us a defensible estimate of possible buyers.
+
+Phase 3 assumed that 25 concentrators would be produced per year, but that’s a manufacturing number, rather than a sales forecast. Annual sales volumes at or below this rate are shown in Table~\ref{tab:sales_scenarios} as examples for initial economic assessments. The values are assumptions for sensitivity analysis and are not estimates based on customer interviews or purchase agreements. They make the next assessments of revenue and profitability demonstrate how the economic results change with demand, making the uncertainty clear.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Illustrative annual sales scenarios relative to the Phase 3 manufacturing assumption.}
+    \label{tab:sales_scenarios}
+    \begin{tabular}{lcc}
+        \hline
+        Scenario & Sales (units/year) & Share of 25-unit planning rate \\
+        \hline
+        Low & 5 & 20\% \\
+        Intermediate & 15 & 60\% \\
+        Upper & 25 & 100\% \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Competitive Benchmarking}
+% Kashfy: Add competitor comparison and supporting sources.
+Microplastic samples are prepared by a series of procedures including field collection, particle filtration and chemical separation. The equipment used to do these tasks can’t be judged only on cost, since each has a different function. The functions, capabilities, and public pricing information for three commercial alternatives and the proposed benchtop concentrator are summarized in Table~\ref{tab:phase4_competitors}. The most accurate equipment standard, where laboratory sample preparation is performed before spectroscopic analysis, is the Shimadzu MAP-100.
+
+Membrane filtration is a cost effective way to collect suspended particles. The Isopore polycarbonate membranes (0.8~$\mu$m, 47~mm) are sold by MilliporeSigma for \$216 per 100 pack.\cite{milliporesigma_isopore} This cost is for the membranes only, not including the cost of the filtration equipment, other supplies or labor. The membranes also filter particles by size, not differentiating microplastics from other suspended material. The MAP-100 uses a more comprehensive preparation protocol, including hydrogen peroxide digestion, sodium iodide density separation and concluding with filtration.\cite{shimadzu2023_announcement,shimadzu2023_brochure} Its sample volume is known (45 mL) and it isolates particles in the size range of 0.3--5 mm.\cite{shimadzu2023_brochure} Jiao et al. reported a recovery rate for aged microplastics in regulated validation settings of $95.6\pm2.5\%$.\cite{jiao2026} Such performance is an example for the current apparatus but does not show similar recovery in an acoustic concentration system.
+
+The OSIL Microplastics Sampler does field collection and initial volume reduction instead of lab sample processing. It collects approximately 50 liters of water and uses settling to concentrate the sample into a 5-liter lower fraction.\cite{osil_microplastics} The proposed benchtop apparatus addresses a later stage of the process, where water is circulated through an acoustic chamber and an enriched liquid component is collected for further analysis. It lacks the digestion, density separation and final filtration capabilities of the MAP-100. The main advantage is that large volumes of water are accumulated before the next preparatory stages. But empirical data on the retrieval of particles, contamination levels and the processing time of the finalized concentrator have not been published.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Functional comparison of existing microplastic preparation options and the proposed concentrator.}
+    \label{tab:phase4_competitors}
+    \small
+    \begin{tabular}{p{0.15\textwidth}p{0.29\textwidth}p{0.22\textwidth}p{0.22\textwidth}}
+        \hline
+        Method & Preparation role & Scale or output & Price reference \\
+        \hline
+        Isopore filter & Particle-size filtration & 0.8~$\mu$m; 47~mm & \$216 per 100 filters\cite{milliporesigma_isopore} \\
+        MAP-100 & Automated preparation & 45~mL; filtered particles & JPY 2 million (Japan, 2023)\cite{shimadzu2023_brochure,shimadzu2023_pricing} \\
+        OSIL sampler & Field collection and settling & 50~L to 5~L\cite{osil_microplastics} & Not publicly listed \\
+        Proposed unit & Acoustic concentration & 5~L; enriched liquid & To be determined \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Pricing Strategy and Revenue Projections}
+% Kashfy: Use the annual sales scenarios in Section 2.3; keep selling price distinct from manufacturing cost.
+The price for which the proposed concentrator is sold should be based on its function as an laboratory preparation tool and not as a complete substitute for current apparatus. The MAP-100 was introduced by Shimadzu Corporation, Japan, at a price of 2 million yen (before tax).\cite{shimadzu2023_pricing} The validation report of Japan’s Ministry of the Environment further specifies JPY 2 million for the primary unit, with installation and extra costs itemized separately.\cite{moe_japan2024} These statistics do not reflect current U.S. pricing and the MAP-100 includes preparatory processes not performed by the acoustic concentrator. The published price therefore offers some market context but is not directly transferable to the proposed design.
+
+The initial revenue assumptions are based on a selling price of \$14,000 per unit of concentrator. The amount shown is a planning estimate and is not based on market price or calculated production cost. A commercially viable price must allow for costs of component purchase, production, assembly, testing and a reasonable allocation for operating expenses. The projected selling price is used solely for the analysis of potential revenue outcomes as there are no existing costs and potential customers are willing to pay.
+
+Table~\ref{tab:phase4_revenue} displays the revenue forecasts for a unit price of \$14,000. The minimum revenue is \$70,000, with five units sold. The maximum revenue is \$350,000, with twenty-five units sold. The intermediate revenue is \$210,000, with fifteen units sold. These figures are for equipment sales, not including manufacturing costs, marketing, financing and taxes; they do not include revenue from maintenance or consumables. The projections are possible sales figures and not profits hence the financial outcome will depend on the selling price, the actual demand and the production costs.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Illustrative annual equipment revenue at an assumed selling price of \$14,000 per unit.}
+    \label{tab:phase4_revenue}
+    \begin{tabular}{lcc}
+        \hline
+        Sales scenario & Units sold/year & Annual revenue (USD) \\
+        \hline
+        Low & 5 & \$70,000 \\
+        Intermediate & 15 & \$210,000 \\
+        Upper & 25 & \$350,000 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+
+\subsection{Marketing}
+
+The marketing for the product requires targeting research and environmental labs. Broad advertising methods such as television and radio are less suitable due to the niche consumer demographic. Exhibitions and trade shows such as Pittcon, the Water Environment Federation's Technical Exhibition and Conference, and the Society of Environmental Toxicology and Chemistry provide opportunities to reach potential customers and researchers.\cite{pittcon,weftec,setac} Presentations can be used to discuss the research behind the benchtop concentrator, while an exhibitor booth allows for direct promotion of the product.\cite{pittcon2026_numbers}
+
+Online methods such as a company website can help consolidate the research, specifications, and usage of the device into one location, allowing customers to compare the concentrator with competing products.\cite{kaplan2020_website} Partnerships with FTIR and Raman equipment suppliers could also allow for cross-promotion of the product.\cite{forbes2024_crosspromotion} Lab newsletters such as GlobalSpec and LabNotes provide additional methods of reaching the intended consumer demographic.\cite{globalspec,brandtech_newsletters}
+
+Table~\ref{tab:marketing_budget} presents a preliminary annual marketing budget. Pittcon lists a furnished 10 by 10 ft booth package at \$4,900 for its 2027 exhibition.\cite{pittcon2027_booth} The remaining costs are planning allowances. To limit expenses, the budget assumes participation in one exhibition per year.
+
+\begin{table}[H]
+    \centering
+    \caption{Estimated annual marketing budget.}
+    \label{tab:marketing_budget}
+    \begin{tabular}{lcc}
+        \hline
+        Marketing activity & Basis & Annual cost (USD) \\
+        \hline
+        Exhibition booth & Published price\cite{pittcon2027_booth} & 4,900 \\
+        Travel and shipping & Allowance & 2,500 \\
+        Company website & Allowance & 600 \\
+        Targeted online advertising & Allowance & 2,000 \\
+        \hline
+        Total & & 10,000 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Societal and Environmental Impact of Adoption}
+
+The societal and environmental impact of adopting the benchtop concentrator depends on how government agencies and treatment plants respond to the information provided by the concentrator and paired analytical device. The acoustic concentration system could allow agencies and labs to prepare water samples more efficiently prior to analysis. With the information obtained, agencies and treatment plants could better identify contaminated water sources, evaluate treatment methods, and inform the public of potential contamination. However, the device itself does not remove microplastics from the environment, and its effectiveness has yet to be experimentally established. Manufacturing, electricity consumption, and the disposal of concentrated samples also contribute to its environmental impact. Current efforts by the EPA to address microplastics in drinking water could increase the need for equipment that assists with their detection and analysis.\cite{epa2026_microplastics}
+
+\section{Cost Analysis and Financial Models}
+
+\subsection{Initial Capital Investment and Financing}
+
+Setup costs for a business can be divided into three categories: equipment purchased prior to the production of the first unit, one-time costs such as patents and product safety certifications that must be paid before the first sale, and the capital necessary to keep the business operating until it begins to turn a profit. All three are paid before any money is made. They are constant over the sales scenarios in Section 2.3 and have a single charge. Variable costs are the costs that vary with the number of units produced such as purchased parts, individual inspections and outsourced services and are described in detail in Section 3.3.
+
+The specifications for Phase 3 required a CNC mill, a water distiller and a Raman spectrometer and the equipment inventory meets these specifications. It also has the injection mold for the framework and casing as described in Section 3.3 . All prices below are from manufacturer listings, published rates or stated team allowances and are not vendor quotes. When approximately 1\% of the project scope has been defined, Class 5 estimates are developed and have a probable accuracy of -50\% to +100\%.\cite{winnipeg2022_class5} This range is pertinent here because no designs have been completed, no estimates have been solicited, and no site has been selected. The list of items is shown in Table~\ref{tab:aymen_1}.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{0.3\textwidth}p{0.48\textwidth}p{0.13\textwidth}@{}}
+\caption{Capital investment, pre-production costs, and startup funding for the base case.}\label{tab:aymen_1}\\
+\toprule
+\textbf{Item} & \textbf{Basis} & \textbf{Cost (USD)} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule
+\textbf{Item} & \textbf{Basis} & \textbf{Cost (USD)} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{3}{l}{\textbf{Equipment (CAPEX)}} \\
+CNC mill, Tormach 1100MX & List price, Premium package\cite{tormach_1100mx} & 49,343 \\
+Water distiller, Durastill 46C-4.0 & Listed price\cite{megadepot_durastill} & 2,235 \\
+Injection mold, frame and enclosure & Section 3.3 estimate; not quoted\cite{jaycon2025_molding} & 50,000 \\
+Assembly and test bench & Team allowance & 10,000 \\
+Equipment subtotal &  & 111,578 \\
+Contingency & 30\% of equipment cost & 33,473 \\
+Total CAPEX &  & 145,051 \\
+\multicolumn{3}{l}{\textbf{Pre-production costs}} \\
+Utility patent, attorney fees & AIPLA median, relatively complex mechanical application\cite{aipla2025_survey} & 10,000 \\
+USPTO filing, search, and examination & Small-entity fees (\$140, \$308, \$352)\cite{uspto_fee_schedule} & 800 \\
+Product safety certification & Team allowance & 15,000 \\
+Business formation & Team allowance & 3,000 \\
+Pre-production subtotal &  & 28,800 \\
+\multicolumn{3}{l}{\textbf{Working capital}} \\
+Opening parts inventory & 6 units at \$3,465; original budget allowance & 20,790 \\
+Cash reserve & Six months of cash fixed costs (Table~\ref{tab:aymen_3}) & 90,074 \\
+Working capital subtotal &  & 110,864 \\
+Total startup funding &  & 284,715 \\
+\end{longtable}
+\endgroup
+
+\noindent\textit{Note.} Raman analysis is bought as an outside service and has no entry here; its fee is a variable cost for Section 3.3. Costs are in 2026 dollars.
+
+The chamber and reflector are made of SS316L. The main manufacturing equipment is the mill. The Tormach 1100MX Premium package is \$49,343 and includes a 12-pocket automatic tool changer, a spindle probe and toolsetter, a flood coolant system, and tooling.\cite{tormach_1100mx} The page promotes an 11\% discount at checkout but does not clarify whether it is included in the price shown, so the full list price is used. The Langmuir MR-1 is \$4,495, but its specs list only 303, 304, and 17-4 stainless steel as machinable metals and leave out 316L.\cite{langmuir_mr1} Phase 3 budgeted about \$10,000 for a configured MR-1 and \$50,000 for a Tormach 1100MX package. The Tormach is the reference case. The MR-1 would require written verification from the manufacturer that it can machine 316L to the specifications in the chamber drawing.
+
+The mill would lie idle for most of the year. The machining time is assumed to be 3.5 to 4.5 hours per unit in Section 3.3. This is about 113 hours per year at 25 units, or 5.4\% of a 2,080-hour year. The cost of 3-axis milling at contract shops is approximately \$35 to \$60 per hour\cite{fabcon2026_cnc}, so the estimated cost is approximately \$123 to \$270 per unit. The original outsourcing comparison uses a broader allowance of \$110 to \$280 per unit; this is not included in the in-house variable costs in Section 3.3.
+
+Maintenance and depreciation on the mill cost \$12,125 per year, whereas buying the same machining services from a shop would cost \$2,750 to \$7,000 per year for 25 units. Machining in-house therefore costs an additional \$5,100 to \$9,400 per year (Table~\ref{tab:aymen_6}). The mill is still included in the baseline scenario because in-house machining was decided in Phase 3, although outsourcing could reduce startup financing by \$65,626.
+
+The Durastill 46C-4.0 distillation apparatus costs \$2,235 and produces 46 liters (about 12 gallons) every 24 hours, using a 1,500 W heating element.\cite{megadepot_durastill} Each unit requires roughly 6 liters of distilled water for testing (Phase 3). For 25 units, this amounts to roughly 150 liters per year. The distiller is not a bottleneck.
+
+Phase 3 also used a Raman spectrometer to analyze the sample retrieved from each unit. A walk-up Raman device designed for common laboratories is priced at about \$70,000 to \$95,000 in a buying guide, which is more than the combined cost of the mill, distiller, and bench (\$61,578).\cite{labx2026_raman} The baseline scenario therefore pays for outside analysis time instead.
+
+The University of Massachusetts Amherst charges outside industry users \$60.90 an hour for its DXR Raman microscope\cite{umass_raman_rates}, and Tulane University charges non-university users \$115.00 an hour for its confocal Raman machine.\cite{tulane_raman_rates} No Raman technique has been selected. The estimate assumes 2 hours of instrument use per unit. The cost per unit is \$122 to \$230, for a total annual cost of \$3,045 to \$5,750 for 25 units. It is a variable cost for Section 3.3 because it is charged per unit. Neither of those facilities is in Buffalo, and the team has not yet sought a closer provider. An instrument purchase would also add \$109,725 to startup capital and \$20,271 per year in fixed costs. It would pay off only at approximately 90 to 170 units per year, if each unit takes 2 hours (Table~\ref{tab:aymen_6}).
+
+The frame and casing are injection molded by an outside company. The enterprise pays for the mold one time, and the molder retains possession of it. The mold is valued at \$50,000 in Section 3.3. Published tooling costs vary from around \$10,000 for a moderate run of small parts to over \$100,000 for complex parts and large runs.\cite{xometry_molding} The main factor is how long it takes to create the tool, which increases with undercuts, extra features, and fine surface finishes.\cite{protolabs_mold_cost} The \$50,000 figure is in that range, but it is not a set price. The final cost depends on the enclosure design, which has not been developed yet. It also changes the Phase 3 design, which specified a standard purchased frame and enclosure with minimal drilling. Over a seven-year depreciation schedule at 25 units per year, the mold adds \$371 to the cost of each unit. Keeping the standard enclosure would decrease the initial funding requirement by \$65,000 (Table~\ref{tab:aymen_6}).
+
+The assembly and test station has a \$10,000 budget for workbenches, hand tools, power supplies, meters, and fixtures. This item is not sourced. Phase 3 excluded conventional assembly hand tools from its inventory.
+
+A contingency of \$33,473, which is 30\% of the equipment cost, is added for acquisition, installation, shipping, workshop configuration, and price fluctuations. It covers only normal variation. The Class 5 equipment cost could be \$55,789 lower or \$111,578 higher, and the higher figure is more than three times the contingency. The total capital expenditure is \$145,051.
+
+Before the first sale, there are three initial expenses. Phase 2 suggested a utility patent for the recirculating, temperature-controlled system. The legal fee is \$10,000, based on the 2024 median expense for preparing and filing an original utility application for a moderately complex mechanical invention, as reflected in the 2025 AIPLA economic survey.\cite{aipla2025_survey} USPTO filing, search, and examination costs add \$800 at small-entity rates, if the company qualifies.\cite{uspto_fee_schedule} The cost of product safety certification is set at \$15,000, and the expense for business formation is \$3,000.
+
+The cost of testing consumer products can range from a few hundred dollars to tens of thousands of dollars, depending on the product and its standards.\cite{compliancegate_testing} There is no fixed price for the certification of a laboratory instrument, so the \$15,000 is a budget for the team. Pre-production costs total \$28,800. The development and evaluation costs of the prototype are not included.
+
+The business needs cash before it can cover its expenses with its revenue. The SBA advises new owners to base startup cost estimates on at least a year's worth of monthly expenses.\cite{sba_startup_costs} The base case uses 50\% of that amount, which is six months of fixed cash expenses (\$90,074), plus an initial stock of purchased components for six units, about a quarter of a year at 25 units. The original inventory allowance of \$3,465 per unit is retained for the financing baseline, giving \$20,790. It is a budget allowance rather than the revised component cost in Section 3.3. The working capital is \$110,864. A full 12-month baseline cash reserve would add another \$90,074. Including marketing would require a further \$5,000 for the six-month reserve, before any inventory adjustment.
+
+Startup funding totals \$284,715. The financing scenario is based on an SBA 7(a) loan and an owner's equity investment. The SBA requires a minimum equity contribution of 10\% of the project cost for a startup.\cite{starfield2025_equity} This would amount to \$28,472, leaving \$256,243 for the loan.
+
+SBA regulations allow a maximum loan maturity of ten years, except where the financing involves real estate or equipment with a life expectancy of more than ten years\cite{cfr_120_212}, so a ten-year term is assumed. For variable-rate loans of \$250,000 to \$350,000, the maximum interest rate is the base rate plus 4.5 percentage points, with the base rate being the prime rate or the optional peg rate.\cite{cfr_120_214} The prime rate on Nov. 19, 2026 was 7.00\%.\cite{federalreserve_h15} The rate used is the maximum, 11.50\%, which is a conservative estimate, since a lender may charge less. Conditions and first-year payments are shown in Table~\ref{tab:aymen_2}.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{0.35\textwidth}p{0.18\textwidth}p{0.38\textwidth}@{}}
+\caption{Financing assumptions and payments for the SBA 7(a) loan case.}\label{tab:aymen_2}\\
+\toprule
+\textbf{Item} & \textbf{Amount} & \textbf{Basis} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule
+\textbf{Item} & \textbf{Amount} & \textbf{Basis} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+Total startup funding & \$284,715 & Table~\ref{tab:aymen_1} \\
+Owner equity & \$28,472 & Minimum 10\% of startup funding\cite{starfield2025_equity} \\
+SBA 7(a) loan & \$256,243 & Startup funding less equity \\
+Base rate (prime, Nov 19, 2026) & 7.00\% & Federal Reserve H.15\cite{federalreserve_h15} \\
+Spread & 4.50 points & Maximum for \$250,001 to \$350,000\cite{cfr_120_214} \\
+Interest rate (variable) & 11.50\% & Base rate plus spread \\
+Term & 10 years & Ten-year maximum for this use\cite{cfr_120_212}; 120 monthly payments \\
+Monthly payment & \$3,603 & Level payment, rate/12 per month \\
+Annual debt service & \$43,232 & 12 monthly payments \\
+Year 1 interest & \$28,719 & Amortization schedule, Table~\ref{tab:aymen_4} \\
+Year 1 principal & \$14,513 & Amortization schedule, Table~\ref{tab:aymen_4} \\
+Loan balance after year 1 & \$241,730 & Loan less year 1 principal \\
+Total interest over the term & \$176,076 & Payments less loan \\
+Change in year 1 interest per 1-point rate change & \$2,542 & Recomputed at rate plus 1 point \\
+\end{longtable}
+\endgroup
+
+\noindent\textit{Note.} Guarantee and closing fees, collateral, personal guarantees, and lender approval are not modeled.
+
+Over ten years the loan costs \$176,076 in interest, and a one-point change in the rate moves first-year interest by about \$2,542. No lender has reviewed the project, so approval is not assured and the loan is only a funding assumption. The year-by-year schedule is in Table~\ref{tab:aymen_4}.
+
+\subsection{Fixed Operating Costs and Depreciation}
+
+Fixed operating costs are paid every year at the same level whether the business sells 5 units or 25. They cover the people, the building, the insurance, and the maintenance that must be in place to build and ship even one unit. Table~\ref{tab:aymen_3} lists them. Depreciation and loan interest are shown below the cash costs. Depreciation is not a cash payment and interest is a financing cost, and neither is counted in the cash fixed costs or in the working capital estimate. The baseline excludes the proposed \$10,000 annual marketing budget in Section 2.6, which is considered separately in Section 5.1.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{0.3\textwidth}p{0.47\textwidth}p{0.14\textwidth}@{}}
+\caption{Annual fixed operating costs for year 1 at an assumed production of 25 units.}\label{tab:aymen_3}\\
+\toprule
+\textbf{Item} & \textbf{Basis} & \textbf{Annual cost (USD)} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule
+\textbf{Item} & \textbf{Basis} & \textbf{Annual cost (USD)} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+Production technician (1.0 FTE) & \$25.19/h \ensuremath{\times} 2,080 h \ensuremath{\div} 0.70\cite{bls2026_buffalo_wages,bls2026_compensation} & 74,850 \\
+Engineer (0.5 FTE) & 0.5 \ensuremath{\times} \$44.16/h \ensuremath{\times} 2,080 h \ensuremath{\div} 0.70\cite{bls2026_buffalo_wages,bls2026_compensation} & 65,609 \\
+Labor subtotal &  & 140,459 \\
+Facility rent & 2,000 sq ft \ensuremath{\times} \$8.00/sq ft; allowance above the \$4.50 listing\cite{crexi_buffalo_warehouse} & 16,000 \\
+Building electricity (facility only) & 2,000 sq ft \ensuremath{\times} 12.6 kWh/sq ft \ensuremath{\times} \$0.222/kWh\cite{eia2018_building_electricity,nyserda_commercial_electricity} & 5,594 \\
+Water, sewer, internet, telephone & \$200 per month; allowance & 2,400 \\
+Insurance and local taxes & 3.1\% of CAPEX\cite{libretexts_manufacturing_costs}; business owner's policy median \$1,517\cite{insureon2025_manufacturers} & 4,500 \\
+Equipment maintenance & 6\% of \$61,578\cite{libretexts_manufacturing_costs} & 3,695 \\
+Administrative & Accounting 3,000; legal 2,000; software 1,000; supplies 1,500 (allowance) & 7,500 \\
+Cash fixed costs &  & 180,148 \\
+Depreciation, straight-line & \$145,051 \ensuremath{\div} 7 years & 20,722 \\
+Loan interest, year 1 & Table~\ref{tab:aymen_2} & 28,719 \\
+Total fixed costs, year 1 &  & 229,589 \\
+Fixed cost per unit at 25 units & \$229,589 \ensuremath{\div} 25 & 9,184 \\
+Fixed cost per unit at 15 units & \$229,589 \ensuremath{\div} 15 & 15,306 \\
+Fixed cost per unit at 5 units & \$229,589 \ensuremath{\div} 5 & 45,918 \\
+\end{longtable}
+\endgroup
+
+\noindent\textit{Note.} FTE is full-time equivalent. Per-unit values exclude the cost of goods sold in Section 3.3.
+
+Labor is the largest fixed cost. The base case is one full-time production technician and one part-time engineer. In May 2025, the average hourly wage for production jobs in Buffalo-Cheektowaga was \$25.19, while the average for architecture and engineering jobs was \$44.16.\cite{bls2026_buffalo_wages} These are averages for whole occupational groups, so they only approximate the pay of a machinist or a design engineer. Benefits account for 30.0\% of the employer's cost of compensation for private industry employees as of June 2026, so each salary is divided by 0.70 to determine the total cost to the employer.\cite{bls2026_compensation} The technician costs \$25.19 \ensuremath{\times} 2,080 hours \ensuremath{\div} 0.70 = \$74,850 per year, and the engineer costs 0.5 \ensuremath{\times} \$44.16 \ensuremath{\times} 2,080 hours \ensuremath{\div} 0.70 = \$65,609 per year, for a total labor cost of \$140,459, or 78\% of the fixed cash costs.
+
+The BLS announced that, starting with the December 2026 data, workers' compensation will be excluded from this series.\cite{bls2026_compensation} The benefit share for June 2026 includes workers' compensation, and it will not be added again under insurance.
+
+An assembly line producing 25 units per year would not require even 2,080 hours of labor. Machining alone takes about 113 hours, and assembly and testing time has not been factored in. A full-time technician is assumed so that at least one person is available to operate the mill, assemble and test the units, and assist with shipping. If sales volume falls, labor expenses stay flat, since both positions are salaried. The part-time engineer is an allowance for design changes, calibration, and customer service. Eliminating the position would decrease fixed costs by \$65,609 and initial financing by \$32,805 (Table~\ref{tab:aymen_6}).
+
+We assume the facility is a 2,000 sq ft light-industrial space in Buffalo with room for the mill, an assembly bench, and storage. The only listing used is a 10,000 sq ft warehouse in Buffalo (ZIP 14210) at \$4.50 per sq ft per year under a modified gross lease.\cite{crexi_buffalo_warehouse} One listing is not enough for a market analysis, and bulk warehouse space is not a finished unit with a bench area and an office. An allowance of \$8.00 per sq ft is used, which equals an annual total of \$16,000. If the rental rate were \$4.50, fixed expenses would decrease by \$7,000. If the rental rate were \$12.00, fixed expenses would increase by \$8,000.
+
+Commercial buildings in the U.S. used an average of 12.6 kWh of electricity per square foot in 2018.\cite{eia2018_building_electricity} This intensity is used as a preliminary allowance for facility electricity, excluding separately estimated manufacturing loads, giving 25,200 kWh per year for a 2,000 sq ft building. At the March 2026 New York commercial electricity rate of 22.2 cents per kWh,\cite{nyserda_commercial_electricity} the annual facility electricity allowance is \$5,594. Water, sewer, internet, and telephone services are \$200 per month, or \$2,400 per year.
+
+The same commercial electricity rate is used in Section 3.3 for the CNC mill and water distiller. Their electricity is allocated to variable manufacturing costs and is excluded from the fixed facility electricity allowance. Actual facility and equipment consumption has not been measured.
+
+Insurance and local taxes amount to \$4,500 annually, or 3.1\% of CAPEX, the usual percentage for local taxes and insurance in a standard manufacturing cost method.\cite{libretexts_manufacturing_costs} The allowance is roughly three times the median cost of a business owner's policy among manufacturers, which is \$1,517 a year\cite{insureon2025_manufacturers}, and it also needs to include local taxes.
+
+Maintenance is assumed to be 6\% of the cost of the equipment being maintained. This is the average rate for maintenance and repairs under the same methodology.\cite{libretexts_manufacturing_costs} On the mill, distiller, and bench (\$61,578), this is \$3,695. The mold is excluded, since the molder is assumed to keep and maintain it. Annual administrative expenses are a team allowance of \$7,500, broken down as follows: accounting (\$3,000), legal and filing costs (\$2,000), software (\$1,000), and office supplies (\$1,500).
+
+Annual fixed cash expenses are \$180,148. Adding \$20,722 of straight-line depreciation and \$28,719 of first-year loan interest gives \$229,589. Spread across 25 units, this is \$9,184 per unit, or 66\% of the \$14,000 price in Section 2.5, before any cost of goods sold. At 15 units, the fixed cost per unit is \$15,306, which is more than the price. At 5 units, the fixed cost per unit is \$45,918. The total of \$229,589 is 3.3 times the \$70,000 revenue in the low sales scenario. Therefore, fixed expenses will likely have a greater impact on profit than the variable costs in Section 3.3.
+
+The capital expenditure of \$145,051 is depreciated over the life of the equipment. Table~\ref{tab:aymen_4} shows two methods. The annual straight-line depreciation over seven years is \$20,722, which is the number used in Table~\ref{tab:aymen_3}. Under the seven-year MACRS schedule with the half-year convention, the tax deduction is 14.29\% in the first year, 24.49\% in the second year, and 4.46\% in the eighth year.\cite{irs2025_depreciation} The final classification is a question for a tax consultant.
+
+The current law permits 100\% additional first-year depreciation for qualifying assets acquired after January 19, 2025.\cite{irs2026_bonus_depreciation} The business could therefore deduct the full \$145,051 in year 1, assuming it has enough taxable income. This is not assumed, because the model has not yet shown whether the business has taxable income in year 1, and the decision is postponed until the profitability assessment in Section 3.4. The pre-production costs and the working capital are not depreciated here, and Section 3.4 will decide how to treat them.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{0.055\textwidth}p{0.1\textwidth}p{0.135\textwidth}p{0.14\textwidth}p{0.135\textwidth}p{0.135\textwidth}p{0.135\textwidth}@{}}
+\caption{Annual depreciation and loan schedule (USD).}\label{tab:aymen_4}\\
+\toprule
+\textbf{Year} & \textbf{MACRS rate (\%)} & \textbf{MACRS depreciation} & \textbf{Straight-line depreciation} & \textbf{Loan interest} & \textbf{Loan principal} & \textbf{Ending loan balance} \\
+\midrule
+\endfirsthead
+\multicolumn{7}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule
+\textbf{Year} & \textbf{MACRS rate (\%)} & \textbf{MACRS depreciation} & \textbf{Straight-line depreciation} & \textbf{Loan interest} & \textbf{Loan principal} & \textbf{Ending loan balance} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+1 & 14.29 & 20,728 & 20,722 & 28,719 & 14,513 & 241,730 \\
+2 & 24.49 & 35,523 & 20,722 & 26,959 & 16,273 & 225,457 \\
+3 & 17.49 & 25,369 & 20,722 & 24,986 & 18,246 & 207,211 \\
+4 & 12.49 & 18,117 & 20,722 & 22,773 & 20,459 & 186,752 \\
+5 & 8.93 & 12,953 & 20,722 & 20,292 & 22,940 & 163,812 \\
+6 & 8.92 & 12,939 & 20,722 & 17,511 & 25,721 & 138,091 \\
+7 & 8.93 & 12,953 & 20,719 & 14,392 & 28,840 & 109,251 \\
+8 & 4.46 & 6,469 & - & 10,895 & 32,337 & 76,914 \\
+9 & - & - & - & 6,973 & 36,258 & 40,656 \\
+10 & - & - & - & 2,576 & 40,656 & 0 \\
+Total & 100.00 & 145,051 & 145,051 & 176,076 & 256,243 &  \\
+\end{longtable}
+\endgroup
+
+\noindent\textit{Note.} Amounts are rounded to the dollar. Year 7 straight-line depreciation is 20,719 so that the total equals CAPEX, and the last loan payment closes the balance.
+
+Table~\ref{tab:aymen_5} summarizes the cost allocation used in the financial model. The CNC mill is owned, and its depreciation, maintenance, and operator labor are included in the fixed costs. Commercial machining rates are therefore excluded from the variable costs; stainless-steel stock, machining electricity, and cutting tools and coolant are included in Section 3.3.
+
+The \$50,000 injection mold is included in CAPEX, while the \$100 per enclosure is assumed to exclude tooling. Outsourced Raman analysis is a variable cost. Opening parts inventory is included in working capital and is not charged as an additional manufacturing expense.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{0.29\textwidth}p{0.23\textwidth}p{0.39\textwidth}@{}}
+\caption{Figures passed to the financial model and the cost boundary with Section 3.3.}\label{tab:aymen_5}\\
+\toprule
+\textbf{Item} & \textbf{Amount (USD)} & \textbf{Treatment} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule
+\textbf{Item} & \textbf{Amount (USD)} & \textbf{Treatment} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+CAPEX & 145,051 & Year 0 outflow; depreciated as in Table~\ref{tab:aymen_4} \\
+Pre-production costs & 28,800 & Year 0 outflow; tax treatment set in Section 3.4 \\
+Working capital & 110,864 & Year 0 outflow; parts inventory is recovered as units are sold and is not added to cost of goods sold \\
+Equity and loan & 28,472 and 256,243 & Year 0 financing inflows; payments in Table~\ref{tab:aymen_4} \\
+Cash fixed costs & 180,148 per year & Years 1 to 10; constant, with no inflation; labor is 78\% \\
+Depreciation & 20,722 per year (straight-line) & Non-cash; MACRS schedule in Table~\ref{tab:aymen_4} for taxes \\
+Loan interest and principal & Table~\ref{tab:aymen_4} & Financing flows; not an operating cost \\
+Raman analysis fee & 121.80 to 230 per unit & Variable cost in Section 3.3 \\
+Machining of chamber and reflector & Included in fixed costs & Commercial shop rates excluded; stock and consumables included in Section 3.3 \\
+Mill electricity, tools, coolant & 2.33 to 4.00 per unit for electricity; 25 per unit for tools and coolant & Variable costs in Section 3.3; consumables are a provisional allowance \\
+Molded frame and enclosure & 50,000 mold in CAPEX & \$100 per part in Section 3.3 assumed to exclude tooling \\
+Marketing and sales & 10,000 per year & Excluded from baseline; Section 5.1 \\
+\end{longtable}
+\endgroup
+
+Table~\ref{tab:aymen_6} shows how the main choices change the totals. Staffing moves annual fixed costs more than any equipment choice, since the half-time engineer alone is \$65,609 per year. The equipment choices with the largest effect on startup funding are buying a Raman instrument (\$109,725 more), contracting the machining (\$65,626 less), and dropping the mold (\$65,000 less). Rent has the smallest effect.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{0.29\textwidth}p{0.14\textwidth}p{0.14\textwidth}p{0.32\textwidth}@{}}
+\caption{Change in startup funding and annual fixed costs from the base case (USD).}\label{tab:aymen_6}\\
+\toprule
+\textbf{Change from the base case} & \textbf{Startup funding} & \textbf{Fixed costs per year} & \textbf{Comment} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule
+\textbf{Change from the base case} & \textbf{Startup funding} & \textbf{Fixed costs per year} & \textbf{Comment} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+Contract the machining and do not buy the mill & -65,626 & -12,125 & Adds 2,750 to 7,000 per year of variable machining; net saving about 5,100 to 9,400 per year \\
+Buy a Raman instrument instead of contracting & +109,725 & +20,271 & Instrument at \$82,500 midpoint; CAPEX range 91,000 to 123,500; removes 3,045 to 5,750 per year of fees \\
+Keep the standard enclosure; no mold & -65,000 & -9,286 & Phase 3 design; part price in Section 3.3 would change \\
+Remove the half-time engineer & -32,805 & -65,609 & Design and support work would need another owner \\
+Full-time engineer instead of half-time & +32,805 & +65,609 &  \\
+12-month cash reserve & +90,074 & 0 & SBA planning horizon \\
+Rent at \$4.50 per sq ft & -3,500 & -7,000 & Listing price \\
+Rent at \$12.00 per sq ft & +4,000 & +8,000 & Assumed upper end \\
+\end{longtable}
+\endgroup
+
+\noindent\textit{Note.} Startup funding changes include the 30\% equipment contingency and half a year of any change in cash fixed costs. Fixed-cost changes include seven-year straight-line depreciation and 6\% maintenance on any changed equipment, and exclude interest.
+
+The totals are planning estimates, and a few assumptions carry most of their weight. Only the mill, the distiller, and the Raman rates come from published prices, and each of those is a list price or an hourly rate. The mold rests on published ranges. The bench, certification, formation, administrative, rent, and staffing figures are team allowances. None of the totals is a measured or vendor-confirmed value. The mill is bought for about 113 h of work per year, which suggests the base case overstates what the business needs for machining. Labor is 78\% of cash fixed costs, and the staffing assumption affects the result more than any price in Table~\ref{tab:aymen_1}. All costs are in 2026 dollars with no inflation, and the cost of the prototype and of the development work done so far is not included. If any cost turns out higher, the loan, the interest, and the working capital rise with it, because the loan is sized at 90\% of total startup funding.
+
+\subsection{Manufacturing Costs and Variable Operating Expenses}
+
+Table~\ref{tab:zach_bom} lists the estimated component costs for one finished concentrator. Price ranges are used where final components have not been selected, and package prices are converted to the quantities required per unit. The chamber and reflector are machined in-house, with estimated machining times of three to four hours and thirty minutes, respectively. Commercial machining rates\cite{rialto_cnc_cost} are excluded from the variable costs because the mill and its operator are accounted for in Sections 3.1 and 3.2. The enclosure is assumed to cost \$100 per unit, excluding the mold included in CAPEX.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}p{0.19\textwidth}p{0.25\textwidth}p{0.10\textwidth}p{0.14\textwidth}p{0.25\textwidth}@{}}
+\caption{Bill of materials for one finished benchtop concentrator, grouped by subassembly.}\label{tab:zach_bom}\\
+\toprule
+\textbf{Item / Subassembly} & \textbf{Specification} & \textbf{Qty (per finished product)} & \textbf{Status} & \textbf{Cost per unit (\$)} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule
+\textbf{Item / Subassembly} & \textbf{Specification} & \textbf{Qty (per finished product)} & \textbf{Status} & \textbf{Cost per unit (\$)} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+\midrule
+\multicolumn{4}{@{}l}{\textbf{A. Sample Circuit}} & \textbf{899.49 -- 2839.49} \\*
+Sample Reservoir & \(>\)5 L tank, 5 L working volume, borosilicate glass & 1 & Purchased & 138.00\cite{labdepot_reservoir} \\
+Stirrer & Magnetic Plate and glass stir bar & 1 & Purchased & 80 -- 300\cite{chemglass_stirbars,thermofisher_stirrer,ebay_stirrer} \\
+Peristaltic Pump & Provisional flow 150 mL/min & 1 & Purchased & 400\cite{anko_fsp_a300} -- 1100\cite{mse_peristaltic_pump} \\
+Pump Tube & Silicone Tubing; 1/8 in. ID & \(<\)20 cm & Purchased & 1.49\cite{mse_silicone_tubing} \\
+Heat Exchanger & Double Pipe; 316L & 1 & Purchased & 230\cite{ebay_heat_exchanger_low} -- 1100\cite{ebay_heat_exchanger_high} \\
+Tubing, fittings, inlet tee & Rigid 316L tubing with compression fittings & Lot & Purchased & 50 -- 200 (depending on final schematic)\cite{lavi_round_tubing,mcmaster_316_fittings} \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{B. Acoustic Module}} & \textbf{147 -- 267} \\*
+i. SS316L Stock & 50 x 50 x 50 mm & 1 & Purchased & 100 -- 200\cite{tci_chamber_stock} \\
+Chamber &  & 1 & Fabricated & See fixed costs \\
+ii. SS316L Stock & 40 mm diameter x 6.4 mm blank & 1 & Purchased & 20-30\cite{tci_reflector_stock} \\
+Reflector &  & 1 & Fabricated & See fixed costs \\
+PZT-8 Transducer & Disc; 30 mm diameter by 1mm; Navy Type III Class; & 1 & Purchased & 10 -- 20\cite{steminc_pzt_disc} \\
+Seals and Fasteners & PTFE O-rings; 316 stainless steel \(1/4\)'' by \(1/2\)'' fasteners & Set & Purchased & 10\cite{fairwind_hex_screw,oringstore_ptfe} \\
+Transducer mounting and leads & Low-temperature bond and lead wires & 1 & Purchased & 7\cite{dkhardware_transducer_cable} \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{C. Drive Electronics}} & \textbf{175 - 645} \\*
+Signal Generator & Capable of generating in 2 MHz region & 1 & Purchased & 120\cite{envmart_function_generator} -- 590\cite{saelig_mixnv} \\
+RF Power Amplifier & Built-in power metering & 1 & Purchased & 20\cite{newegg_rf_amplifier} \\
+Cables and connectors & Shielded coaxial & 1 & Purchased & 35\cite{ipsecurity_coax} \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{D. Thermal Control}} & \textbf{621} \\*
+Temperature sensor & Thermocouple probe & 1 & Purchased & 74\cite{omega_thermocouple} \\
+Process Controller & Closed-loop controller & 1 & Purchased & 180\cite{omega_pid_controller} \\
+Cold-water control valve & \(1/4\) in. solenoid valve & 1 & Purchased & 297.00\cite{dakota_solenoid} \\
+Cold-water hoses and fittings & \(1/4\) in. stainless steel hose; stainless steel fittings & 1 & Purchased & 70\cite{usalab_stainless_hose} \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{E. Collection}} & \textbf{63.10} \\*
+Isolation valves & \(1/4\) in. 316L shut-off valve & 4 & Purchased & 42.00\cite{ss_ballvalve} \\
+Drain Valve & \(1/4\) in. 316L shut-off valve & 1 & Purchased & 10.50\cite{ss_ballvalve} \\
+Collection Vessel & Glass; 50 mL volume & 1 & Purchased & 10.60\cite{thomas_collection_bottle} \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{F. Frame and Enclosure}} & \textbf{100} \\*
+Frame and enclosure & Injection molded plastic & 1 & Custom Purchased & 100\cite{jaycon2025_molding} \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Component subtotal}} & \textbf{2005.59 -- 4535.59} \\*
+\end{longtable}
+\endgroup
+
+\noindent\textit{Note.} The tubing cost assumes 20 cm from a 7.5 m package priced at \$55.95; the transducer and collection vessel costs are based on one item from packages of two and ten, respectively. The isolation-valve cost includes four valves. The subtotal excludes the pulsation dampener specified in Phase 3, for which a price has not yet been established.
+
+The CNC mill requires an estimated 10.5--18 kWh per unit based on the Phase 3 power range of 3--4 kW and a machining time of 3.5--4.5 hours. At the New York commercial electricity rate of \$0.222/kWh,\cite{nyserda_commercial_electricity} this costs \$2.33--\$4.00 per unit. Distillation requires 4.8 kWh per unit, or \$1.07. A provisional allowance of \$25 per unit is used for cutting tools and coolant. Outsourced Raman analysis requires two hours per unit at \$60.90--\$115.00/h, giving \$121.80--\$230.00 per unit.\cite{umass_raman_rates,tulane_raman_rates}
+
+Including these variable expenses, the estimated manufacturing cost is \$2,155.79--\$4,795.66 per unit, with a midpoint of \$3,475.73. At 25 units per year, the estimated annual variable manufacturing cost is approximately \$53,895--\$119,892. These estimates remain preliminary because the pulsation dampener, additional test consumables, and final component specifications have not been fully priced.
+
+\subsection{Profitability Analysis}
+
+Baseline profitability was evaluated using the sales scenarios established in Section 2.3 and the original cost estimates, before the revisions in Section 3.3 and the marketing budget in Section 2.6. Their combined effect is evaluated separately in Section 5.1. At an assumed selling price of \$14,000 and an original variable manufacturing cost of \$3,469.50 per unit, first-year profit before taxes was calculated after accounting for fixed expenses, depreciation, and loan interest. As shown in Table~\ref{tab:gabi_profitability}, only the upper sales scenario generates a positive profit, indicating that profitability depends heavily on achieving the assumed production and sales volume.
+
+\begin{table}[H]
+    \centering
+    \caption{Baseline First-Year Profitability by Sales Scenario}
+    \label{tab:gabi_profitability}
+    \small
+    \begin{tabular}{@{}lrrr@{}}
+        \toprule
+        \textbf{Metrics} & \textbf{5 Units/Year} & \textbf{15 Units/Year} & \textbf{25 Units/Year} \\
+        \midrule
+        Revenue & \$70,000.00 & \$210,000.00 & \$350,000.00 \\
+        Variable costs & \$17,348.00 & \$52,043.00 & \$86,738.00 \\
+        Fixed expenses & \$229,589.00 & \$229,589.00 & \$229,589.00 \\
+        \textbf{Profits before tax} & \textbf{(\$176,937.00)} & \textbf{(\$71,632.00)} & \textbf{\$33,674.00} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Break-Even and Payback Analysis}
+
+The baseline break-even point was calculated by dividing first-year fixed expenses by the contribution margin per unit. Based on fixed expenses of \$229,589 and a contribution margin of \$10,530.50, the concentrator requires annual sales of approximately 22 units to break even, representing 88\% of the assumed production capacity. Figure~\ref{fig:gabi_breakeven} illustrates the relationship between revenue and total expenses. At 25 units sold annually, the estimated simple recovery period for the initial \$284,715 startup funding requirement is 3.43 years, using operating cash flow before financing. Neither lower sales scenario generates sufficient operating cash flow to recover the initial investment.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/figure1.png}
+    \caption{Baseline Break-Even Analysis}
+    \label{fig:gabi_breakeven}
+\end{figure}
+
+\section{Economic Forecast}
+
+\subsection{Annual Cash Flow Projections}
+
+Baseline annual cash flow was projected over a 10-year period using constant selling prices, manufacturing costs, and sales volumes for each scenario. Operating cash flow was calculated by subtracting variable manufacturing costs and fixed cash operating expenses from annual revenue. Table~\ref{tab:gabi_annual_cashflow} summarizes the resulting cash flows before and after loan payments. Only the upper sales scenario produces positive cash flow after debt service, indicating that the proposed operation would have limited financial flexibility under lower demand.
+
+\begin{table}[H]
+    \centering
+    \caption{Baseline Annual Cash Flow by Sales Scenario}
+    \label{tab:gabi_annual_cashflow}
+    \small
+    \begin{tabular}{@{}lrrr@{}}
+        \toprule
+        \textbf{Cash flow component} & \textbf{5 Units/Year} & \textbf{15 Units/Year} & \textbf{25 Units/Year} \\
+        \midrule
+        Operating cash flow & (\$127,496.00) & (\$22,191.00) & \$83,115.00 \\
+        Annual loan payments & \$43,232.00 & \$43,232.00 & \$43,232.00 \\
+        \textbf{Net cash flow after debt service} & \textbf{(\$170,728.00)} & \textbf{(\$65,423.00)} & \textbf{\$39,883.00} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Cumulative Cash Flow}
+
+Baseline cumulative cash flow was evaluated to determine whether the project could recover its initial startup funding over the 10-year forecast period. As shown in Figure~\ref{fig:gabi_cumulative_cashflow}, the 5-unit and 15-unit sales scenarios remain negative throughout the analysis. The upper scenario reaches positive cumulative operating cash flow during the fourth year and generates approximately \$546,430 by Year 10, before financing and taxes. These results demonstrate the sensitivity of the project's financial performance to the assumed annual sales volume.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/figure2.png}
+    \caption{Baseline Cumulative Cash Flow Over 10 Years}
+    \label{fig:gabi_cumulative_cashflow}
+\end{figure}
+
+\subsection{Project Valuation}
+
+Based on the baseline 10-year cumulative cash-flow projections, the project generates a positive undiscounted value of \$546,430 under the upper sales scenario. However, both lower sales scenarios result in negative cumulative returns, indicating that the project's financial viability depends on sustained sales near the assumed production capacity. These results suggest that the investment carries substantial financial risk unless customer demand can be validated.
+
+\section{Recommendation}
+
+\subsection{Economic Findings and Assumptions}
+
+The economic analysis indicates that the proposed concentrator could become profitable under favorable sales conditions. The baseline break-even point of 22 units represents 88\% of the assumed annual production capacity, while the upper sales scenario generates a positive cumulative cash flow of \$546,430 over 10 years. However, these projections rely on an unverified selling price of \$14,000, estimated manufacturing costs, and uncertain customer demand. Using the revised unit cost of \$3,475.73 and the \$10,000 annual marketing budget, but retaining the baseline startup funding and loan payments, first-year profit at 25 units falls to approximately \$23,518, break-even rises to 23 units, and the 10-year cumulative cash flow before financing and taxes falls to approximately \$444,873. The financing requirement has not been recalculated, and income taxes and unpriced components could further reduce returns.
+
+\subsection{Final Recommendation}
+
+Based on the preliminary economic analysis, full-scale commercialization is not recommended at this stage. Although the upper sales scenario demonstrates potential profitability, the project requires sales near its assumed production capacity to remain financially viable. Further development should prioritize validating customer demand, obtaining supplier quotations to confirm manufacturing costs, and demonstrating technical performance under realistic laboratory conditions. A revised economic evaluation should be conducted before committing to the proposed manufacturing investment.
+
+\newpage
+\bibliography{references}
+
+\end{document}

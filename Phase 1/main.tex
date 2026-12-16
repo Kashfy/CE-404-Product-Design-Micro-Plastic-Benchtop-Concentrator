@@ -1,0 +1,484 @@
+\documentclass[12pt]{article}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+
+% ============================================================
+% CE 404 Product Design - Interim Report #1
+% Team 7 - Benchtop Concentrator
+% ============================================================
+
+% -------------------------
+% PAGE FORMAT
+% -------------------------
+\usepackage[
+    letterpaper,
+    top=1in,
+    bottom=1in,
+    left=1in,
+    right=1in
+]{geometry}
+
+% -------------------------
+% FONT
+% -------------------------
+% Times-style font for text and mathematics
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+
+% -------------------------
+% LINE & PARAGRAPH SPACING
+% -------------------------
+\usepackage{setspace}
+
+% Professor requirement: 1.2 line spacing
+\setstretch{1.2}
+
+% Standard academic paragraph indentation
+\setlength{\parindent}{0.5in}
+
+% Do not add extra vertical space between paragraphs
+\setlength{\parskip}{0pt}
+
+% -------------------------
+% FIGURES
+% -------------------------
+\usepackage{graphicx}
+\usepackage{float}
+
+\usepackage{caption}
+\captionsetup{
+    font=small,
+    labelfont=bf,
+    justification=raggedright,
+    singlelinecheck=false
+}
+
+% -------------------------
+% COLORS
+% -------------------------
+% Currently useful for draft notes.
+\usepackage{xcolor}
+
+% -------------------------
+% LISTS
+% -------------------------
+\usepackage{enumitem}
+
+% -------------------------
+% MICROTYPOGRAPHY
+% -------------------------
+% Improves spacing and overall typesetting quality.
+\usepackage{microtype}
+
+% -------------------------
+% LINKS & REFERENCES
+% -------------------------
+\usepackage[hidelinks]{hyperref}
+
+% -------------------------
+% CITATIONS & REFERENCES
+% -------------------------
+% ACS-style numbered superscript citations
+\usepackage[super,sort&compress]{natbib}
+
+% Hyperlinks should be loaded after natbib
+\usepackage[hidelinks]{hyperref}
+
+
+
+% Consistent paragraph formatting
+\usepackage{indentfirst}
+\setlength{\parindent}{0.25in}
+\setlength{\parskip}{0pt}
+
+% -------------------------
+% DRAFT NOTES
+% -------------------------
+% Makes unfinished notes obvious while the report is being written.
+% Remove these before final submission.
+\newcommand{\draftnote}[1]{%
+    \par\medskip
+    \noindent\fcolorbox{red!65!black}{red!3}{%
+        \parbox{0.94\linewidth}{%
+            \textbf{Draft note:} #1
+        }%
+    }%
+    \par\medskip
+}
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+
+\begin{center}
+
+\vspace*{0.45in}
+
+{\Large\bfseries CE404: Product Design, Interim Report \#1\par}
+
+\vspace{0.40in}
+
+{\huge\bfseries Microplastic Benchtop Concentrator\par}
+
+\vspace{0.70in}
+
+{\large
+Aymen Ahmad\\[0.10in]
+Kashfy Gazi\\[0.10in]
+Sebastian Hernandez\\[0.10in]
+Radi Imran\\[0.10in]
+Zachary Paolini\\[0.10in]
+Gabriel Pin de Jesus
+\par}
+
+\vspace{0.55in}
+
+{\large\bfseries Abstract\par}
+
+\end{center}
+
+\vspace{0.15in}
+
+\begingroup
+\small
+\setlength{\leftskip}{0.55in}
+\setlength{\rightskip}{0.55in}
+\setlength{\parindent}{0pt}
+
+Current microplastic analysis relies on multiple sampling, preparation, concentration, and spectroscopic identification steps, making sample processing time-consuming, reagent-intensive, and susceptible to particle loss and contamination. This report evaluates the need for a benchtop microplastic concentrator that would operate as an upstream sample-preparation step before FTIR or Raman identification. Current sampling and preparation methods, environmental and regulatory considerations, existing commercial systems, potential users, and major limitations in particle recovery and reproducibility are reviewed to establish preliminary product requirements. The proposed device would reduce a bulk environmental water sample to a smaller particle-enriched fraction while limiting particle loss, contamination, operator handling, and reagent use. These findings establish the product need and provide a basis for evaluating and selecting a concentration mechanism.
+
+\par
+\endgroup
+
+\vfill
+
+\end{titlepage}
+
+\newpage
+
+\section*{Contribution of Team Members}
+
+The team met on September 10, 2026, to review the Phase 1 requirements, divide the research and writing responsibilities, and set a schedule for completing the report. The group agreed to complete the main written portion by September 13, 2026, allowing time to combine and review each section before submission. Radi Imran served as team leader for Phase 1, communicating with team members, assigning responsibilities, and setting deadlines to keep each section on track for integration. The primary contributions of each team member during Phase 1 are as follows:
+
+\begin{itemize}
+    \item \textbf{Radi Imran:} Served as the Phase 1 team leader and coordinated the group throughout the project. He assigned tasks, communicated with team members, helped organize the work schedule and deadlines, and contributed to the background and context of microplastics.
+
+    \item \textbf{Kashfy Gazi:} Focused on the technical aspects of the proposed system, including FTIR and Raman spectroscopy, acoustic standing waves, particle behavior, and acoustofluidic separation. Also assisted with technical figures, literature review, report integration, and review of the overall technical content.
+
+    \item \textbf{Aymen Ahmad:} Researched existing microplastic testing systems and analytical workflows, including the major steps used to prepare and identify microplastic samples.
+
+    \item \textbf{Zachary Paolini:} Researched the global context of microplastic pollution, relevant regulations, and current actions being taken to address microplastic contamination.
+
+    \item \textbf{Gabriel Pin De Jesus:} Researched current microplastic sample-preparation methods and their major limitations, including particle loss, contamination, processing time, and recovery difficulties.
+
+    \item \textbf{Sebastian Hernandez:} Researched potential users and markets for the proposed product, along with existing commercial technologies, competitors, and alternative approaches.
+\end{itemize}
+
+All team members contributed sources and citations for their respective sections and participated in the organization and review of the Phase 1 report.
+
+\newpage
+
+
+
+
+
+\section{Technical Background and Product Need}
+
+\subsection{Microplastic Analysis Workflow}
+
+Reliable analysis of microplastics in environmental water is difficult because samples contain particles that vary widely in size, shape, density, polymer composition, and state of degradation, together with sediment, minerals, microorganisms, natural organic matter, and other suspended material. The U.S. Environmental Protection Agency (EPA) identifies separation of plastics from these organic and inorganic contaminants as an important challenge in microplastic method development, while NOAA laboratory methods similarly require isolation, separation, and cleanup before final characterization. \cite{us_epa_microplastics_2022,mausra_laboratory_nodate} As shown in Figure~\ref{fig:identification-workflow}, microplastic analysis therefore consists of multiple stages rather than a single detection step.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[angle=-90,width=0.97\textwidth]{figures/figure1_identification_workflow.png}
+    \caption{Flowchart decision profile for microplastic identification and quantification using available analytical techniques. \cite{primpke_critical_2020}}
+    \label{fig:identification-workflow}
+\end{figure}
+
+\subsection{Identification and Sample Preparation}
+
+Fourier transform infrared (FTIR) and Raman spectroscopy are established methods for chemically identifying microplastics because both provide molecular-vibration spectra that can be compared with reference spectra to determine polymer composition. \cite{ivleva_chemical_2021} These techniques perform the downstream identification step, but their effectiveness depends on the condition of the sample presented to the instrument. Environmental debris and other interfering material must therefore be reduced before individual particles can be analyzed. EPA describes microplastic analysis as laboratory-intensive and dependent on filtration, chemical pretreatment, and removal of interfering material before characterization. \cite{us_epa_assessing_2023}
+
+The product considered in this report is intended to address this upstream preparation problem rather than replace FTIR, Raman, or other identification methods. Its function is to reduce a bulk environmental water sample to a smaller particle-enriched fraction that can undergo further cleanup and spectroscopic identification. At this stage, the required function is defined independently of the concentration mechanism. Filtration, density-based separation, hydrodynamic methods, acoustic manipulation, and other approaches may provide possible routes to achieve this objective.
+
+
+
+
+
+
+\section{Microplastic Background and Environmental Context}
+
+\subsection{Scientific and Regulatory Definitions}
+
+Microplastics are generally described in the scientific literature as solid polymer particles smaller than 5 mm, although definitions of the lower size limit are not completely uniform. Koelmans et al. note that particles below approximately 1~$\mu$m are commonly classified separately as nanoplastics. \cite{koelmans_microplastics_2019} The U.S. Environmental Protection Agency (EPA) defines microplastics for its research as plastic particles ranging from 5 mm to 1 nm, with particles smaller than 1~$\mu$m classified as nanoplastics. \cite{us_epa_microplastics_2022} Microplastics may also be classified by origin as primary particles manufactured at small size or secondary particles produced through the fragmentation and weathering of larger plastic materials. \cite{us_epa_microplastics_2022}
+
+Regulatory definitions can differ from these broader scientific definitions. Under the European Union's REACH restriction on intentionally added synthetic polymer microparticles, the regulated definition includes solid polymers contained in or coating particles with dimensions of 5 mm or less, as well as fiber-like particles with lengths of 15 mm or less. Where available analytical methods cannot quantify smaller particles, the regulation establishes lower size limits of 0.1~$\mu$m for particle dimensions and 0.3~$\mu$m for the length of fiber-like particles when enforcing the restriction. \cite{noauthor_commission_2023} These differences are relevant to product design because the particle-size range targeted by a monitoring or regulatory method affects the required collection, concentration, and downstream identification capabilities.
+
+\subsection{Particle Characteristics and Environmental Aging}
+
+Environmental microplastics are not uniform particles. They vary in polymer composition, size, shape, density, and state of degradation. In freshwater and drinking-water studies reviewed by Koelmans et al., PE and PP were reported most frequently, followed by P,  PVC, and PET. Common morphologies included fragments, fibers, films, foams, and pellets. \cite{koelmans_microplastics_2019} Figures~\ref{fig:shape-frequency} and \ref{fig:polymer-frequency} illustrate this variability. These characteristics affect sample preparation because particle shape influences filtration and transport, while polymer density influences whether particles remain suspended or settle.
+
+\begin{figure}[H]
+    \centering
+
+    % Figure 2
+    \includegraphics[width=0.72\textwidth]{figures/figure3_shapes.png}
+    \captionof{figure}{Common shapes of microplastics reported in freshwater and drinking-water studies. \cite{koelmans_microplastics_2019}}
+    \label{fig:shape-frequency}
+
+    \vspace{0.20in}
+
+    % Figure 3
+    \includegraphics[width=0.72\textwidth]{figures/figure4_polymers.png}
+    \captionof{figure}{Common polymer types of microplastics reported in freshwater and drinking-water studies. \cite{koelmans_microplastics_2019}}
+    \label{fig:polymer-frequency}
+
+\end{figure}
+
+Particle behavior is also affected by changes that occur after plastics enter the environment. Aging and weathering can alter the surface chemistry of microplastics and promote the formation of new surface functional groups, while microorganisms can colonize the particles and form biofilms. These changes can influence aggregation, transport, pollutant interactions, and other environmental behavior. \cite{liu_surface_2023} Biofilm-covered microplastics can also sorb pollutants differently than pristine particles, meaning that environmental particles may behave differently from clean polymer particles used in controlled laboratory experiments. \cite{wang_biofilm-developed_2021} This added variability is important for the proposed product because candidate concentration methods should ultimately be evaluated using realistic environmental samples rather than only pristine polymer standards.
+
+\subsection{Environmental Sources and Monitoring Context}
+
+Microplastics enter aquatic systems through several pathways. Laundering synthetic textiles can release large numbers of fibers, with measured release rates varying substantially among different fabrics. \cite{cai_systematic_2020} Tire abrasion is another important source; one urban stormwater study found that tire-wear particles accounted for approximately 95\% of the particles detected at the sampled locations. \cite{ziajahromi_microplastics_2023} Additional sources include fragmented packaging and consumer products, industrial plastic losses, and the continued degradation of plastic debris already present in the environment. \cite{us_epa_microplastics_2022}
+
+Wastewater treatment captures much of the microplastic load entering municipal systems but does not eliminate it. Murphy et al. measured a decrease from 15.70 particles/L in influent to 0.25 particles/L in final effluent, corresponding to a 98.41\% reduction, while the large treated-water flow still resulted in an estimated discharge of approximately 65 million particles per day. \cite{murphy_wastewater_2016} Microplastics have also been reported in source water, treated drinking water, bottled water, rivers, lakes, groundwater, and wastewater. \cite{koelmans_microplastics_2019,noauthor_microplastics_nodate}
+
+Reported concentrations can vary substantially because studies use different sampling methods, particle-size cutoffs, preparation procedures, and identification techniques. Only four of the 50 freshwater and drinking-water studies reviewed by Koelmans et al. satisfied all of their proposed quality criteria, while broader reviews have similarly identified inconsistent collection, processing, quantification, and identification methods as barriers to comparison between studies. \cite{koelmans_microplastics_2019,elkhatib_acritical_2020} EPA has therefore identified standardized collection, extraction, quantification, and identification methods as an important research need, while NSF has highlighted low-cost methods for concentrating and rapidly measuring micro- and nanoplastics in aquatic systems. \cite{us_epa_microplastics_2022,noauthor_critical_2020} These limitations further establish the need for a reliable concentration step before downstream microplastic identification.
+
+
+
+\section{System Analysis and Existing Testing Processes}
+
+\subsection{Current Microplastic Testing Workflow}
+
+Microplastic testing generally requires several separate stages rather than a single integrated instrument. Environmental samples must first be collected, prepared to remove interfering material, concentrated or separated, chemically identified, quantified, and converted into a usable result. The method used at each stage can influence which particles ultimately reach the analytical instrument. The proposed benchtop concentrator would operate within the preparation stage, reducing the volume of a bulk water sample and producing a smaller particle-enriched fraction before downstream identification.
+
+\subsection{Sample Collection and Laboratory Preparation}
+
+Collection methods depend on the sampling environment and targeted particle-size range. Surface-water studies commonly use trawl-based samplers, while river, wastewater, and other water-quality applications can use pump-based systems with progressively finer sieves. Representative methods include the conventional manta trawl, the higher-speed AVANI trawl, the depth-adjustable MuMi sampler, and pump-based cascade-sieve systems. \cite{noauthor_manta_nodate,eriksen_microplastic_2018,montoto-martinez_comparison_2022,bryksa_high_2024} Their major operating differences are summarized in Table~\ref{tab:water-collection}.
+
+\begin{table}[H]
+    \centering
+    \caption{Comparison of representative water-collection methods used for microplastic sampling. \cite{noauthor_manta_nodate,eriksen_microplastic_2018,montoto-martinez_comparison_2022,bryksa_high_2024}}
+    \label{tab:water-collection}
+
+    \small
+    \renewcommand{\arraystretch}{1.25}
+    \setlength{\tabcolsep}{6pt}
+
+    \begin{tabularx}{\textwidth}{
+        @{}
+        >{\raggedright\arraybackslash}p{2.4cm}
+        >{\raggedright\arraybackslash}p{2.8cm}
+        >{\raggedright\arraybackslash}p{3.0cm}
+        >{\raggedright\arraybackslash}X
+        @{}
+    }
+        \toprule
+        \textbf{Device} &
+        \textbf{Speed/Flow Handling} &
+        \textbf{Particle Size Cutoff} &
+        \textbf{Key Characteristic} \\
+        \midrule
+
+        Manta trawl &
+        $\sim$3 knots, towed &
+        333--335 $\mu$m mesh &
+        Widely used for surface-water microplastic sampling. \\
+
+        \addlinespace[4pt]
+
+        AVANI trawl &
+        Up to 8 knots &
+        Similar mesh; deeper intake &
+        Can operate at higher towing speeds and sample a deeper portion of the surface layer. \\
+
+        \addlinespace[4pt]
+
+        MuMi sampler &
+        Depth-adjustable, low-speed &
+        Finer target size than manta trawl &
+        Designed to improve sampling-depth control and smaller-particle collection. \\
+
+        \addlinespace[4pt]
+
+        Pump + cascade sieves &
+        Continuous pumped flow &
+        Down to approximately 45 $\mu$m in the reported prototype &
+        Applicable to rivers and other complex water systems where small-mesh nets can clog or tear. \\
+
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Once a sample reaches the laboratory, additional preparation is generally required before spectroscopic identification. Organic material may be removed through chemical digestion, while density separation is commonly used to separate plastic particles from heavier mineral material. \cite{stock_sampling_2019} The required sequence depends on the sample matrix and can involve substantial processing time, particularly for samples containing sediment or large amounts of organic matter. \cite{stock_sampling_2019,cavalcante_analytical_2026} These preparation stages represent the portion of the current workflow in which a dedicated concentration device could provide the greatest benefit.
+
+\subsection{Existing Sample-Preparation Systems}
+
+Commercial and research-scale systems have been developed to reduce manual sample preparation. The MAP-100 combines digestion, density separation, and filtration within a software-controlled process rather than requiring each operation to be performed separately. \cite{noauthor_analysis_nodate,scientific_map-100_nodate} Figure~\ref{fig:map100-workflow} illustrates this sequence. Although the system reduces operator handling, it still requires chemical reagents and density separation, and its published guidance identifies limitations for samples containing substantial amounts of sand or mud. \cite{scientific_map-100_nodate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/MAP100.png}
+    \caption{Automated preparation sequence used by the MAP-100 microplastic preparation device, showing digestion, density separation, and filtration performed in one controlled sequence. \cite{scientific_map-100_nodate}}
+    \label{fig:map100-workflow}
+\end{figure}
+
+The Munich Plastic Sediment Separator (MPSS) was developed for separating microplastics from sediment using density separation within a sediment container, standpipe, and dividing chamber. \cite{imhof_novel_2012} Its performance also demonstrates the importance of testing separation systems with realistic environmental samples. Zobkov and Esiukova reported extraction efficiencies of approximately 97\% for artificial reference particles but only 13--39\% for microplastics recovered from natural marine sediments, where organic matter and other environmental material interfered with separation. \cite{zobkov_evaluation_2017} This difference shows that performance measured using clean or laboratory-spiked particles may not represent performance under actual environmental conditions.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{figures/MMK.png}
+    \caption{The Munich Plastic Sediment Separator, consisting of a sediment container, standpipe, and dividing chamber with an integrated filter holder and sample chamber. \cite{imhof_novel_2012}}
+    \label{fig:munich-separator}
+\end{figure}
+
+\subsection{Design Implications}
+
+The current workflow shows that the main design opportunity lies upstream of FTIR or Raman identification, where a bulk environmental sample must be reduced to a manageable particle-enriched fraction. A useful benchtop concentrator should therefore preserve a representative fraction of the target particles while reducing sample volume, limiting particle loss and contamination, and handling environmental material such as sediment and organic matter. Reduced operator handling, reagent use, and processing time are also desirable design objectives.
+
+The physical mechanism used to achieve these functions has not yet been selected. Filtration, density-based separation, hydrodynamic methods, acoustic manipulation, and other approaches each present different advantages and limitations. These alternatives will be compared using the product requirements established from the current testing workflow and existing preparation systems.
+
+
+
+
+
+
+\section{Regulations and Standardization}
+
+\subsection{Regulatory Actions}
+
+Government action on microplastics has expanded as their presence in water and other environmental systems has become better documented. One early federal action in the United States was the Microbead-Free Waters Act of 2015, which prohibits the manufacture and interstate distribution of rinse-off cosmetics containing intentionally added plastic microbeads. The law defines a plastic microbead as a solid plastic particle 5 mm or smaller that is intended to exfoliate or cleanse the body. \cite{commissioner_microbead-free_2024} Although this regulation addresses only a specific source of primary microplastics, it represents an early federal effort to reduce the release of small plastic particles into wastewater systems.
+
+More recently, the Environmental Protection Agency (EPA) added microplastics as a contaminant group to the draft Sixth Contaminant Candidate List (CCL 6), announced in April 2026 \cite{us_epa_draft_2022}. The CCL identifies contaminants not currently subject to national primary drinking-water regulations that are known or anticipated to occur in public water systems and may require future regulation under the Safe Drinking Water Act. Microplastics are therefore not yet regulated under a national drinking-water standard, though their inclusion in CCL 6 signals that reliable analytical methods and consistent monitoring data will be needed to support any future regulatory decision.
+
+
+\subsection{Standardization of Microplastic Analysis}
+
+California has taken additional steps toward standardized microplastic monitoring in drinking water. The California State Water Resources Control Board adopted a policy handbook in 2022 establishing a standard method for testing and reporting microplastics in drinking water. The state also developed standard operating procedures for the extraction and measurement of microplastic particles using Raman and infrared spectroscopy. \cite{california_microplastics_drinkingwater_nodate} These actions demonstrate that standardization is required not only for final spectroscopic identification but also for the preparation and extraction steps that determine which particles ultimately reach the analytical instrument.
+
+International standards are also beginning to address inconsistencies among microplastic analytical methods. ISO 24187:2023 establishes general principles for analyzing microplastics in environmental matrices, including particle-size classification, sampling, sample preparation, and determination of representative sample quantities. \cite{noauthor_iso_nodate} The standard establishes minimum analytical requirements intended to improve consistency and allow results produced by different methods to be compared more reliably.
+
+\subsection{Implications for Product Development}
+
+These regulatory and standardization efforts increase the need for repeatable microplastic sample preparation. If monitoring requirements continue to expand, laboratories will require methods that can process environmental water samples while maintaining representative particle recovery and compatibility with standardized downstream identification procedures. The proposed benchtop concentrator could support this need by providing a repeatable upstream concentration step.
+
+
+
+
+
+
+\section{Current Sample-Preparation Methods and Limitations}
+
+\subsection{Filtration and Sample Cleanup}
+
+Current microplastic analysis can require several preparation steps between water collection and spectroscopic identification, and there is no single preparation sequence that is appropriate for every sample matrix. \cite{stock_sampling_2019} Filtration is one of the most common methods used to isolate and concentrate particles from water. Initial sieving or bulk filtration can remove larger material, while finer membrane filtration retains smaller suspended particles. Multiple filters with progressively smaller pore sizes can also be used to separate particle-size fractions and reduce excessive loading of individual filters. \cite{schymanski_analysis_2021} As one controlled example, Jacob et al. vacuum-filtered a 1~L PET-in-water sample onto a 0.8~$\mu$m membrane before Raman analysis and rinsed the filtration equipment to improve particle transfer. \cite{jacob_towards_2024}
+
+Samples containing substantial organic matter or sediment can require additional cleanup. Chemical digestion is used to remove organic material while attempting to preserve the microplastics, with oxidative, alkaline, and enzymatic treatments among the commonly reported approaches. \cite{stock_sampling_2019} These methods involve tradeoffs among treatment time, organic-matter removal, cost, and potential polymer degradation. Density separation can then be used to separate plastic particles from denser mineral material using concentrated salt solutions. NaCl is inexpensive and relatively low in toxicity but may not recover higher-density polymers effectively, while NaI provides greater solution density at higher cost and ZnCl$_2$ provides high density but is corrosive and hazardous. \cite{stock_sampling_2019}
+
+Following cleanup and separation, the recovered particles are generally collected on a filter or suitable substrate for FTIR or Raman identification. \cite{schymanski_analysis_2021} The exact workflow therefore depends on the sample matrix, as relatively clean water may require fewer preparation steps than wastewater or samples containing substantial sediment and organic material. Figure~\ref{fig:microplastic-workflow} summarizes this general preparation sequence.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{figures/Picture14.png}
+    \caption{General microplastic sample-preparation workflow developed by the authors based on commonly reported filtration, digestion, density-separation, and spectroscopic-analysis procedures. \cite{stock_sampling_2019,schymanski_analysis_2021}}
+    \label{fig:microplastic-workflow}
+\end{figure}
+
+\subsection{Particle Recovery and Contamination}
+
+Although these methods allow microplastics to be isolated for identification, each additional preparation step can introduce particle loss or contamination. Smaller filter pores improve retention of small particles but can slow filtration and increase the potential for clogging or excessive filter coverage. \cite{schymanski_analysis_2021} Recovery can also decrease across a multistep workflow. Weber and Kerpen evaluated a procedure involving sampling, oxidative treatment, density separation, subsampling, and $\mu$-Raman analysis and reported average recoveries of $27 \pm 10\%$ for polypropylene (PP) and $78 \pm 14\%$ for polyvinyl chloride (PVC). Recovery of PP particles between 20 and 50~$\mu$m decreased to only 9\%. \cite{weber_underestimating_2023}
+
+Sample handling creates additional losses and contamination risks. Particles can remain attached to containers and filtration equipment during transfer, while airborne particles and fibers can enter the sample during laboratory processing. Equipment rinsing, covered samples, filtered water, controlled workspaces, and procedural blanks are therefore commonly used to improve recovery and control contamination. \cite{schymanski_analysis_2021,jacob_towards_2024}
+
+\subsection{Processing Time and Reproducibility}
+
+Preparation time can become significant for complex samples requiring digestion or repeated separation and filtration steps. Wastewater and sludge samples are particularly challenging because substantial organic material may require multiple digestion stages before spectroscopic analysis. \cite{cunsolo_optimising_2021} Differences among preparation procedures can also reduce reproducibility. Müller et al. compared microplastic measurements from 17 laboratories across eight countries and found substantial variation both between analytical methods and among laboratories using similar approaches. \cite{muller_microplastic_2020}
+
+Together, these limitations identify sample preparation and concentration as important opportunities for improvement. A benchtop concentrator would not eliminate digestion, filtration, or spectroscopic identification in every application, but reducing the original water volume to a smaller particle-enriched fraction could decrease downstream handling and preparation requirements.
+
+
+
+
+
+
+\section{Target Market and Competing Products}
+
+\subsection{Target Market}
+
+The proposed benchtop concentrator is intended primarily for laboratories that prepare environmental water samples for microplastic analysis. Potential users include municipal drinking-water and wastewater laboratories, commercial environmental testing laboratories, government monitoring agencies, and academic or research laboratories. These users already perform or support workflows involving water sampling, sample cleanup, particle isolation, and downstream chemical identification.
+
+The product would therefore compete within the microplastic sample-preparation and concentration portion of the environmental testing market rather than within the broader FTIR or Raman spectroscopy market. The intended function is to reduce a bulk aqueous sample to a smaller particle-enriched fraction before downstream identification. Because the final concentration mechanism has not yet been selected, the relevant competing products include systems that perform microplastic extraction, filtration, density separation, or sample-volume reduction.
+
+\subsection{Existing Products in the Intended Market}
+
+The Shimadzu MAP-100 is the most direct commercial comparison identified during this phase. It is designed specifically for preparation of microplastics from environmental water samples and automates digestion, density separation, and filtration before downstream FTIR analysis. \cite{noauthor_analysis_nodate,scientific_map-100_nodate} The device uses hydrogen peroxide for digestion and sodium iodide for density separation before collecting the separated particles on a filter. Automation reduces manual handling, but the system still relies on chemical treatment and density-separation reagents. Its published guidance also identifies limitations when samples contain substantial quantities of sand or mud. \cite{scientific_map-100_nodate}
+
+Other commercial products address individual portions of the microplastic workflow rather than performing the complete preparation sequence. The OSIL Microplastics Sampler is a 50~L water-column sampler designed specifically for collection of microplastic particles. After collection, much of the water volume can be drained while particles are retained in a smaller fraction in the removable bottom section for further processing. \cite{creative_microplastics_nodate} This provides field-scale sample-volume reduction but does not perform the laboratory cleanup or particle isolation required before spectroscopic identification.
+
+Commercial filtration products provide another approach to sample concentration. The pluriSelect pluriStrainer Maxi is a bottle-top filtration device available in multiple mesh sizes and can be used for environmental and water-sample analysis, including microplastic filtration. Multiple filters can also be stacked to create a cascade that separates particles into different size fractions during a single filtration sequence. \cite{noauthor_pluriselect_nodate} Although this provides a relatively simple method for concentrating and size-fractionating suspended material, filtration is based primarily on particle size and can therefore retain sediment, biological material, and other nonplastic particles together with the target microplastics.
+
+Table~\ref{tab:competing-products} summarizes the primary products and approaches identified within the intended market.
+
+\begin{table}[H]
+    \centering
+    \caption{Representative commercial products relevant to microplastic sample collection and preparation. \cite{noauthor_analysis_nodate,scientific_map-100_nodate,creative_microplastics_nodate,noauthor_pluriselect_nodate}}
+    \label{tab:competing-products}
+
+    \small
+    \renewcommand{\arraystretch}{1.25}
+    \setlength{\tabcolsep}{5pt}
+
+    \begin{tabularx}{\textwidth}{
+        @{}
+        >{\raggedright\arraybackslash}p{2.5cm}
+        >{\raggedright\arraybackslash}p{2.6cm}
+        >{\raggedright\arraybackslash}p{2.8cm}
+        >{\raggedright\arraybackslash}X
+        @{}
+    }
+        \toprule
+        \textbf{Product} &
+        \textbf{Primary Function} &
+        \textbf{Method} &
+        \textbf{Key Limitation Relative to Proposed Product} \\
+        \midrule
+
+        Shimadzu MAP-100 &
+        Laboratory sample preparation &
+        Digestion, density separation, filtration &
+        Requires chemical reagents and performs a multistep preparation sequence. \\
+
+        \addlinespace[4pt]
+
+        OSIL Microplastics Sampler &
+        Field collection and volume reduction &
+        Large-volume collection followed by settling and drainage &
+        Concentrates the field sample but does not perform laboratory cleanup or particle isolation. \\
+
+        \addlinespace[4pt]
+
+        pluriSelect pluriStrainer Maxi &
+        Laboratory filtration and size fractionation &
+        Stackable mesh filtration &
+        Separation is based on particle size and can retain nonplastic particles within the same size range. \\
+
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Competitive Gap and Product Opportunity}
+
+The available products show that microplastic sample preparation is currently addressed through either automated conventional processing or individual collection and filtration tools. The MAP-100 provides the closest direct commercial comparison, but its operation is based on digestion, density separation, and filtration. Other products reduce sample volume or separate particles by size but do not independently produce a clean, concentrated microplastic fraction.
+
+This creates an opportunity for a compact benchtop device focused specifically on rapid concentration of environmental water samples before downstream preparation and identification. Desired advantages include reduced sample volume, limited particle loss and contamination, lower operator involvement, and reduced dependence on chemical separation reagents. These characteristics represent design goals rather than validated product specifications. During Phase 2, candidate concentration mechanisms will be evaluated to determine which approach can best satisfy these requirements.
+
+
+
+\newpage
+\bibliographystyle{achemso}
+\bibliography{references}
+
+\end{document}

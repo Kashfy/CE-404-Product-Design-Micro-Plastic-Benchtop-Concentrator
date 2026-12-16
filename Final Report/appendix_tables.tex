@@ -1,0 +1,1789 @@
+\begin{table}[H]
+    \centering
+    \caption[Representative water-collection methods]{Comparison of representative water-collection methods used for microplastic sampling. \cite{noauthor_manta_nodate,eriksen_microplastic_2018,montoto-martinez_comparison_2022,bryksa_high_2024}}
+    \label{tab:water-collection}
+
+    \small
+    \renewcommand{\arraystretch}{1.25}
+    \setlength{\tabcolsep}{6pt}
+
+    \begin{tabularx}{\textwidth}{
+        @{}
+        >{\raggedright\arraybackslash}p{2.4cm}
+        >{\raggedright\arraybackslash}p{2.8cm}
+        >{\raggedright\arraybackslash}p{3.0cm}
+        >{\raggedright\arraybackslash}X
+        @{}
+    }
+        \toprule
+        \textbf{Device} &
+        \textbf{Speed/Flow Handling} &
+        \textbf{Particle Size Cutoff} &
+        \textbf{Key Characteristic} \\
+        \midrule
+
+        Manta trawl &
+        $\sim$3 knots, towed &
+        333--335 $\mu$m mesh &
+        Widely used for surface-water microplastic sampling. \\
+
+        \addlinespace[4pt]
+
+        AVANI trawl &
+        Up to 8 knots &
+        Similar mesh; deeper intake &
+        Can operate at higher towing speeds and sample a deeper portion of the surface layer. \\
+
+        \addlinespace[4pt]
+
+        MuMi sampler &
+        Depth-adjustable, low-speed &
+        Finer target size than manta trawl &
+        Designed to improve sampling-depth control and smaller-particle collection. \\
+
+        \addlinespace[4pt]
+
+        Pump + cascade sieves &
+        Continuous pumped flow &
+        Down to approximately 45 $\mu$m in the reported prototype &
+        Applicable to rivers and other complex water systems where small-mesh nets can clog or tear. \\
+
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Illustrative annual sales scenarios relative to the Phase 3 manufacturing assumption.}
+    \label{tab:sales_scenarios}
+    \begin{tabular}{lcc}
+        \toprule
+        Scenario & Sales (units/year) & Share of 25-unit planning rate \\
+        \midrule
+        Low & 5 & 20\% \\
+        Intermediate & 15 & 60\% \\
+        Upper & 25 & 100\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Functional comparison of existing microplastic preparation options and the proposed concentrator.}
+    \label{tab:phase4_competitors}
+    \small
+    \begin{tabularx}{\textwidth}{@{}L{0.15\textwidth}YL{0.22\textwidth}L{0.22\textwidth}@{}}
+        \toprule
+        Method & Preparation role & Scale or output & Price reference \\
+        \midrule
+        Isopore filter & Particle-size filtration & 0.8~$\mu$m; 47~mm & \$216 per 100 filters\cite{milliporesigma_isopore} \\
+        MAP-100 & Automated preparation & 45~mL; filtered particles & JPY 2 million (Japan, 2023)\cite{shimadzu2023map100,shimadzu2023_announcement} \\
+        OSIL sampler & Field collection and settling & 50~L to 5~L\cite{osil_microplastics} & Not publicly listed \\
+        Proposed unit & Acoustic concentration & 5~L; enriched liquid & To be determined \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+
+\caption{Initial concept-screening comparison of commercial products (Phase 2 estimates; pricing superseded by the later market assessment).}
+\label{tab:benchmark}
+
+\begin{tabularx}{\textwidth}{@{}L{3.0cm}YYY@{}}
+\toprule
+\textbf{Product} &
+\textbf{Isopore 0.8--10~\textmu m Polycarbonate Filters} &
+\textbf{Shimadzu MAP-100 (reference product)} &
+\textbf{OSIL Microplastic Sampler} \\
+\midrule
+
+Preparation method &
+Flowing sample through filter &
+Digestion of organics, density separation, filtration &
+Buoyancy separation \\
+
+Sample volume &
+--- &
+45~mL &
+50~L \\
+
+Throughput &
+0.4--4~L/min &
+10--40~\textmu L/min
+&
+0.4~L/min \\
+
+Automation &
+No &
+Yes &
+No \\
+
+Cost &
+\$148 per 100 &
+\$14,000 per unit &
+Unknown \\
+
+Downstream analysis compatibility &
+Raman \& FTIR spectroscopy &
+Raman \& FTIR spectroscopy &
+Visual / further processing \\
+
+Microplastic recovery &
+90--99\% (typical filters; no data for these specific filters) &
+94\% &
+Unknown \\
+
+Limitations &
+Cannot separate exclusively microplastics &
+Microplastic test size limited between 0.3--5~mm
+&
+Not compatible with spectroscopy testing \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Estimated annual marketing budget.}
+    \label{tab:marketing_budget}
+    \begin{tabular}{lcc}
+        \toprule
+        Marketing activity & Basis & Annual cost (USD) \\
+        \midrule
+        Exhibition booth & Published price\cite{pittcon2027_booth} & 4,900 \\
+        Travel and shipping & Allowance & 2,500 \\
+        Company website & Allowance & 600 \\
+        Targeted online advertising & Allowance & 2,000 \\
+        \midrule
+        Total & & 10,000 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\clearpage
+{\small
+\begin{xltabular}{\textwidth}{@{}L{3.0cm}YL{2.3cm}L{2.9cm}@{}}
+
+\caption{Customer needs assessment, showing each need, the workflow problem behind it, who is affected, and the specification metric it maps to.}
+\label{tab:needs}\\
+
+\toprule
+\textbf{Customer need} &
+\textbf{Workflow problem it addresses} &
+\textbf{Who is affected} &
+\textbf{Specification metric} \\
+\midrule
+\endfirsthead
+
+\multicolumn{4}{@{}l}{\textit{Table~\ref{tab:needs} (continued)}}\\
+\toprule
+\textbf{Customer need} &
+\textbf{Workflow problem it addresses} &
+\textbf{Who is affected} &
+\textbf{Specification metric} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+High particle recovery &
+Particles are lost at each transfer, filtration, and separation step &
+Operators, agencies &
+Particle recovery (\%) \\
+
+Reliable particle concentration &
+Large volumes must shrink before analysis, and the particles must survive the shrinking &
+Operators, managers &
+Concentration factor \\
+
+FTIR/Raman-compatible output &
+Identification runs on a substrate, in instruments the laboratory already owns &
+Operators, managers &
+Manual transfer steps to analysis filter \\
+
+Reduced contamination &
+Fibers, labware, and carryover add particles that were not in the sample &
+Operators, agencies &
+Test protocol, blanks \\
+
+Ability to process realistic environmental samples &
+Organic matter and sediment degrade methods validated only on clean standards &
+Managers, operators &
+Matrix recovery ratio (\%) \\
+
+Repeatable performance &
+Results vary between runs and between laboratories &
+Agencies, managers &
+Test protocol, repeat runs \\
+
+Reduced processing time &
+Separation is the bottleneck, and automated preparation still takes days &
+Managers, operators &
+Throughput (mL/min) \\
+
+Reduced operator involvement &
+Manual loading, transfers, and cleaning cost time and add loss &
+Operators, managers &
+Hands-on time (min per 1-L sample) \\
+
+Reduced reagent consumption &
+Preparation relies on reagents such as hydrogen peroxide and sodium iodide &
+Operators, managers &
+None yet \\
+
+Reasonable cost &
+New equipment competes with existing instruments and budgets &
+Managers &
+Estimated equipment cost (USD) \\
+
+Easy operation &
+Operators set up and clean the system between samples &
+Operators &
+None yet \\
+
+Small equipment footprint &
+The unit shares a bench with existing FTIR or Raman instruments &
+Managers, operators &
+None yet \\
+
+\end{xltabular}
+
+\noindent\textbf{Note.} Operators are the technicians and analysts in Section~3.2, and agencies are the environmental agencies and researchers. Who is affected is inferred from each group's role, not from interviews. Needs with no metric yet remain qualitative requirements.\par
+}
+
+{\small
+\begin{xltabular}{\textwidth}{@{}C{1.0cm}L{2.7cm}C{2.0cm}L{2.0cm}Y@{}}
+
+\caption{Ranked customer needs with importance scores and justification.}
+\label{tab:ranking}\\
+
+\toprule
+\textbf{Rank} &
+\textbf{Customer need} &
+\textbf{Importance} &
+\textbf{Basis} &
+\textbf{Justification} \\
+\midrule
+\endfirsthead
+
+\multicolumn{5}{@{}l}{\textit{Table~\ref{tab:ranking} (continued)}}\\
+\toprule
+\textbf{Rank} &
+\textbf{Customer need} &
+\textbf{Importance} &
+\textbf{Basis} &
+\textbf{Justification} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+1 &
+High particle recovery &
+5 &
+\mbox{S W L P O} &
+Core function. One workflow recovered an average of 27\% of polypropylene and 9\% of particles under 50~\textmu m.\cite{weber_underestimating_2023} A separator fell from about 97\% to between 13\% and 39\% on real sediment.\cite{zobkov_evaluation_2017} Phase 1 agrees. \\
+
+2 &
+Reliable particle concentration &
+5 &
+\mbox{S W L P O} &
+Core function. A 2025 acoustic system reached over 1000-fold enrichment and over 90\% recovery in real laundry wastewater.\cite{ohori2025high} Both must be measured together. Phase 1 defines the product as a concentration step. \\
+
+3 &
+FTIR/Raman-compatible output &
+5 &
+\mbox{S W L P O} &
+The scope pairs the system with existing instruments. Raman and FTIR read particles on a substrate, and the substrate affects Raman spectra.\cite{shiwani2026filter} California's method uses Raman identification.\cite{california2021raman} Phase 1 keeps identification downstream. \\
+
+4 &
+Reduced contamination &
+4 &
+\mbox{S W L P O} &
+Guidelines call for blanks and clean containers,\cite{schymanski_analysis_2021} and only 4 of 50 studies met every quality criterion.\cite{koelmans_microplastics_2019} Phase 1 flags handling contamination, and the scope covers contamination control. Blanks let a laboratory detect it, so it scores 4. \\
+
+5 &
+Ability to process realistic environmental samples &
+4 &
+\mbox{S W L P O} &
+Clean-standard performance did not carry over to natural sediment,\cite{zobkov_evaluation_2017} and acoustic focusing depends on particle size and medium density.\cite{perera2022acoustic} Phase 1 lists sediment and organic matter as design inputs. The scope requires stating sample limits. \\
+
+6 &
+Repeatable performance &
+4 &
+S W L P &
+The first international comparison, across eight countries, followed poor comparability between studies.\cite{muller_microplastic_2020} A 2026 review reports inconsistent results, mostly for nanoplastics.\cite{cavalcante_analytical_2026} Phase 1 cites the same spread. \\
+
+7 &
+Reduced processing time &
+4 &
+\mbox{S W L P O} &
+Separation is the main bottleneck, and automated preparation still takes 3 days of digestion plus 3 hours of separation.\cite{cavalcante_analytical_2026,ikezawa2025map100} Shortening preparation is a stated project goal. \\
+
+8 &
+Reduced operator involvement &
+3 &
+\mbox{S W L P O} &
+Fewer manual transfers mean less particle loss,\cite{weber_underestimating_2023} and Phase 1 lists lower operator involvement as a desired advantage. Needs 1 and 4 already count those effects, so the added value is mostly saved time. The scope aims to cut manual handling. \\
+
+9 &
+Reduced reagent consumption &
+3 &
+S W P &
+Automated preparation still uses hydrogen peroxide and sodium iodide.\cite{shimadzu2023map100} Phase 1 notes that sodium iodide costs more and zinc chloride is corrosive and hazardous. This affects cost and handling, and results stay valid. \\
+
+10 &
+Reasonable cost &
+3 &
+S L &
+NSF names low-cost concentration techniques as a topic of interest,\cite{nsf2020microplastics} and a review of analytical methods treats cost efficiency as a goal.\cite{primpke_critical_2020} Cost gates purchasing. \\
+
+11 &
+Easy operation &
+2 &
+S O &
+Operators set up and clean the system between samples, and the scope includes that cleaning. No direct literature was found, so interviews could raise this score. \\
+
+12 &
+Small equipment footprint &
+2 &
+S O &
+A benchtop unit is compact by definition, and the evidence is indirect. Bench space is a planned interview topic, so this score may change. \\
+
+\end{xltabular}
+
+\noindent\textbf{Basis.} S is stakeholder priorities, shown in Table~\ref{tab:needs}. W is existing workflow limitations, L is the literature, P is Phase 1 findings, and O is project objectives. Percentages and fold-changes are published results offered as evidence. They set no targets for this product.\par
+}
+
+{\small
+\begin{xltabular}{\textwidth}{@{}C{1.0cm}L{2.9cm}L{3.2cm}YY@{}}
+
+\caption{Traceability of each customer need to its engineering specification and to the concept-criteria matrices.}
+\label{tab:trace}\\
+
+\toprule
+\textbf{Rank} &
+\textbf{Customer need} &
+\textbf{Specification (Table~\ref{tab:specifications})} &
+\textbf{Stage 2 criterion (Table~\ref{tab:stage2criteria})} &
+\textbf{Stage 3 criterion (Table~\ref{tab:stage3criteria})} \\
+\midrule
+\endfirsthead
+
+\multicolumn{5}{@{}l}{\textit{Table~\ref{tab:trace} (continued)}}\\
+\toprule
+\textbf{Rank} &
+\textbf{Customer need} &
+\textbf{Specification} &
+\textbf{Stage 2 criterion} &
+\textbf{Stage 3 criterion} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+1 & High particle recovery & Recovery (\%) & Expected particle recovery & Particle recovery \\
+2 & Reliable particle concentration & Enrichment factor & Concentration performance & Concentration factor \\
+3 & FTIR/Raman-compatible output & Manual transfer steps to analysis filter & FTIR/Raman compatibility & FTIR/Raman compatibility \\
+4 & Reduced contamination & Test protocol: procedural blanks & Not scored; protocol requirement & Not scored; protocol requirement \\
+5 & Realistic environmental samples & Matrix recovery ratio (\%) & Environmental-sample compatibility & Environmental-sample compatibility \\
+6 & Repeatable performance & Test protocol: repeat runs & Not scored; protocol requirement & Not scored; protocol requirement \\
+7 & Reduced processing time & Throughput (mL/min) & Not scored; too little data at screening & Throughput \\
+8 & Reduced operator involvement & Hands-on time (min per 1-L sample) & Operational practicality & Operational practicality \\
+9 & Reduced reagent consumption & Qualitative & Operational practicality & Operational practicality \\
+10 & Reasonable cost & Estimated equipment cost (USD) & Operational practicality (system complexity) & System complexity and estimated cost \\
+11 & Easy operation & Qualitative & Operational practicality & Operational practicality \\
+12 & Small equipment footprint & Qualitative & Operational practicality (system complexity) & System complexity and estimated cost \\
+
+\end{xltabular}
+}
+
+\begin{table}[H]
+\centering
+
+\caption{Provisional engineering specifications. All numerical targets are proposed design choices informed by literature or planning assumptions, rather than demonstrated product performance.}
+\label{tab:specifications}
+
+\begin{tabularx}{\textwidth}{@{}YccY@{}}
+\toprule
+\textbf{Need and metric} &
+\textbf{Marginal} &
+\textbf{Ideal} &
+\textbf{Measurement method} \\
+\midrule
+
+Retain particles: recovery (\%) &
+$\geq 70$ &
+$\geq 90$ &
+Collected particle count divided by introduced count, multiplied by 100; report by size and polymer. \\
+
+Concentrate sample: enrichment factor &
+$\geq 10$ &
+$\geq 100$ &
+Particle concentration in the collected fraction divided by inlet concentration. \\
+
+Process samples efficiently: throughput (mL/min) &
+$\geq 10$ &
+$\geq 50$ &
+Feed volume divided by operating time, while meeting recovery and enrichment targets. \\
+
+Deliver analysis-ready output: manual transfer steps to analysis filter &
+$\leq 2$ &
+$\leq 1$ &
+Count of manual transfers between collection and the FTIR/Raman filter; a procedural blank filter is checked for added particles and spectral interference. \\
+
+Handle real samples: matrix recovery ratio (\%) &
+$\geq 75$ &
+$\geq 90$ &
+Recovery in a spiked environmental matrix divided by recovery in clean water, multiplied by 100. \\
+
+Reduce manual work: hands-on time (min per 1-L sample) &
+$\leq 15$ &
+$\leq 5$ &
+Time spent loading, collecting, and cleaning; excludes unattended operation. \\
+
+Keep cost reasonable: estimated equipment cost (USD) &
+$\leq 14{,}000$ &
+$\leq 7{,}000$ &
+Component cost estimate for the full benchtop unit, excluding installation. \\
+
+\bottomrule
+\end{tabularx}
+
+\medskip
+
+\begin{minipage}{\textwidth}
+\footnotesize
+Recovery, enrichment, and throughput targets are informed by experimental acoustic systems reported in the literature.\cite{perera2022acoustic,ohori2025high} The enrichment targets sit below the more than 1000-fold enrichment reported for an acoustic system,\cite{ohori2025high} but their feasibility still has to be tested. The marginal cost equals the MAP-100 reference price,\cite{shimadzu2023map100} and the matrix recovery ratio is included because recovery on clean standards has not carried over to natural samples.\cite{zobkov_evaluation_2017} The transfer-step, matrix-ratio, cost, and hands-on time limits, as well as the 1-L test volume, are provisional planning assumptions requiring customer feedback. All targets must be assessed under a common test protocol.
+\end{minipage}
+
+\end{table}
+
+{\footnotesize
+\begin{xltabular}{\textwidth}{@{}L{2.0cm}YYYYY@{}}
+
+\caption{Operating principle and documented performance of the Stage 1 concepts and the MAP-100 reference product.}
+\label{tab:conceptdata}\\
+
+\toprule
+ & \textbf{A -- Acoustic flow-through} & \textbf{B -- Dielectro\-phoretic} & \textbf{C -- Acoustic + membrane} & \textbf{D -- Spiral inertial} & \textbf{MAP-100 reference} \\
+\midrule
+\endfirsthead
+
+\multicolumn{6}{@{}l}{\textit{Table~\ref{tab:conceptdata} (continued)}}\\
+\toprule
+ & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{MAP-100} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+Separating force &
+Acoustic radiation force &
+Dielectrophoretic force &
+Acoustic radiation force, then size exclusion &
+Inertial lift and Dean drag &
+Chemical digestion, density separation, filtration \\
+
+Controlling particle property &
+Size and density relative to the medium\cite{perera2022acoustic} &
+Size and electrical properties relative to the medium &
+Same as A; membrane pore size &
+Size relative to the channel &
+Density relative to NaI solution \\
+
+Key hardware &
+PZT transducer, reflector, flow chamber, signal generator and amplifier &
+Patterned electrodes, AC signal source &
+Acoustic stage, membrane filter holder &
+Spiral microchannels, split outlet, recirculation pump &
+Automated digestion, separation, and filtration unit \\
+
+Reported operating point &
+2~MHz at 150~mL/min\cite{vandenbrink2026trap} &
+Not reported for large volumes\cite{yamaoka2025electrode} &
+0.45~$\mu$m nylon membrane\cite{gautam2025rural} &
+$\sim$125~mL/min harvesting at 10-L scale\cite{jeon2025spiral} &
+45~mL per sample, 20--75~h\cite{shimadzu2023map100,ikezawa2025map100} \\
+
+Reported recovery &
+$>$95\% (85~$\mu$m PS);\cite{vandenbrink2026trap} $>$90\% in laundry effluent\cite{ohori2025high} &
+Not established for environmental samples &
+$>$80\% rejection by membrane\cite{sriani2024polyimide} &
+$>$90\%;\cite{chen2022portable} up to $\sim$99\% removal\cite{jeon2025spiral} &
+92.8--96.8\% (0.5--4~mm)\cite{jiao2026map100} \\
+
+Reported enrichment &
+$>$1000-fold\cite{ohori2025high} &
+Not reported &
+Not reported for the combined system &
+Up to 100-fold volumetric\cite{chen2022portable} &
+Not a concentration step \\
+
+Smallest particles reported &
+2~$\mu$m (EchoGrid)\cite{costa2024echogrid} &
+Not reported &
+Set by membrane pore size &
+Size-dependent; small particles harder to focus &
+0.3~mm\cite{shimadzu2023map100} \\
+
+Reagents &
+None & None & None & None & H$_2$O$_2$, NaI \\
+
+Output to FTIR/Raman &
+Concentrated liquid, filtered onto analysis substrate &
+Concentrated liquid from collection region &
+Particles already on membrane &
+Concentrated liquid stream &
+Particles on filter \\
+
+Main uncertainty &
+Resonance drift with temperature; particle build-up &
+Large-volume throughput; complex matrices &
+Membrane fouling; two stages to integrate &
+Size-dependent focusing; nonplastic particles co-concentrate &
+Slow; small volume; one sample at a time \\
+
+\end{xltabular}
+}
+
+{\footnotesize
+\begin{xltabular}{\textwidth}{@{}L{1.7cm}L{3.3cm}YY@{}}
+
+\caption{Stage 1 concepts and MAP-100 reference product: process, advantages, and limitations.}
+\label{tab:concepts}\\
+
+\toprule
+\textbf{Concept} &
+\textbf{Process} &
+\textbf{Advantages} &
+\textbf{Limitations} \\
+\midrule
+\endfirsthead
+
+\multicolumn{4}{@{}l}{\textit{Table~\ref{tab:concepts} (continued)}}\\
+\toprule
+\textbf{Concept} &
+\textbf{Process} &
+\textbf{Advantages} &
+\textbf{Limitations} \\
+\midrule
+\endhead
+
+\bottomrule
+\endlastfoot
+
+A -- Acoustic flow-through &
+Environmental water $\rightarrow$ acoustic flow chamber $\rightarrow$ acoustic trapping/concentration $\rightarrow$ concentrated MP fraction $\rightarrow$ FTIR/Raman analysis &
+Runs continuously; does not need a chemical density-separation reagent; has shown high particle-capture potential; can concentrate relatively small particles; and could potentially be built into automated sample preparation. &
+Performance depends heavily on particle size and acoustic properties; temperature can affect the resonance; accumulated particles may interfere with long-term operation; and extra equipment is needed to generate and control the acoustic field. \\
+
+B -- Dielectrophoretic &
+Environmental water $\rightarrow$ DEP chamber $\rightarrow$ nonuniform electric field $\rightarrow$ MP concentration/collection region $\rightarrow$ concentrated MP fraction $\rightarrow$ FTIR/Raman analysis &
+Manipulates particles without a membrane; separation can be controlled electrically; no density-separation chemicals are needed; the system could potentially be compact; and DEP has already been applied to microplastic collection. &
+Needs electrodes and electrical control hardware; how well it works depends on the electrical properties of both the particles and the medium; compatibility with environmental samples is not well established; and current evidence says little about large-volume throughput. \\
+
+C -- Acoustic + membrane &
+Environmental water $\rightarrow$ acoustic pre-concentration $\rightarrow$ reduced-volume MP-rich stream $\rightarrow$ membrane filtration $\rightarrow$ captured MPs $\rightarrow$ FTIR/Raman analysis &
+Brings together two established particle-separation mechanisms; acoustic pre-concentration could reduce the volume the membrane has to process; the membrane provides a defined final collection surface; and filtration can be worked into workflows that lead to FTIR characterization. &
+Adds equipment compared with a single-stage system; membranes are still susceptible to fouling and clogging; MPs have to be recovered from the membrane or analyzed after membrane capture; and the proposed combination requires integrating two processes that have each been demonstrated independently. \\
+
+D -- Spiral inertial &
+Environmental water $\rightarrow$ spiral microchannels $\rightarrow$ inertial particle focusing $\rightarrow$ MP-rich outlet + depleted-water outlet $\rightarrow$ optional recirculation $\rightarrow$ concentrated MP sample $\rightarrow$ FTIR/Raman analysis &
+Operates continuously without a membrane; needs no chemical separation reagent; has been demonstrated directly with microplastics and environmental samples; showed high recovery under the conditions tested; can increase concentration through recirculation; and multiplexing offers a path toward higher throughput. &
+Separation performance depends heavily on particle size; very small microplastics may be harder to focus; nonplastic particles with similar physical characteristics may also end up in the concentrated stream; highly contaminated samples may affect the microchannels; and an additional collection/preparation step may still be needed before spectroscopic analysis. \\
+
+MAP-100 reference &
+Environmental sample $\rightarrow$ H$_2$O$_2$ digestion $\rightarrow$ NaI density separation $\rightarrow$ filtration $\rightarrow$ isolated MPs $\rightarrow$ FTIR/Raman analysis\cite{shimadzu2023map100} &
+Highly automated; combines several sample-preparation steps into one device; high reported recovery for the particle sizes tested ($92.8 \pm 2.71$\% for 0.5~mm and $96.8 \pm 1.60$\% for 4~mm particles\cite{jiao2026map100}); limited particle fragmentation; and established compatibility with FTIR/Raman analysis. &
+Long processing time; relatively small sample volume; handles only one sample at a time; requires chemical reagents; targets a relatively large particle-size range compared with some emerging microplastic methods; and has difficulty with high-sediment samples. \\
+
+\end{xltabular}
+}
+
+\begin{table}[H]
+\centering
+\small
+
+\caption{Stage 2 concept-screening criteria and importance values.}
+\label{tab:stage2criteria}
+
+\begin{tabularx}{\textwidth}{@{}L{4.2cm}C{1.4cm}Y@{}}
+\toprule
+\textbf{Criterion} &
+\textbf{Weight} &
+\textbf{Reason for Inclusion} \\
+\midrule
+
+Expected Particle Recovery &
+5 &
+Measures the expected ability to retain microplastics in the concentrated fraction while limiting particle loss. \\
+
+Concentration Performance &
+5 &
+Evaluates whether the concept can substantially enrich the microplastic concentration and reduce the sample volume. \\
+
+FTIR/Raman Compatibility &
+5 &
+Considers whether the concentrated output can be transferred to the downstream spectroscopy workflow. \\
+
+Environmental-Sample Compatibility &
+4 &
+Evaluates expected performance with realistic samples containing sediment, organic matter, and varied particle properties. \\
+
+Operational Practicality &
+3 &
+Considers operator involvement, reagent requirements, system complexity, cleaning, and maintenance. \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+
+\caption{Stage 2 concept-criteria screening matrix.}
+\label{tab:stage2matrix}
+
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+
+\textbf{Screening Criterion} &
+\textbf{Weight} &
+\textbf{A} &
+\textbf{B} &
+\textbf{C} &
+\textbf{D} &
+\textbf{MAP-100 Reference} \\
+\midrule
+
+Expected Particle Recovery &
+5 & 4 & 3 & 4 & 5 & 5 \\
+
+Concentration Performance &
+5 & 5 & 2 & 3 & 5 & 2 \\
+
+FTIR/Raman Compatibility &
+5 & 4 & 3 & 5 & 4 & 5 \\
+
+Environmental-Sample Compatibility &
+4 & 3 & 2 & 4 & 4 & 4 \\
+
+Operational Practicality &
+3 & 4 & 3 & 2 & 4 & 3 \\
+
+\midrule
+
+\textbf{Weighted Total (\%)} &
+-- &
+\textbf{80.9\%} &
+\textbf{51.8\%} &
+\textbf{74.5\%} &
+\textbf{89.1\%} &
+\textbf{77.3\%} \\
+
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Stage 3 evaluation criteria and weights.}
+\label{tab:stage3criteria}
+
+\begin{tabularx}{\textwidth}{@{}L{4.2cm}C{2.0cm}Y@{}}
+\toprule
+\textbf{Criterion} &
+\textbf{Weight (\%)} &
+\textbf{Reason for inclusion} \\
+\midrule
+
+Particle recovery &
+25 &
+Measures the expected fraction of introduced microplastics retained in the concentrated product stream. \\
+
+Concentration factor &
+20 &
+Measures how effectively the concept can enrich the microplastic concentration while reducing sample volume. \\
+
+Throughput &
+15 &
+Measures the ability to process environmental-water samples within a practical operating time. \\
+
+FTIR/Raman compatibility &
+15 &
+Evaluates whether the concentrated output can be transferred into the existing spectroscopy workflow with minimal additional preparation. \\
+
+Environmental-sample compatibility &
+10 &
+Evaluates expected performance with samples containing sediment, organic material, and particles with varying properties. \\
+
+Operational practicality &
+10 &
+Considers operator involvement, cleaning, maintenance, reagent use, and routine operation. \\
+
+System complexity and estimated cost &
+5 &
+Considers the relative amount of equipment, specialized hardware, and expected system complexity required by each concept. \\
+
+\midrule
+\textbf{Total} &
+\textbf{100} &
+\\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Stage 3 concept-criteria matrix for the advancing concepts and MAP-100 reference product.}
+\label{tab:stage3matrix}
+
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+
+\textbf{Evaluation criterion} &
+\textbf{Weight (\%)} &
+\textbf{A} &
+\textbf{C} &
+\textbf{D} &
+\textbf{MAP-100 reference} \\
+\midrule
+
+Particle recovery &
+25 & 5 & 4 & 5 & 5 \\
+
+Concentration factor &
+20 & 5 & 4 & 4 & 2 \\
+
+Throughput &
+15 & 5 & 3 & 4 & 1 \\
+
+FTIR/Raman compatibility &
+15 & 4 & 5 & 4 & 5 \\
+
+Environmental-sample compatibility &
+10 & 3 & 4 & 5 & 4 \\
+
+Operational practicality &
+10 & 4 & 2 & 4 & 3 \\
+
+System complexity and estimated cost &
+5 & 3 & 2 & 3 & 2 \\
+
+\midrule
+
+\textbf{Weighted score} &
+-- &
+\textbf{445} &
+\textbf{370} &
+\textbf{430} &
+\textbf{335} \\
+
+\textbf{Weighted total (\%)} &
+-- &
+\textbf{89.0\%} &
+\textbf{74.0\%} &
+\textbf{86.0\%} &
+\textbf{67.0\%} \\
+
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Major components of the final design.}
+\label{tab:components}
+
+\begin{tabularx}{\textwidth}{@{}L{3.6cm}Y@{}}
+\toprule
+\textbf{Component} &
+\textbf{Specification} \\
+\midrule
+
+Sample reservoir &
+5.1~L tank filled to 5~L, leaving room for air; stirring mechanism; recirculated return line \\
+
+Peristaltic pump &
+Pulsation dampener at the discharge end \\
+
+Heat exchanger &
+Double-pipe design; sample flow in the center tube, cold water in the outer shell; cold-water flow set by a process controller using the chamber outlet temperature (tuned after production) \\
+
+Acoustic concentration chamber &
+SS316L stainless steel; symmetrical, with split inlets on opposite sides and two outlets next to them; concentration region scaled up to 25$\times$25$\times$25~mm; bottom drain valve \\
+
+Piezoelectric transducer &
+PZT-8 disc, 1~mm thick and at least 30~mm in diameter; around 2~MHz; powered by a signal generator and RF power amplifier with built-in power metering\cite{vandenbrink2026trap} \\
+
+Reflector &
+SS316L stainless-steel disc opposite the transducer \\
+
+Collection vessel &
+Below the chamber; disconnected after processing for spectroscopy testing \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Operating procedure for one sample.}
+\label{tab:procedure}
+\begin{tabularx}{\textwidth}{@{}C{0.8cm}Y@{}}
+\toprule
+\textbf{Step} & \textbf{Action} \\
+\midrule
+1 & Fill the acoustic chamber with sample water to remove all air, and set the pump flow to 150~mL/min. \\
+2 & Turn on the PZT and leave it running for 10--15 minutes so the temperature approaches a steady state, then turn on the temperature process controller. \\
+3 & Vary the signal generator frequency while measuring the power; the frequency at the local power maximum is the resonance frequency of the chamber at its temperature.\cite{vandenbrink2026trap} \\
+4 & Run for about 10 minutes while the microplastics are held in the standing wave. \\
+5 & Stop the pump, shut the inlets and outlets, and turn off the PZT. \\
+6 & Empty the chamber through the bottom valve into the collection vessel. \\
+7 & Repeat steps 1--6; three runs is the starting assumption. \\
+8 & Disconnect the collection vessel for FTIR or Raman testing. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+
+\begin{xltabular}{\textwidth}{@{}L{2.4cm}YC{0.9cm}L{1.65cm}L{3.3cm}@{}}
+\caption{Bill of materials for one finished benchtop concentrator, grouped by subassembly.}
+\label{tab:aymen_bom}\\
+
+\toprule
+\textbf{Item} & \textbf{Function and specification} & \textbf{Qty} & \textbf{Status} & \textbf{Basis} \\
+\midrule
+\endfirsthead
+
+\multicolumn{5}{@{}l}{\textbf{Table \thetable\ continued}}\\
+\toprule
+\textbf{Item} & \textbf{Function and specification} & \textbf{Qty} & \textbf{Status} & \textbf{Basis} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{5}{r@{}}{\textit{Continued on next page}}\\
+\endfoot
+
+\bottomrule
+\multicolumn{5}{@{}p{\textwidth}@{}}{\rule{0pt}{2.6ex}Note. Design specification means a selected product requirement stated in this report; it does not indicate experimental validation. Calculated means computed here from cited values, using 7.90 g/cm$^3$ for 316L and 7.6 g/cm$^3$ for the PZT material.\cite{sandmeyer2023alloy316,apcproperties} Proposed means recommended here on cited evidence, judgment means engineering judgment without a direct source, and assumption means a provisional planning value. Quantities are per finished unit. Apart from the transducer, purchased-item masses are not estimated, and supplier availability has not been checked.}\\
+\endlastfoot
+
+\multicolumn{5}{@{}l}{\textbf{A. Sample circuit}}\\*
+
+Sample reservoir &
+Holds and recirculates the sample.\newline
+5.1 L tank, 5 L working volume; borosilicate glass proposed &
+1 each &
+Purchased &
+Volume specified in this report; material proposed \cite{brander2020qa} \\
+
+Stirrer &
+Keeps particles suspended.\newline
+Magnetic plate with glass or 316L encased bar proposed &
+1 set &
+Purchased &
+Function specified in this report; type proposed \cite{brander2020qa} \\
+
+Peristaltic pump &
+Circulates the sample.\newline
+Provisional flow 150 mL/min &
+1 each &
+Purchased &
+Design specification \\
+
+Pump tube &
+Flexible segment squeezed by the rollers.\newline
+Replaces the standard pump tube; low-abrasion polymer chosen by qualification testing &
+1 set &
+Purchased &
+Proposed \cite{saller2015tubing} \\
+
+Pulsation dampener &
+Smooths pump pulsation.\newline
+Air-pocket type; 316 stainless bodies are available &
+1 each &
+Purchased &
+Design specification; function \cite{masterflexpulsation} and body \cite{pulsafeederdampener} \\
+
+Heat exchanger &
+Cools the sample before the chamber.\newline
+Double pipe, sample in center tube, cold water in shell; 316L proposed &
+1 each &
+Purchased &
+Design specification; 316L double-pipe units are offered for laboratory service \cite{unitedheatexchanger} \\
+
+Tubing, fittings, inlet tee &
+Connect the circuit.\newline
+Rigid 316L tube with compression fittings &
+1 lot &
+Purchased &
+Proposed \cite{brander2020qa}; lengths and counts follow the layout \\
+
+\multicolumn{5}{@{}l}{\textbf{B. Acoustic module}}\\*
+
+Chamber &
+Holds the 25 $\times$ 25 $\times$ 25 mm region, split inlets, two outlets, bottom drain.\newline
+SS316L; assumed blank 50 $\times$ 50 $\times$ 55 mm, 1.09 kg; finished mass at most 0.963 kg before ports and mounting features &
+1 each &
+Fabricated &
+Region specified in this report; blank assumed; masses calculated \cite{sandmeyer2023alloy316} \\
+
+Reflector &
+Reflects the wave opposite the transducer.\newline
+SS316L disc; assumed 35 mm diameter $\times$ 5 mm, 0.038 kg, cut from a 40 mm diameter $\times$ 8 mm blank, 0.079 kg &
+1 each &
+Fabricated &
+Disc specified in this report; sizes assumed; masses calculated \cite{sandmeyer2023alloy316} \\
+
+PZT-8 transducer &
+Generates the standing wave.\newline
+Disc, 30 mm diameter $\times$ 1 mm, 5.4 g; Navy Type III class; thickness resonance near 2.1 MHz &
+1 each &
+Purchased &
+Size specified in this report; class \cite{sensortechhardpzt}; mass and frequency calculated \cite{apcproperties} \\
+
+Seals and fasteners &
+Seal faces and hold parts.\newline
+Fluoroelastomer or PTFE O-rings; 316 stainless fasteners &
+1 set &
+Purchased &
+Proposed \cite{brander2020qa}; polymer contact needs blank testing \\
+
+Transducer mounting and leads &
+Attach the disc and carry RF power.\newline
+Low-temperature bond and lead wires; method undecided &
+1 lot &
+Purchased &
+Assumption; heat limit \cite{apcproperties} \\
+
+\multicolumn{5}{@{}l}{\textbf{C. Drive electronics}}\\*
+
+Signal generator &
+Sets and sweeps the frequency.\newline
+Covers about 2 MHz &
+1 each &
+Purchased &
+Design specification \\
+
+RF power amplifier &
+Drives the transducer.\newline
+With built-in power metering &
+1 each &
+Purchased &
+Design specification \\
+
+Cables and connectors &
+Carry signal and power.\newline
+Shielded coaxial &
+1 lot &
+Purchased &
+Assumption \\
+
+\multicolumn{5}{@{}l}{\textbf{D. Thermal control}}\\*
+
+Temperature sensor &
+Reads chamber outlet temperature.\newline
+Probe type to be selected &
+1 each &
+Purchased &
+Function specified in this report \\
+
+Process controller &
+Adjusts cold-water flow.\newline
+Closed-loop controller &
+1 each &
+Purchased &
+Design specification \\
+
+Cold-water control valve &
+Sets cold-water flow.\newline
+Proportional or solenoid valve &
+1 each &
+Purchased &
+Assumption, implied by flow control \\
+
+Cold-water hoses and fittings &
+Feed the heat-exchanger shell.\newline
+Kept separate from the sample path &
+1 lot &
+Purchased &
+Assumption \\
+
+\multicolumn{5}{@{}l}{\textbf{E. Collection}}\\*
+
+Isolation valves &
+Close the chamber ports before draining.\newline
+316L shut-off valves &
+4 each &
+Purchased &
+Assumption, one per port, to isolate two inlet and two outlet ports \\
+
+Drain valve &
+Releases the concentrate.\newline
+316L valve at the chamber bottom &
+1 each &
+Purchased &
+Design specification \\
+
+Collection vessel &
+Receives concentrate for FTIR or Raman.\newline
+Glass, at least 50 mL proposed; assumes three nominal 15.6 mL fractions (about 47 mL total); actual drain volume to be confirmed &
+1 each &
+Purchased &
+Design specification for collection function; vessel capacity assumption \\
+
+\multicolumn{5}{@{}l}{\textbf{F. Frame and enclosure}}\\*
+
+Frame and enclosure &
+Support the parts and house the electronics.\newline
+Standard frame and enclosure with minor drilling &
+1 lot &
+Purchased &
+Judgment \\
+
+\end{xltabular}
+}
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+
+\begin{xltabular}{\textwidth}{@{}L{2.6cm}L{3.0cm}YL{2.3cm}@{}}
+\caption{Major operations needed to make one concentrator, grouped by manufacturing stage.}
+\label{tab:aymen_operations}\\
+
+\toprule
+\textbf{Operation} & \textbf{Purpose} & \textbf{Conditions and quality checks} & \textbf{Basis} \\
+\midrule
+\endfirsthead
+
+\multicolumn{4}{@{}l}{\textbf{Table \thetable\ continued}}\\
+\toprule
+\textbf{Operation} & \textbf{Purpose} & \textbf{Conditions and quality checks} & \textbf{Basis} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{4}{r@{}}{\textit{Continued on next page}}\\
+\endfoot
+
+\bottomrule
+\multicolumn{4}{@{}p{\textwidth}@{}}{\rule{0pt}{2.6ex}Note. Stage names follow the team's block flow diagram. Conditions marked proposed are recommendations only, and no acceptance limits have been set.}\\
+\endlastfoot
+
+\multicolumn{4}{@{}l}{\textbf{Incoming inspection}}\\*
+
+Receiving inspection &
+Confirm that stock and parts match Table~\ref{tab:aymen_bom} &
+Check 316L stock certificates against the ASTM A240 chemistry limits \cite{sandmeyer2023alloy316} and check transducer size and thickness &
+Proposed \cite{apcproperties,sandmeyer2023alloy316} \\
+
+\multicolumn{4}{@{}l}{\textbf{Chamber and reflector fabrication}}\\*
+
+Cutting &
+Cut blanks from bar or plate &
+Blank sizes as in Table~\ref{tab:aymen_bom}; coolant used &
+Assumption \\
+
+Machining &
+Form the cavity, ports, bottom drain, and reflector faces &
+Sharp tools, slow speeds, heavy feeds, good lubrication, and a rigid setup, because 316L work-hardens &
+Established practice \cite{sandmeyer2023alloy316} \\
+
+Deburring and finishing &
+Remove burrs and smooth wetted surfaces &
+Roughness limit to be set; as-built 3D-printed surfaces at about 10 $\mu$m Ra or more are the value to beat \cite{vu2024lpbf} &
+Proposed \cite{vu2024lpbf} \\
+
+Cleaning and passivation &
+Remove cutting fluid and embedded iron &
+Nitric or citric acid immersion, thorough rinse, then particle-free rinse water; confirm with an A967 test practice \cite{astm2017a967} &
+Established practice \cite{astm2017a967}; rinse proposed \\
+
+Dimensional inspection &
+Confirm cavity size and face alignment &
+Tolerances to be set on drawings; transducer and reflector faces kept parallel, since resonator design depends on thickness matching \cite{lenshof2012resonators} &
+Judgment \\
+
+\multicolumn{4}{@{}l}{\textbf{Fluid-system assembly}}\\*
+
+Fluid-system assembly &
+Join reservoir, pump, dampener, heat exchanger, tubing, and chamber &
+Compression fittings and O-ring joints instead of welds; cold-water side kept separate from the sample side &
+Proposed \\
+
+\multicolumn{4}{@{}l}{\textbf{Acoustic and control system integration}}\\*
+
+Transducer attachment &
+Fix transducer and reflector, connect leads, sensor, and controller &
+Keep heat input well below 155 $^\circ$C, half the 310 $^\circ$C Curie point; mounting method undecided \cite{apcproperties} &
+Established limit \cite{apcproperties} \\
+
+\multicolumn{4}{@{}l}{\textbf{Functional testing and final preparation}}\\*
+
+Leak test and flush &
+Prove that joints hold water and remove residues &
+Fill with filtered water and inspect all joints; flush before the blank test &
+Proposed \\
+
+Resonance and blank check &
+Find resonance near 2 MHz and show that the unit adds no particles &
+Frequency sweep at operating temperature; procedural blank with filtered water &
+Design specification; blank proposed \cite{brander2020qa} \\
+
+Electrical safety check &
+Confirm safe insulation and enclosure &
+Meet IEC 61010-1 for laboratory equipment \cite{iec2016_61010} &
+Proposed \cite{iec2016_61010} \\
+
+\end{xltabular}
+}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Manufacturing stages and principal inputs and outputs for one accepted concentrator.}
+\label{tab:manufacturing_stages}
+\begin{tabularx}{\textwidth}{@{}L{3.0cm}YY@{}}
+\toprule
+\textbf{Stage} & \textbf{Main inputs} & \textbf{Main outputs} \\
+\midrule
+Incoming inspection &
+SS316L blanks; purchased mechanical and electronic components &
+Accepted stock and components; rejected incoming items \\
+
+Chamber and reflector fabrication &
+Accepted stock; electricity; cutting fluid; cleaning and passivation supplies &
+Fabricated parts; metal scrap; spent cutting and cleaning fluids \\
+
+Fluid-system assembly &
+Chamber; purchased fluid-handling components; valves; seals; frame &
+Connected sample and cooling-water circuits \\
+
+Acoustic and control integration &
+Fabricated reflector; transducer; generator; amplifier; sensor; controller &
+Integrated instrument ready for testing \\
+
+Testing and final preparation &
+Assembled unit; electricity; distilled water; cooling water; test particles &
+Accepted instrument; collected samples; test and rinse wastewater; rework or rejects \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{xltabular}{\textwidth}{@{}L{1.0cm}L{3.6cm}Y@{}}
+\caption{PFD streams and preliminary quantities per accepted concentrator.}
+\label{tab:phase3_streams}\\
+
+\toprule
+\textbf{Tag} & \textbf{Stream} & \textbf{Quantity or calculation basis} \\
+\midrule
+\endfirsthead
+
+\multicolumn{3}{@{}l}{\textbf{Table \thetable\ continued}}\\
+\toprule
+\textbf{Tag} & \textbf{Stream} & \textbf{Quantity or calculation basis} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{3}{r@{}}{\textit{Continued on next page}}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+S-01 &
+SS316L stock &
+Approximately 1.166~kg: one chamber blank and one reflector blank; excludes additional stock losses and rejects \\
+
+S-02 &
+Fabricated chamber and reflector &
+At most approximately 1.001~kg before additional removal for ports and mounting features \\
+
+S-03 &
+Metal chips and offcuts &
+At least approximately 0.165~kg from the assumed cavity and reflector machining; excludes cutting fluid \\
+
+S-04 &
+Purchased fluid-system and mechanical components &
+Quantities from Table~\ref{tab:aymen_bom}, including the fluid circuit, mechanical valves, seals, fasteners, collection vessel, and frame; purchased masses remain unassigned \\
+
+S-05 &
+Purchased acoustic and control components &
+One transducer, generator, amplifier, temperature sensor, and controller, plus mounting leads and cables; fabricated reflector excluded from this purchased stream \\
+
+S-06 &
+Integrated unit sent for testing &
+One assembled instrument before acceptance testing \\
+
+S-07 &
+Clean test water and test particles &
+Initial allowance of at least 6~L of distillate, comprising a 5~L sample charge and a 1~L rinse allowance; particle loading set by the test method \\
+
+S-08 &
+Cooling-water supply &
+$V_c=\dot V_c t_c$; flow, temperature, and operating duration require specification; separate from the 6~L test-water allowance \\
+
+S-09 &
+Cooling-water return &
+Approximately equal to S-08 for a leak-free circuit; return temperature and reuse arrangement require specification \\
+
+S-10 &
+Test and rinse wastewater &
+Approximately 6~L in the initial fully drained, negligible-loss test scenario; includes collected fractions after analysis; additional cleaning or blanks increase this amount \\
+
+S-11 &
+Accepted finished product &
+One cleaned and verified instrument; total product mass requires purchased-component masses \\
+
+S-12 &
+Rejected or reworked material &
+Zero permanent rejects assumed in the baseline calculation; actual rejects and additional rework inputs recorded separately \\
+
+\end{xltabular}
+}
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{xltabular}{\textwidth}{@{}L{3.7cm}L{3.2cm}Y@{}}
+\caption{Material and utility calculation basis per accepted concentrator.}
+\label{tab:balance_basis}\\
+
+\toprule
+\textbf{Quantity} & \textbf{Value or expression} & \textbf{Basis and limitation} \\
+\midrule
+\endfirsthead
+
+\multicolumn{3}{@{}l}{\textbf{Table \thetable\ continued}}\\
+\toprule
+\textbf{Quantity} & \textbf{Value or expression} & \textbf{Basis and limitation} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{3}{r@{}}{\textit{Continued on next page}}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+Manufacturing output &
+1 accepted unit &
+Annual planning output: 25 units \\
+
+SS316L stock &
+Approximately 1.166~kg &
+Assumed chamber and reflector blanks \\
+
+Finished chamber and reflector &
+At most 1.001~kg &
+Additional port and mounting removal excluded \\
+
+Machining scrap &
+At least 0.165~kg &
+Assumed cavity and reflector machining; no rejects \\
+
+Steel mass yield &
+At most 85.9\% &
+Geometry-based material yield \\
+
+Working sample &
+5.0~L &
+Reservoir working volume \\
+
+Acoustic region volume &
+15.625~mL &
+Geometric region, not confirmed drain volume \\
+
+Nominal circulation &
+4.50~L &
+Three 10~min intervals at 150~mL/min \\
+
+Test and rinse water &
+At least 6~L &
+Initial allowance; additional cleaning and blanks excluded \\
+
+Cooling water &
+$\dot V_c t_c$ &
+Separate utility; flow and duration unspecified \\
+
+Manufacturing electricity &
+$\sum_i P_i t_i$ &
+Provisional loads available; operating times incomplete \\
+
+\end{xltabular}
+}
+
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+
+\begin{xltabular}{\textwidth}{@{}L{2.0cm}L{2.5cm}YL{2.5cm}L{2.5cm}@{}}
+\caption{Major manufacturing and testing equipment, preliminary requirements, inputs, and expected wastes.}
+\label{tab:zach_equipment}\\
+
+\toprule
+\textbf{Equipment} &
+\textbf{Function} &
+\textbf{Requirements} &
+\textbf{Inputs} &
+\textbf{Waste} \\
+\midrule
+\endfirsthead
+
+\multicolumn{5}{@{}l}{\textbf{Table \thetable\ continued}}\\
+\toprule
+\textbf{Equipment} &
+\textbf{Function} &
+\textbf{Requirements} &
+\textbf{Inputs} &
+\textbf{Waste} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{5}{r@{}}{\textit{Continued on next page}}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+CNC mill &
+Fabricate chamber and reflector plate &
+Accommodate the proposed 50 $\times$ 50 $\times$ 55 mm chamber blank plus workholding; machine SS316L; mill, drill, and produce threaded connections &
+SS316L stock; electricity; cutting lubricant or coolant &
+Used cutting fluid; machining chips; offcuts \\
+
+Water distiller &
+Produce water for testing and rinsing &
+Supply at least 6 L per finished unit within the production schedule; confirm final rinse allowance and water cleanliness &
+Feed water; electricity &
+Residual water; mineral deposits; cleaning waste \\
+
+Raman spectrometer &
+Analyze recovered microplastics during performance testing &
+Support the selected particle sizes, polymers, sample preparation, and measurement procedure &
+Prepared test samples; electricity; method-specific consumables &
+Used particle-containing samples; rinses; used consumables where applicable \\
+
+\end{xltabular}
+}
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+
+\begin{xltabular}{\textwidth}{@{}L{3.1cm}L{3.5cm}Y@{}}
+\caption{Manufacturing and testing wastes, preliminary quantities, and proposed handling.}
+\label{tab:waste_management}\\
+
+\toprule
+\textbf{Waste stream} & \textbf{Quantity or source} & \textbf{Proposed handling} \\
+\midrule
+\endfirsthead
+
+\multicolumn{3}{@{}l}{\textbf{Table \thetable\ continued}}\\
+\toprule
+\textbf{Waste stream} & \textbf{Quantity or source} & \textbf{Proposed handling} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{3}{r@{}}{\textit{Continued on next page}}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+SS316L chips and offcuts &
+At least 0.165~kg/unit; at least 4.12~kg/year &
+Segregate for external metal recycling; manage cutting-fluid contamination separately \\
+
+Rejected components &
+Zero permanent rejects in baseline; actual amount depends on inspection &
+Evaluate rework or supplier return; record unrecoverable parts and additional inputs \\
+
+Spent cutting fluid &
+CNC machining; volume unspecified &
+Collect separately from metal and test water; determine handling from fluid composition \\
+
+Cleaning and passivation waste &
+Part finishing and final cleanup; volumes unspecified &
+Keep chemically different streams separate and follow the selected laboratory waste procedure \\
+
+Test and rinse wastewater &
+Approximately 6~L/unit in the initial drained-test scenario; additional tests increase output &
+Collect particle-containing water; include analyzed fractions once; assess contents before treatment or disposal \\
+
+Distiller residues &
+Feed-water impurities, residual water, and cleaning waste; quantities unspecified &
+Record separately from clean distillate and manage according to contents \\
+
+Cooling-water return &
+Approximately $\dot V_c t_c$ during testing &
+Keep separate from the sample circuit; evaluate utility reuse before assuming consumption or discharge \\
+
+Packaging and consumables &
+Purchased components, assembly, and analysis; amounts unspecified &
+Reuse or recycle suitable packaging and segregate contaminated consumables \\
+
+\end{xltabular}
+}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}L{0.30\textwidth}L{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.17\textwidth}@{}}
+\caption{Annual fixed operating costs for year 1 at an assumed production of 25 units.}\label{tab:aymen_3}\\
+\toprule
+\textbf{Item} & \textbf{Basis} & \textbf{Annual cost (USD)} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule
+\textbf{Item} & \textbf{Basis} & \textbf{Annual cost (USD)} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+Production technician (1.0 FTE) & \$25.19/h \ensuremath{\times} 2,080 h \ensuremath{\div} 0.70\cite{bls2026_buffalo_wages,bls2026_compensation} & 74,850 \\
+Engineer (0.5 FTE) & 0.5 \ensuremath{\times} \$44.16/h \ensuremath{\times} 2,080 h \ensuremath{\div} 0.70\cite{bls2026_buffalo_wages,bls2026_compensation} & 65,609 \\
+Labor subtotal &  & 140,459 \\
+Facility rent & 2,000 sq ft \ensuremath{\times} \$8.00/sq ft; allowance above the \$4.50 listing\cite{crexi_buffalo_warehouse} & 16,000 \\
+Building electricity (facility only) & 2,000 sq ft \ensuremath{\times} 12.6 kWh/sq ft \ensuremath{\times} \$0.222/kWh\cite{eia2018_building_electricity,nyserda_commercial_electricity} & 5,594 \\
+Water, sewer, internet, telephone & \$200 per month; allowance & 2,400 \\
+Insurance and local taxes & 3.1\% of CAPEX\cite{libretexts_manufacturing_costs}; business owner's policy median \$1,517\cite{insureon2025_manufacturers} & 4,500 \\
+Equipment maintenance & 6\% of \$61,578\cite{libretexts_manufacturing_costs} & 3,695 \\
+Administrative & Accounting 3,000; legal 2,000; software 1,000; supplies 1,500 (allowance) & 7,500 \\
+Cash fixed costs &  & 180,148 \\
+Depreciation, straight-line & \$145,051 \ensuremath{\div} 7 years & 20,722 \\
+Loan interest, year 1 & Table~\ref{tab:aymen_2} & 28,719 \\
+Total fixed costs, year 1 &  & 229,589 \\
+Fixed cost per unit at 25 units & \$229,589 \ensuremath{\div} 25 & 9,184 \\
+Fixed cost per unit at 15 units & \$229,589 \ensuremath{\div} 15 & 15,306 \\
+Fixed cost per unit at 5 units & \$229,589 \ensuremath{\div} 5 & 45,918 \\
+\end{longtable}
+\endgroup
+
+\noindent\textit{Note.} FTE is full-time equivalent. Per-unit values exclude the cost of goods sold in Section 11.1.
+
+\clearpage
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}C{0.065\textwidth}C{0.10\textwidth}>{\raggedleft\arraybackslash}p{0.135\textwidth}>{\raggedleft\arraybackslash}p{0.14\textwidth}>{\raggedleft\arraybackslash}p{0.115\textwidth}>{\raggedleft\arraybackslash}p{0.115\textwidth}>{\raggedleft\arraybackslash}p{0.135\textwidth}@{}}
+\caption{Annual depreciation and loan schedule (USD).}\label{tab:aymen_4}\\
+\toprule
+\textbf{Year} & \textbf{MACRS rate (\%)} & \textbf{MACRS depreciation} & \textbf{Straight-line depreciation} & \textbf{Loan interest} & \textbf{Loan principal} & \textbf{Ending loan balance} \\
+\midrule
+\endfirsthead
+\multicolumn{7}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule
+\textbf{Year} & \textbf{MACRS rate (\%)} & \textbf{MACRS depreciation} & \textbf{Straight-line depreciation} & \textbf{Loan interest} & \textbf{Loan principal} & \textbf{Ending loan balance} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\multicolumn{7}{@{}L{\textwidth}@{}}{\rule{0pt}{2.6ex}\textit{Note.} Amounts are rounded to the dollar. Year 7 straight-line depreciation is 20,719 so that the total equals CAPEX, and the last loan payment closes the balance.}\\
+\endlastfoot
+1 & 14.29 & 20,728 & 20,722 & 28,719 & 14,513 & 241,730 \\
+2 & 24.49 & 35,523 & 20,722 & 26,959 & 16,273 & 225,457 \\
+3 & 17.49 & 25,369 & 20,722 & 24,986 & 18,246 & 207,211 \\
+4 & 12.49 & 18,117 & 20,722 & 22,773 & 20,459 & 186,752 \\
+5 & 8.93 & 12,953 & 20,722 & 20,292 & 22,940 & 163,812 \\
+6 & 8.92 & 12,939 & 20,722 & 17,511 & 25,721 & 138,091 \\
+7 & 8.93 & 12,953 & 20,719 & 14,392 & 28,840 & 109,251 \\
+8 & 4.46 & 6,469 & - & 10,895 & 32,337 & 76,914 \\
+9 & - & - & - & 6,973 & 36,258 & 40,656 \\
+10 & - & - & - & 2,576 & 40,656 & 0 \\
+Total & 100.00 & 145,051 & 145,051 & 176,076 & 256,243 &  \\
+\end{longtable}
+\endgroup
+
+
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}L{0.29\textwidth}L{0.23\textwidth}L{0.39\textwidth}@{}}
+\caption{Figures passed to the financial model and the cost boundary with Section 11.1.}\label{tab:aymen_5}\\
+\toprule
+\textbf{Item} & \textbf{Amount (USD)} & \textbf{Treatment} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule
+\textbf{Item} & \textbf{Amount (USD)} & \textbf{Treatment} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+CAPEX & 145,051 & Year 0 outflow; depreciated as in Table~\ref{tab:aymen_4} \\
+Pre-production costs & 28,800 & Year 0 outflow; tax treatment set in Section 11.2 \\
+Working capital & 110,864 & Year 0 outflow; parts inventory is recovered as units are sold and is not added to cost of goods sold \\
+Equity and loan & 28,472 and 256,243 & Year 0 financing inflows; payments in Table~\ref{tab:aymen_4} \\
+Cash fixed costs & 180,148 per year & Years 1 to 10; constant, with no inflation; labor is 78\% \\
+Depreciation & 20,722 per year (straight-line) & Non-cash; MACRS schedule in Table~\ref{tab:aymen_4} for taxes \\
+Loan interest and principal & Table~\ref{tab:aymen_4} & Financing flows; not an operating cost \\
+Raman analysis fee & 121.80 to 230 per unit & Variable cost in Section 11.1 \\
+Machining of chamber and reflector & Included in fixed costs & Commercial shop rates excluded; stock and consumables included in Section 11.1 \\
+Mill electricity, tools, coolant & 2.33 to 4.00 per unit for electricity; 25 per unit for tools and coolant & Variable costs in Section 11.1; consumables are a provisional allowance \\
+Molded frame and enclosure & 50,000 mold in CAPEX & \$100 per part in Section 11.1 assumed to exclude tooling \\
+Marketing and sales & 10,000 per year & Excluded from baseline; Section 13 \\
+\end{longtable}
+\endgroup
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}L{0.27\textwidth}>{\raggedleft\arraybackslash}p{0.15\textwidth}>{\raggedleft\arraybackslash}p{0.16\textwidth}L{0.31\textwidth}@{}}
+\caption{Change in startup funding and annual fixed costs from the base case (USD).}\label{tab:aymen_6}\\
+\toprule
+\textbf{Change from the base case} & \textbf{Startup funding} & \textbf{Fixed costs per year} & \textbf{Comment} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule
+\textbf{Change from the base case} & \textbf{Startup funding} & \textbf{Fixed costs per year} & \textbf{Comment} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+Contract the machining and do not buy the mill & -65,626 & -12,125 & Adds 2,750 to 7,000 per year of variable machining; net saving about 5,100 to 9,400 per year \\
+Buy a Raman instrument instead of contracting & +109,725 & +20,271 & Instrument at \$82,500 midpoint; CAPEX range 91,000 to 123,500; removes 3,045 to 5,750 per year of fees \\
+Keep the standard enclosure; no mold & -65,000 & -9,286 & Phase 3 design; part price in Section 11.1 would change \\
+Remove the half-time engineer & -32,805 & -65,609 & Design and support work would need another owner \\
+Full-time engineer instead of half-time & +32,805 & +65,609 &  \\
+12-month cash reserve & +90,074 & 0 & SBA planning horizon \\
+Rent at \$4.50 per sq ft & -3,500 & -7,000 & Listing price \\
+Rent at \$12.00 per sq ft & +4,000 & +8,000 & Assumed upper end \\
+\end{longtable}
+\endgroup
+
+\noindent\textit{Note.} Startup funding changes include the 30\% equipment contingency and half a year of any change in cash fixed costs. Fixed-cost changes include seven-year straight-line depreciation and 6\% maintenance on any changed equipment, and exclude interest.
+
+\clearpage
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}L{0.20\textwidth}L{0.25\textwidth}C{0.12\textwidth}L{0.14\textwidth}L{0.23\textwidth}@{}}
+\caption{Bill of materials for one finished benchtop concentrator, grouped by subassembly.}\label{tab:zach_bom}\\
+\toprule
+\textbf{Item /\newline Subassembly} & \textbf{Specification} & \textbf{Qty (per\newline finished\newline product)} & \textbf{Status} & \textbf{Cost per unit (\$)} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule
+\textbf{Item /\newline Subassembly} & \textbf{Specification} & \textbf{Qty (per\newline finished\newline product)} & \textbf{Status} & \textbf{Cost per unit (\$)} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{4}{@{}l}{\textbf{A. Sample Circuit}} & \textbf{899.49 -- 2839.49} \\*
+Sample Reservoir & \(>\)5 L tank, 5 L working volume, borosilicate glass & 1 & Purchased & 138.00\cite{labdepot_reservoir} \\
+Stirrer & Magnetic Plate and glass stir bar & 1 & Purchased & 80 -- 300\cite{chemglass_stirbars,thermofisher_stirrer,ebay_stirrer} \\
+Peristaltic Pump & Provisional flow 150 mL/min & 1 & Purchased & 400\cite{anko_fsp_a300} -- 1100\cite{mse_peristaltic_pump} \\
+Pump Tube & Silicone Tubing; 1/8 in. ID & \(<\)20 cm & Purchased & 1.49\cite{mse_silicone_tubing} \\
+Heat Exchanger & Double Pipe; 316L & 1 & Purchased & 230\cite{ebay_heat_exchanger_low} -- 1100\cite{ebay_heat_exchanger_high} \\
+Tubing, fittings, inlet tee & Rigid 316L tubing with compression fittings & Lot & Purchased & 50 -- 200 (depending on final schematic)\cite{lavi_round_tubing,mcmaster_316_fittings} \\
+\addlinespace[3pt]
+\multicolumn{4}{@{}l}{\textbf{B. Acoustic Module}} & \textbf{147 -- 267} \\*
+i. SS316L Stock & 50 x 50 x 50 mm & 1 & Purchased & 100 -- 200\cite{tci_chamber_stock} \\
+Chamber &  & 1 & Fabricated & See fixed costs \\
+ii. SS316L Stock & 40 mm diameter x 6.4 mm blank & 1 & Purchased & 20-30\cite{tci_reflector_stock} \\
+Reflector &  & 1 & Fabricated & See fixed costs \\
+PZT-8 Transducer & Disc; 30 mm diameter by 1mm; Navy Type III Class; & 1 & Purchased & 10 -- 20\cite{steminc_pzt_disc} \\
+Seals and Fasteners & PTFE O-rings; 316 stainless steel \(1/4\)'' by \(1/2\)'' fasteners & Set & Purchased & 10\cite{fairwind_hex_screw,oringstore_ptfe} \\
+Transducer mounting and leads & Low-temperature bond and lead wires & 1 & Purchased & 7\cite{dkhardware_transducer_cable} \\
+\addlinespace[3pt]
+\multicolumn{4}{@{}l}{\textbf{C. Drive Electronics}} & \textbf{175 - 645} \\*
+Signal Generator & Capable of generating in 2 MHz region & 1 & Purchased & 120\cite{envmart_function_generator} -- 590\cite{saelig_mixnv} \\
+RF Power Amplifier & Built-in power metering & 1 & Purchased & 20\cite{newegg_rf_amplifier} \\
+Cables and connectors & Shielded coaxial & 1 & Purchased & 35\cite{ipsecurity_coax} \\
+\addlinespace[3pt]
+\multicolumn{4}{@{}l}{\textbf{D. Thermal Control}} & \textbf{621} \\*
+Temperature sensor & Thermocouple probe & 1 & Purchased & 74\cite{omega_thermocouple} \\
+Process Controller & Closed-loop controller & 1 & Purchased & 180\cite{omega_pid_controller} \\
+Cold-water control valve & \(1/4\) in. solenoid valve & 1 & Purchased & 297.00\cite{dakota_solenoid} \\
+Cold-water hoses and fittings & \(1/4\) in. stainless steel hose; stainless steel fittings & 1 & Purchased & 70\cite{usalab_stainless_hose} \\
+\addlinespace[3pt]
+\multicolumn{4}{@{}l}{\textbf{E. Collection}} & \textbf{63.10} \\*
+Isolation valves & \(1/4\) in. 316L shut-off valve & 4 & Purchased & 42.00\cite{ss_ballvalve} \\
+Drain Valve & \(1/4\) in. 316L shut-off valve & 1 & Purchased & 10.50\cite{ss_ballvalve} \\
+Collection Vessel & Glass; 50 mL volume & 1 & Purchased & 10.60\cite{thomas_collection_bottle} \\
+\addlinespace[3pt]
+\multicolumn{4}{@{}l}{\textbf{F. Frame and Enclosure}} & \textbf{100} \\*
+Frame and enclosure & Injection molded plastic & 1 & Custom Purchased & 100\cite{jaycon2025_molding} \\
+\addlinespace[3pt]
+\multicolumn{4}{@{}l}{\textbf{Component subtotal}} & \textbf{2005.59 -- 4535.59} \\*
+\end{longtable}
+\endgroup
+
+\noindent\textit{Note.} The tubing cost assumes 20 cm from a 7.5 m package priced at \$55.95; the transducer and collection vessel costs are based on one item from packages of two and ten, respectively. The isolation-valve cost includes four valves. The subtotal excludes the pulsation dampener specified in Phase 3, for which a price has not yet been established.
+
+\begin{table}[H]
+    \centering
+    \caption{Illustrative annual equipment revenue at an assumed selling price of \$14,000 per unit.}
+    \label{tab:phase4_revenue}
+    \begin{tabular}{lcc}
+        \toprule
+        Sales scenario & Units sold/year & Annual revenue (USD) \\
+        \midrule
+        Low & 5 & \$70,000 \\
+        Intermediate & 15 & \$210,000 \\
+        Upper & 25 & \$350,000 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Baseline First-Year Profitability by Sales Scenario}
+    \label{tab:gabi_profitability}
+    \small
+    \begin{tabular}{@{}lrrr@{}}
+        \toprule
+        \textbf{Metrics} & \textbf{5 Units/Year} & \textbf{15 Units/Year} & \textbf{25 Units/Year} \\
+        \midrule
+        Revenue & \$70,000.00 & \$210,000.00 & \$350,000.00 \\
+        Variable costs & \$17,348.00 & \$52,043.00 & \$86,738.00 \\
+        Fixed expenses & \$229,589.00 & \$229,589.00 & \$229,589.00 \\
+        \textbf{Profits before tax} & \textbf{(\$176,937.00)} & \textbf{(\$71,632.00)} & \textbf{\$33,674.00} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}L{0.30\textwidth}L{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.17\textwidth}@{}}
+\caption{Capital investment, pre-production costs, and startup funding for the base case.}\label{tab:aymen_1}\\
+\toprule
+\textbf{Item} & \textbf{Basis} & \textbf{Cost (USD)} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule
+\textbf{Item} & \textbf{Basis} & \textbf{Cost (USD)} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{3}{l}{\textbf{Equipment (CAPEX)}} \\
+CNC mill, Tormach 1100MX & List price, Premium package\cite{tormach_1100mx} & 49,343 \\
+Water distiller, Durastill 46C-4.0 & Listed price\cite{megadepot_durastill} & 2,235 \\
+Injection mold, frame and enclosure & Section 11.1 estimate; not quoted\cite{jaycon2025_molding} & 50,000 \\
+Assembly and test bench & Team allowance & 10,000 \\
+Equipment subtotal &  & 111,578 \\
+Contingency & 30\% of equipment cost & 33,473 \\
+Total CAPEX &  & 145,051 \\
+\multicolumn{3}{l}{\textbf{Pre-production costs}} \\
+Utility patent, attorney fees & AIPLA median, relatively complex mechanical application\cite{aipla2025_survey} & 10,000 \\
+USPTO filing, search, and examination & Small-entity fees (\$140, \$308, \$352)\cite{uspto_fee_schedule} & 800 \\
+Product safety certification & Team allowance & 15,000 \\
+Business formation & Team allowance & 3,000 \\
+Pre-production subtotal &  & 28,800 \\
+\multicolumn{3}{l}{\textbf{Working capital}} \\
+Opening parts inventory & 6 units at \$3,465; original budget allowance & 20,790 \\
+Cash reserve & Six months of cash fixed costs (Table~\ref{tab:aymen_3}) & 90,074 \\
+Working capital subtotal &  & 110,864 \\
+Total startup funding &  & 284,715 \\
+\end{longtable}
+\endgroup
+
+\noindent\textit{Note.} Raman analysis is bought as an outside service and has no entry here; its fee is a variable cost for Section 11.1. Costs are in 2026 dollars.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}L{0.35\textwidth}L{0.18\textwidth}L{0.38\textwidth}@{}}
+\caption{Financing assumptions and payments for the SBA 7(a) loan case.}\label{tab:aymen_2}\\
+\toprule
+\textbf{Item} & \textbf{Amount} & \textbf{Basis} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\tablename\ \thetable\ (continued)}\\
+\toprule
+\textbf{Item} & \textbf{Amount} & \textbf{Basis} \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+Total startup funding & \$284,715 & Table~\ref{tab:aymen_1} \\
+Owner equity & \$28,472 & Minimum 10\% of startup funding\cite{starfield2025_equity} \\
+SBA 7(a) loan & \$256,243 & Startup funding less equity \\
+Base rate (prime, Nov 19, 2026) & 7.00\% & Federal Reserve H.15\cite{federalreserve_h15} \\
+Spread & 4.50 points & Maximum for \$250,001 to \$350,000\cite{cfr_120_214} \\
+Interest rate (variable) & 11.50\% & Base rate plus spread \\
+Term & 10 years & Ten-year maximum for this use\cite{cfr_120_212}; 120 monthly payments \\
+Monthly payment & \$3,603 & Level payment, rate/12 per month \\
+Annual debt service & \$43,232 & 12 monthly payments \\
+Year 1 interest & \$28,719 & Amortization schedule, Table~\ref{tab:aymen_4} \\
+Year 1 principal & \$14,513 & Amortization schedule, Table~\ref{tab:aymen_4} \\
+Loan balance after year 1 & \$241,730 & Loan less year 1 principal \\
+Total interest over the term & \$176,076 & Payments less loan \\
+Change in year 1 interest per 1-point rate change & \$2,542 & Recomputed at rate plus 1 point \\
+\end{longtable}
+\endgroup
+
+\noindent\textit{Note.} Guarantee and closing fees, collateral, personal guarantees, and lender approval are not modeled.
+
+\begin{table}[H]
+    \centering
+    \caption{Baseline Annual Cash Flow by Sales Scenario}
+    \label{tab:gabi_annual_cashflow}
+    \small
+    \begin{tabular}{@{}lrrr@{}}
+        \toprule
+        \textbf{Cash flow component} & \textbf{5 Units/Year} & \textbf{15 Units/Year} & \textbf{25 Units/Year} \\
+        \midrule
+        Operating cash flow & (\$127,496.00) & (\$22,191.00) & \$83,115.00 \\
+        Annual loan payments & \$43,232.00 & \$43,232.00 & \$43,232.00 \\
+        \textbf{Net cash flow after debt service} & \textbf{(\$170,728.00)} & \textbf{(\$65,423.00)} & \textbf{\$39,883.00} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
